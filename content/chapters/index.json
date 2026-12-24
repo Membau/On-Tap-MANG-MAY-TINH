@@ -1,0 +1,257 @@
+[
+  {
+    "id": "chuong_1",
+    "number": 1,
+    "title": "Tổng quan Mạng máy tính & Internet",
+    "subtitle": "Biên mạng, Lõi mạng, Độ trễ, Thông lượng, Phân tầng OSI/TCP-IP & An ninh cơ bản (51 slide)",
+    "file": "chuong_1.md",
+    "sections": [
+      {
+        "id": "sec_0",
+        "title": "Tổng quan chương"
+      },
+      {
+        "id": "sec_1",
+        "title": "1. Internet là gì và Giao thức (Protocol)"
+      },
+      {
+        "id": "sec_2",
+        "title": "2. Biên mạng (*Network Edge*) và Lõi mạng (*Network Core*)"
+      },
+      {
+        "id": "sec_3",
+        "title": "3. Hiệu năng mạng: Độ trễ (*Delay*), Mất gói (*Loss*) & Thông lượng (*Throughput*)"
+      },
+      {
+        "id": "sec_4",
+        "title": "4. Kiến trúc Phân tầng (OSI vs. TCP/IP) & Đóng gói dữ liệu (*Encapsulation*)"
+      },
+      {
+        "id": "sec_5",
+        "title": "5. An ninh mạng cơ bản (*Network Security*) & Lịch sử Internet"
+      }
+    ]
+  },
+  {
+    "id": "chuong_2",
+    "number": 2,
+    "title": "Tầng Ứng dụng",
+    "subtitle": "HTTP/1.0-3 & QUIC, FTP, SMTP/POP3/IMAP, DNS, BitTorrent, DASH/CDN & Socket (144 slide)",
+    "file": "chuong_2.md",
+    "sections": [
+      {
+        "id": "sec_0",
+        "title": "Tổng quan chương"
+      },
+      {
+        "id": "sec_1",
+        "title": "1. Nguyên lý Ứng dụng Mạng & Dịch vụ Tầng Vận chuyển"
+      },
+      {
+        "id": "sec_2",
+        "title": "2. Web & Giao thức HTTP (1.0, 1.1, 2, 3 & QUIC)"
+      },
+      {
+        "id": "sec_3",
+        "title": "3. Giao thức Truyền tệp FTP (*File Transfer Protocol*)"
+      },
+      {
+        "id": "sec_4",
+        "title": "4. Dịch vụ Thư điện tử (SMTP, POP3, IMAP & Webmail)"
+      },
+      {
+        "id": "sec_5",
+        "title": "5. Hệ thống Tên miền — DNS (*Domain Name System*)"
+      },
+      {
+        "id": "sec_6",
+        "title": "6. Ứng dụng P2P (BitTorrent), Video Streaming (DASH & CDN)"
+      },
+      {
+        "id": "sec_7",
+        "title": "7. Lập trình Socket (TCP vs. UDP trong Python)"
+      }
+    ]
+  },
+  {
+    "id": "chuong_3",
+    "number": 3,
+    "title": "Tầng Vận chuyển",
+    "subtitle": "Mux/Demux, UDP Checksum, RDT/GBN/SR, TCP Handshake, RTT, Flow & Congestion Control (47 slide)",
+    "file": "chuong_3.md",
+    "sections": [
+      {
+        "id": "sec_0",
+        "title": "Tổng quan chương"
+      },
+      {
+        "id": "sec_1",
+        "title": "1. Vai trò Tầng Vận chuyển, Đa hợp (Multiplexing) & Phân giải đa hợp (Demultiplexing)"
+      },
+      {
+        "id": "sec_2",
+        "title": "2. Giao thức UDP (*User Datagram Protocol*)"
+      },
+      {
+        "id": "sec_3",
+        "title": "3. Nguyên lý Truyền dữ liệu Tin cậy (RDT 1.0 → 3.0, GBN & SR)"
+      },
+      {
+        "id": "sec_4",
+        "title": "4. Giao thức TCP: Cấu trúc Segment, Bắt tay 3 bước & Đóng kết nối"
+      },
+      {
+        "id": "sec_5",
+        "title": "5. Điều khiển Dòng (*Flow Control*) & Điều khiển Tắc nghẽn (*Congestion Control*)"
+      },
+      {
+        "id": "sec_6",
+        "title": "6. Mẹo thi & Các bẫy thường gặp ở Chương 3"
+      }
+    ]
+  },
+  {
+    "id": "chuong_4",
+    "number": 4,
+    "title": "Tầng Mạng",
+    "subtitle": "Router, IPv4/IPv6, CIDR, DHCP, NAT, OpenFlow, Dijkstra/DV, OSPF/BGP, SDN, ICMP & SNMP/NETCONF (170 slide)",
+    "file": "chuong_4.md",
+    "sections": [
+      {
+        "id": "sec_0",
+        "title": "Tổng quan chương"
+      },
+      {
+        "id": "sec_1",
+        "title": "1. Mặt phẳng Dữ liệu (*Data Plane*) vs. Mặt phẳng Điều khiển (*Control Plane*) & Mô hình dịch vụ"
+      },
+      {
+        "id": "sec_2",
+        "title": "2. Kiến trúc Bộ định tuyến (*Router*), Hàng đợi & Lập lịch gói tin"
+      },
+      {
+        "id": "sec_3",
+        "title": "3. Giao thức IPv4, Phân mảnh (*Fragmentation*), Subnetting & CIDR"
+      },
+      {
+        "id": "sec_4",
+        "title": "4. DHCP, NAT, IPv6, Tunneling & OpenFlow (SDN Data Plane)"
+      },
+      {
+        "id": "sec_5",
+        "title": "5. Thuật toán Định tuyến: Link State (Dijkstra) vs. Distance Vector (Bellman-Ford)"
+      },
+      {
+        "id": "sec_6",
+        "title": "6. Định tuyến phân cấp: AS, OSPF vs. BGP, Broadcast RPF & Anycast"
+      },
+      {
+        "id": "sec_7",
+        "title": "7. SDN Control Plane, ICMP & Quản trị mạng (SNMP, NETCONF/YANG)"
+      }
+    ]
+  },
+  {
+    "id": "chuong_5",
+    "number": 5,
+    "title": "Tầng Liên kết dữ liệu & LAN",
+    "subtitle": "EDC, Parity 2D/FEC, CRC, MAC/CSMA-CD, ARP, Ethernet Frame, Switch Self-Learning & VLAN 802.1Q (30 slide)",
+    "file": "chuong_5.md",
+    "sections": [
+      {
+        "id": "sec_0",
+        "title": "Tổng quan chương"
+      },
+      {
+        "id": "sec_1",
+        "title": "1. Vai trò & Dịch vụ của Tầng Liên kết Dữ liệu (Layer 2)"
+      },
+      {
+        "id": "sec_2",
+        "title": "2. Phát hiện và Sửa lỗi (EDC, Parity, FEC & CRC)"
+      },
+      {
+        "id": "sec_3",
+        "title": "3. Giao thức Đa truy cập (*Multiple Access Protocols — MAC*)"
+      },
+      {
+        "id": "sec_4",
+        "title": "4. Địa chỉ MAC & Giao thức ARP"
+      },
+      {
+        "id": "sec_5",
+        "title": "5. Ethernet & Thiết bị chuyển mạch (Switch)"
+      },
+      {
+        "id": "sec_6",
+        "title": "6. Mạng cục bộ ảo — VLAN & Chuẩn gắn thẻ IEEE 802.1Q"
+      }
+    ]
+  },
+  {
+    "id": "chuong_6",
+    "number": 6,
+    "title": "Mạng Không dây & Mạng Di động",
+    "subtitle": "Sóng vô tuyến, SNR/BER, CDMA, Wi-Fi 802.11, CSMA/CA, 4G/5G & Mobile IP (42 slide)",
+    "file": "chuong_6.md",
+    "sections": [
+      {
+        "id": "sec_0",
+        "title": "Tổng quan chương"
+      },
+      {
+        "id": "sec_1",
+        "title": "1. Phân biệt Không dây (*Wireless*) và Di động (*Mobility*) & Đặc tính sóng vô tuyến"
+      },
+      {
+        "id": "sec_2",
+        "title": "2. Đa truy cập phân chia theo mã — CDMA (*Code Division Multiple Access*)"
+      },
+      {
+        "id": "sec_3",
+        "title": "3. Wi-Fi (IEEE 802.11) & Giao thức CSMA/CA"
+      },
+      {
+        "id": "sec_4",
+        "title": "4. Mạng Di động (4G/5G) & Tính Di động (*Mobility* / Mobile IP)"
+      }
+    ]
+  },
+  {
+    "id": "chuong_7",
+    "number": 7,
+    "title": "An ninh Mạng máy tính",
+    "subtitle": "Mật mã đối xứng/RSA, Hash/MAC/Chữ ký số, PGP, TLS, IPsec, WEP/WPA2/WPA3, Firewall & IDS/IPS (44 slide)",
+    "file": "chuong_7.md",
+    "sections": [
+      {
+        "id": "sec_0",
+        "title": "Tổng quan chương"
+      },
+      {
+        "id": "sec_1",
+        "title": "1. Nền tảng An ninh Mạng & Các kiểu tấn công"
+      },
+      {
+        "id": "sec_2",
+        "title": "2. Mật mã học: Đối xứng, Bất đối xứng (RSA) & Thỏa thuận khóa (Diffie-Hellman)"
+      },
+      {
+        "id": "sec_3",
+        "title": "3. Hàm Băm (*Hash*), MAC & Chữ ký số (*Digital Signature*)"
+      },
+      {
+        "id": "sec_4",
+        "title": "4. Bảo mật phân tầng: PGP (Ứng dụng), TLS (Giao vận), IPsec (Mạng)"
+      },
+      {
+        "id": "sec_5",
+        "title": "5. Bảo mật Wi-Fi (WEP → WPA2 → WPA3)"
+      },
+      {
+        "id": "sec_6",
+        "title": "6. Tường lửa (*Firewalls*) & Hệ thống Phát hiện/Ngăn chặn Xâm nhập (*IDS/IPS*)"
+      }
+    ]
+  }
+]

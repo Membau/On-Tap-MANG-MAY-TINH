@@ -1,0 +1,311 @@
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import streamlit as st
+
+from src.gist_sync import is_gist_configured, save_user_profile
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+def inject_mobile_css() -> None:
+    """Apply minimal targeted CSS to prevent iPhone 15 pull-to-refresh and improve touch targets."""
+    st.html(
+        """
+        <style>
+        /* Chặn thao tác vuốt xuống làm tải lại trang (pull-to-refresh) trên Safari iPhone 15 */
+        html,
+        body,
+        [data-testid="stAppViewContainer"],
+        [data-testid="stMain"],
+        .main,
+        section.main {
+            overscroll-behavior-y: none !important;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Vùng bấm tối thiểu 44px cho ngón tay trên điện thoại */
+        button[kind="primary"],
+        button[kind="secondary"],
+        button[kind="tertiary"] {
+            min-height: 44px !important;
+        }
+
+        [data-testid="stRadio"] label {
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            background-color: #FFFFFF;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        [data-testid="stRadio"] label:hover {
+            background-color: #F4F7FB;
+            border-color: #005BAC;
+        }
+
+        /* Tối ưu padding trên màn hình điện thoại nhỏ */
+        @media (max-width: 640px) {
+            [data-testid="stMainBlockContainer"] {
+                padding-left: 0.9rem !important;
+                padding-right: 0.9rem !important;
+                padding-top: 1.1rem !important;
+                padding-bottom: 3rem !important;
+            }
+            h1 {
+                font-size: 1.55rem !important;
+            }
+            h2 {
+                font-size: 1.25rem !important;
+            }
+        }
+
+        /* Thanh cuộn ngang gọn cho bảng Markdown trên mobile */
+        [data-testid="stMarkdownContainer"] table {
+            display: block;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+        </style>
+        """
+    )
+
+
+def ensure_profile_shape(profile: dict[str, Any]) -> dict[str, Any]:
+    profile.setdefault("display_name", "")
+    profile.setdefault("study_done", {})
+    profile.setdefault("quiz_answers", {})
+    profile.setdefault("bookmarks", [])
+    profile.setdefault("wrong_ids", [])
+    return profile
+
+
+def sync_profile_now(force_silent: bool = False) -> tuple[bool, str]:
+    """Push current user's profile to GitHub Secret Gist and update sync status."""
+    username = st.session_state.get("username", "")
+    profile = st.session_state.get("profile")
+    if not username or not isinstance(profile, dict):
+        return False, "Chưa đăng nhập."
+
+    if not is_gist_configured():
+        st.session_state["sync_status"] = "local"
+        st.session_state["sync_message"] = "Chế độ Local (chưa cấu hình Gist Secrets)"
+        return False, st.session_state["sync_message"]
+
+    ok, msg = save_user_profile(username, profile)
+    if ok:
+        st.session_state["sync_status"] = "synced"
+        st.session_state["last_synced"] = msg
+        st.session_state["sync_message"] = f"Đã đồng bộ lúc {msg}"
+    else:
+        st.session_state["sync_status"] = "error"
+        st.session_state["sync_message"] = f"Lỗi đồng bộ: {msg}"
+        if not force_silent:
+            st.toast(st.session_state["sync_message"], icon=":material/cloud_off:")
+    return ok, msg
+
+
+def record_quiz_answer(q: dict[str, Any], selected: str) -> None:
+    """Save answer in profile, update wrong_ids, and auto-sync to Gist."""
+    profile = ensure_profile_shape(st.session_state["profile"])
+    qid = q["id"]
+    correct = str(q["correct_answer"]).strip().upper()
+    sel = selected.strip().upper()
+    is_correct = sel == correct
+
+    profile["quiz_answers"][qid] = {
+        "selected": sel,
+        "is_correct": is_correct,
+        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
+    }
+
+    wrong_ids: list[str] = profile["wrong_ids"]
+    if is_correct:
+        if qid in wrong_ids:
+            wrong_ids.remove(qid)
+    else:
+        if qid not in wrong_ids:
+            wrong_ids.append(qid)
+
+    sync_profile_now(force_silent=True)
+
+
+def clear_quiz_answer(qid: str) -> None:
+    profile = ensure_profile_shape(st.session_state["profile"])
+    profile["quiz_answers"].pop(qid, None)
+    sync_profile_now(force_silent=True)
+
+
+def toggle_bookmark(qid: str) -> None:
+    profile = ensure_profile_shape(st.session_state["profile"])
+    bookmarks: list[str] = profile["bookmarks"]
+    if qid in bookmarks:
+        bookmarks.remove(qid)
+    else:
+        bookmarks.append(qid)
+    sync_profile_now(force_silent=True)
+
+
+@st.fragment
+def render_question_card(q: dict[str, Any], key_prefix: str = "q", display_index: int | None = None) -> None:
+    """Render a single question card inside @st.fragment for zero-jump iPhone 15 feedback."""
+    profile = ensure_profile_shape(st.session_state["profile"])
+    qid = q["id"]
+    ans_entry = profile["quiz_answers"].get(qid)
+    selected_so_far = ans_entry.get("selected") if isinstance(ans_entry, dict) else None
+    is_bookmarked = qid in profile["bookmarks"]
+    options: dict[str, str] = q.get("options", {})
+    option_keys = [k for k in ("A", "B", "C", "D", "E") if k in options and options[k]]
+    correct_key = str(q.get("correct_answer", "")).strip().upper()
+    answer_source = str(q.get("answer_source", "Giảng viên giải"))
+
+    with st.container(border=True):
+        # Header row
+        head_cols = st.columns([5, 1], vertical_alignment="center")
+        with head_cols[0]:
+            label_num = f"Câu {display_index}" if display_index is not None else qid
+            badge_src = (
+                ":green-badge[:material/verified: Đáp án đề gốc]"
+                if "đề gốc" in answer_source.lower()
+                else ":blue-badge[:material/school: Giảng viên giải]"
+            )
+            st.markdown(
+                f"**{label_num}** · :gray-badge[Ch.{q.get('chapter', '?')}] {badge_src}"
+            )
+            exams = q.get("source_exams", [])
+            if exams:
+                st.caption(f":material/description: Nguồn: {', '.join(exams)}")
+        with head_cols[1]:
+            bm_icon = ":material/star:" if is_bookmarked else ":material/star_border:"
+            bm_help = "Bỏ đánh dấu sao" if is_bookmarked else "Đánh dấu sao để ôn lại"
+            if is_bookmarked:
+                st.button(
+                    "Đã lưu",
+                    icon=bm_icon,
+                    key=f"{key_prefix}_bm_{qid}",
+                    help=bm_help,
+                    type="primary",
+                    width="stretch",
+                    on_click=toggle_bookmark,
+                    args=(qid,),
+                )
+            else:
+                st.button(
+                    "Lưu",
+                    icon=bm_icon,
+                    key=f"{key_prefix}_bm_{qid}",
+                    help=bm_help,
+                    type="secondary",
+                    width="stretch",
+                    on_click=toggle_bookmark,
+                    args=(qid,),
+                )
+
+        st.markdown(q.get("question_vi", ""))
+
+        # Optional diagram image
+        img_rel = q.get("image")
+        if img_rel:
+            img_path = BASE_DIR / img_rel
+            if img_path.exists():
+                st.image(
+                    str(img_path),
+                    alt=f"Sơ đồ minh họa cho {qid}",
+                    width="stretch",
+                )
+
+        # Options as touch-friendly vertical buttons (instant reveal via on_click inside @st.fragment)
+        if selected_so_far is None:
+            for opt_key in option_keys:
+                opt_text = options[opt_key]
+                st.button(
+                    f"**{opt_key}.** {opt_text}",
+                    key=f"{key_prefix}_opt_{qid}_{opt_key}",
+                    width="stretch",
+                    on_click=record_quiz_answer,
+                    args=(q, opt_key),
+                )
+        else:
+            # Show locked visual summary of choices with clear markers
+            for opt_key in option_keys:
+                opt_text = options[opt_key]
+                if opt_key == correct_key:
+                    st.success(f"**{opt_key}.** {opt_text}", icon=":material/check_circle:")
+                elif opt_key == selected_so_far and opt_key != correct_key:
+                    st.error(f"**{opt_key}.** {opt_text} *(Bạn chọn)*", icon=":material/cancel:")
+                else:
+                    st.container(border=True).markdown(f"**{opt_key}.** {opt_text}")
+
+            # Result banner
+            if selected_so_far == correct_key:
+                st.success(
+                    f"**Chính xác!** Đáp án đúng là **{correct_key}** ({answer_source}).",
+                    icon=":material/task_alt:",
+                )
+            else:
+                st.error(
+                    f"**Chưa đúng!** Bạn chọn **{selected_so_far}**, đáp án đúng là **{correct_key}** ({answer_source}).",
+                    icon=":material/error:",
+                )
+
+            # Source key warning if applicable
+            if q.get("key_warning"):
+                st.warning(
+                    f"**Lưu ý về đáp án đề gốc:** {q['key_warning']}",
+                    icon=":material/warning:",
+                )
+
+            # Detailed per-option explanation
+            with st.container(border=True):
+                st.markdown(":material/psychology: **Giải thích chi tiết từng phương án**")
+                st.markdown(q.get("explanation", "Đang cập nhật giải thích."))
+
+            action_cols = st.columns([2, 3], vertical_alignment="center")
+            with action_cols[0]:
+                st.button(
+                    "Làm lại câu này",
+                    icon=":material/refresh:",
+                    key=f"{key_prefix}_retry_{qid}",
+                    width="stretch",
+                    on_click=clear_quiz_answer,
+                    args=(qid,),
+                )
+            with action_cols[1]:
+                sync_msg = st.session_state.get("sync_message", "")
+                if sync_msg:
+                    st.caption(f":material/cloud_done: {sync_msg}")
+
+
+@st.fragment
+def render_section_checkbox(chapter_id: str, section_id: str, section_title: str) -> None:
+    """Fragment-isolated checkbox to mark a study guide section completed & auto-sync."""
+    profile = ensure_profile_shape(st.session_state["profile"])
+    study_done: dict[str, list[str]] = profile["study_done"]
+    ch_list = study_done.setdefault(chapter_id, [])
+    currently_done = section_id in ch_list
+
+    new_val = st.checkbox(
+        f"Đã ôn xong: {section_title}",
+        value=currently_done,
+        key=f"chk_study_{chapter_id}_{section_id}",
+    )
+    if new_val != currently_done:
+        if new_val and section_id not in ch_list:
+            ch_list.append(section_id)
+        elif not new_val and section_id in ch_list:
+            ch_list.remove(section_id)
+        ok, msg = sync_profile_now(force_silent=True)
+        if ok:
+            st.caption(f":material/cloud_done: Đã lưu tiến độ lúc {msg}")
+        elif not is_gist_configured():
+            st.caption(":material/computer: Đã lưu tạm trên phiên làm việc Local")
+        else:
+            st.caption(f":material/cloud_off: {msg}")

@@ -1,0 +1,21 @@
+# Raw source materials (~80MB) - không push lên GitHub
+slide/
+Test For Revision/
+With Keys/
+ÔN THI MMT/
+
+# Secrets & local configs
+.streamlit/secrets.toml
+
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
