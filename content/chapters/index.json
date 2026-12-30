@@ -148,6 +148,10 @@
       {
         "id": "sec_7",
         "title": "7. SDN Control Plane, ICMP & Quản trị mạng (SNMP, NETCONF/YANG)"
+      },
+      {
+        "id": "sec_8",
+        "title": "8. Hướng dẫn giải chi tiết các dạng bài tập tính toán IP (dạng nhị phân)"
       }
     ]
   },
@@ -185,6 +189,10 @@
       {
         "id": "sec_6",
         "title": "6. Mạng cục bộ ảo — VLAN & Chuẩn gắn thẻ IEEE 802.1Q"
+      },
+      {
+        "id": "sec_7",
+        "title": "7. Hướng dẫn giải dạng bài đếm Collision Domain & Broadcast Domain"
       }
     ]
   },

@@ -145,3 +145,35 @@ Khi nối hàng trăm máy chung một hệ thống Switch phẳng:
   - **TPID (2 bytes):** Giá trị cố định `0x8100` báo hiệu khung 802.1Q.
   - **TCI (2 bytes):** Gồm **12-bit VLAN ID** (định danh tối đa $2^{12}$ VLAN) và **3-bit độ ưu tiên**.
   - Lưu ý: Khi chèn/bóc Tag 802.1Q, Switch **bắt buộc phải tính lại trường CRC** ở cuối khung!
+
+## 7. Hướng dẫn giải dạng bài đếm Collision Domain & Broadcast Domain
+
+### 7.1. Quy tắc vàng theo tầng thiết bị
+| Thiết bị | Tầng OSI | Chia *Collision Domain*? | Chia *Broadcast Domain*? | Quy tắc đếm nhanh |
+| :--- | :---: | :---: | :---: | :--- |
+| **Repeater, Hub** | Tầng 1 (Physical) | **Không** | **Không** | Gom chung toàn bộ thiết bị nối vào chúng thành **1 miền va chạm** |
+| **Bridge, Switch** (không VLAN) | Tầng 2 (Data Link) | **Có (mỗi cổng = 1 CD)** | **Không** | Mỗi cổng hoạt động tạo 1 CD riêng; tất cả vẫn chung **1 BD** |
+| **Switch có chia VLAN** | Tầng 2 (Logic) | **Có (mỗi cổng = 1 CD)** | **Có (mỗi VLAN = 1 BD)** | Mỗi cổng = 1 CD; mỗi VLAN độc lập = 1 BD |
+| **Router** | Tầng 3 (Network) | **Có (mỗi cổng = 1 CD)** | **Có (mỗi cổng = 1 BD)** | Chặn cả va chạm lẫn gói broadcast Layer 2 |
+
+### 7.2. Quy trình 3 bước đếm nhanh không bị bẫy
+1. **Bước 1 — Đếm Broadcast Domain (BD):**
+   - Tưởng tượng **xóa bỏ** Hub, Repeater và Switch (trừ đường chia VLAN).
+   - Mỗi nhánh mạng độc lập bị ngăn cách bởi **Router** (hoặc **VLAN**) = **1 Broadcast Domain**. (Nhớ tính cả liên kết WAN nối giữa 2 Router!)
+2. **Bước 2 — Gom cụm Layer 1:**
+   - Gộp mọi nhóm máy tính nối nhau **chỉ qua Hub / Repeater** thành **1 khối duy nhất** (1 khối = 1 CD).
+3. **Bước 3 — Đếm Collision Domain (CD):**
+   - Đếm tổng số **liên kết điểm-điểm** bị cô lập bởi cổng **Switch / Bridge / Router** (mỗi dây cáp nối Switch–Host, Switch–Switch, Switch–Hub, Switch–Router, Router–Router = **1 CD**).
+   - **Bẫy kinh điển:** Dây cáp uplink nối giữa **2 Switch** (hoặc **2 Router**) **chỉ tính là 1 CD** (đừng cộng thành 2 cổng = 2 CD!).
+
+### 7.3. Các ví dụ giải mẫu kinh điển
+1. **88 máy tính, 10 Hub và 2 Repeater (không có Switch hay Router):**
+   - Mọi thiết bị đều chỉ ở Tầng 1 → **Collision Domain = `1`**, **Broadcast Domain = `1`**.
+2. **Switch 8 cổng: 5 cổng cắm 5 máy tính, 3 cổng cắm 3 Hub (mỗi Hub 10 máy):**
+   - Mỗi cổng Switch = 1 CD (cả nhánh Hub phía sau 1 cổng gom lại thành 1 CD) → **CD = `5 + 3 = 8`**, **BD = `1`**.
+3. **2 Switch nối nhau bằng 1 cáp uplink; Switch 1 gắn 6 máy, Switch 2 gắn 8 máy (không VLAN):**
+   - 6 dây (S1–host) + 8 dây (S2–host) + 1 dây uplink (S1–S2) → **CD = `6 + 8 + 1 = 15`**, **BD = `1`**.
+4. **Router 2 cổng LAN: cổng 1 nối Switch (10 máy), cổng 2 nối Hub (12 máy):**
+   - Phía Switch: 10 dây (S–host) + 1 dây (R–S) = `11 CD`.
+   - Phía Hub: toàn bộ nhánh Hub + dây nối Router gom thành `1 CD`.
+   - Tổng: **CD = `11 + 1 = 12`**, **BD = `2`** (do Router có 2 cổng LAN tách biệt).

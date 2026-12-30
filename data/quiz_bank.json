@@ -7630,7 +7630,7 @@
     "correct_answer": "A",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Octet đầu tiên là 115, nằm trong khoảng 1–126 nên thuộc lớp A.",
+    "explanation": "Octet đầu tiên là 115, nằm trong khoảng 1–126 nên thuộc lớp A.\n\n**Phân tích nhị phân:**\n- `115.45.200.12` → `01110011.00101101.11001000.00001100` (octet 1 = `115` (`01110011₂`, bắt đầu bằng bit **`0`** → Lớp A))",
     "image": null
   },
   {
@@ -7652,7 +7652,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Byte đầu bắt đầu bằng hai bit 10 là đặc trưng của lớp B.",
+    "explanation": "Byte đầu bắt đầu bằng hai bit 10 là đặc trưng của lớp B.\n\n**Phân tích nhị phân:**\n- Byte đầu `10110011₂` = $128 + 32 + 16 + 2 + 1 = 179$.\n- Hai bit đầu là **`10`** (`10|110011₂`) → nằm trong khoảng `10000000₂`–`10111111₂` (`128–191`) → **Lớp B**.",
     "image": null
   },
   {
@@ -7674,7 +7674,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Dải Private lớp B là 172.16.0.0/12 (từ 172.16.0.0 đến 172.31.255.255).",
+    "explanation": "Dải Private lớp B là 172.16.0.0/12 (từ 172.16.0.0 đến 172.31.255.255).\n\n**Phân tích nhị phân:**\n- `172.16.0.0` → `10101100.00010000.00000000.00000000` (octet 1 = `172` (`10101100₂`, bắt đầu bằng **`10`** → Lớp B))\n- `172.31.255.255` → `10101100.00011111.11111111.11111111` (octet 1 = `172` (`10101100₂`, bắt đầu bằng **`10`** → Lớp B))",
     "image": null
   },
   {
@@ -7696,7 +7696,7 @@
     "correct_answer": "C",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Toàn bộ dải 127.0.0.0/8 dành cho Loopback.",
+    "explanation": "Toàn bộ dải 127.0.0.0/8 dành cho Loopback.\n\n**Phân tích nhị phân:**\n- `127.0.0.1` → `01111111.00000000.00000000.00000001` (octet 1 = `127` (`01111111₂`, bắt đầu bằng bit **`0`** — dải Loopback `127.0.0.0/8`))",
     "image": null
   },
   {
@@ -7718,7 +7718,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Lớp D có 4 bit đầu là 1110, tương ứng octet đầu từ 224 đến 239.",
+    "explanation": "Lớp D có 4 bit đầu là 1110, tương ứng octet đầu từ 224 đến 239.\n\n**Phân tích nhị phân:**\n- `224.0.0.0` → `11100000.00000000.00000000.00000000` (octet 1 = `224` (`11100000₂`, bắt đầu bằng **`1110`** → Lớp D / Multicast))\n- `239.255.255.255` → `11101111.11111111.11111111.11111111` (octet 1 = `239` (`11101111₂`, bắt đầu bằng **`1110`** → Lớp D / Multicast))",
     "image": null
   },
   {
@@ -7740,7 +7740,7 @@
     "correct_answer": "C",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Lớp C dùng 24 bit đầu làm phần mạng (/24), tương ứng 255.255.255.0.",
+    "explanation": "Lớp C dùng 24 bit đầu làm phần mạng (/24), tương ứng 255.255.255.0.\n\n**Phân tích nhị phân:**\n- `255.255.255.0` → `11111111.11111111.11111111.00000000` (octet 1 = `255` (`11111111₂`, bắt đầu bằng **`1111`** → Lớp E))",
     "image": null
   },
   {
@@ -7762,7 +7762,7 @@
     "correct_answer": "D",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "10.0.255.255 thuộc lớp A (mask 255.0.0.0), địa chỉ Broadcast là 10.255.255.255 nên .0.255.255 vẫn là host hợp lệ.",
+    "explanation": "10.0.255.255 thuộc lớp A (mask 255.0.0.0), địa chỉ Broadcast là 10.255.255.255 nên .0.255.255 vẫn là host hợp lệ.\n\n**Phân tích nhị phân:**\n- `10.0.255.255` → `00001010.00000000.11111111.11111111` (octet 1 = `10` (`00001010₂`, bắt đầu bằng bit **`0`** → Lớp A))",
     "image": null
   },
   {
@@ -7784,7 +7784,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Dải Private lớp B chỉ đến 172.31.255.255, nên 172.32.x.x là Public lớp B.",
+    "explanation": "Dải Private lớp B chỉ đến 172.31.255.255, nên 172.32.x.x là Public lớp B.\n\n**Phân tích nhị phân:**\n- `172.32.5.1` → `10101100.00100000.00000101.00000001` (octet 1 = `172` (`10101100₂`, bắt đầu bằng **`10`** → Lớp B))",
     "image": null
   },
   {
@@ -7806,7 +7806,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "135 thuộc lớp B (mask /16), giữ nguyên 2 octet đầu, đặt 2 octet sau bằng 0.",
+    "explanation": "135 thuộc lớp B (mask /16), giữ nguyên 2 octet đầu, đặt 2 octet sau bằng 0.\n\n**Phân tích nhị phân:**\n- `135.20.44.99` → `10000111.00010100.00101100.01100011` (octet 1 = `135` (`10000111₂`, bắt đầu bằng **`10`** → Lớp B))\n- `135.20.0.0` → `10000111.00010100.00000000.00000000` (octet 1 = `135` (`10000111₂`, bắt đầu bằng **`10`** → Lớp B))",
     "image": null
   },
   {
@@ -7828,7 +7828,7 @@
     "correct_answer": "C",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "198 thuộc lớp C (mask /24), đặt toàn bộ octet cuối bằng 255.",
+    "explanation": "198 thuộc lớp C (mask /24), đặt toàn bộ octet cuối bằng 255.\n\n**Phân tích nhị phân:**\n- `198.51.100.42` → `11000110.00110011.01100100.00101010` (octet 1 = `198` (`11000110₂`, bắt đầu bằng **`110`** → Lớp C))\n- `198.51.100.255` → `11000110.00110011.01100100.11111111` (octet 1 = `198` (`11000110₂`, bắt đầu bằng **`110`** → Lớp C))",
     "image": null
   },
   {
@@ -7850,7 +7850,7 @@
     "correct_answer": "C",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Lớp A có 24 bit host: 2^24 - 2 = 16,777,214 host.",
+    "explanation": "Lớp A có 24 bit host: 2^24 - 2 = 16,777,214 host.\n\n**Phân tích nhị phân:**\n- Mask mặc định lớp A (`/8`): `11111111 | 00000000.00000000.00000000` (`255.0.0.0`).\n- Còn **24 bit `0`** cho phần Host → tổng $2^{24} = 16{,}777{,}216$ địa chỉ, trừ 2 (toàn `0` = Network, toàn `1` = Broadcast) = **`16,777,214`** host.",
     "image": null
   },
   {
@@ -7872,7 +7872,7 @@
     "correct_answer": "C",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "4 bit đầu là 1110 tương ứng với lớp D.",
+    "explanation": "4 bit đầu là 1110 tương ứng với lớp D.\n\n**Phân tích nhị phân:**\n- Byte đầu `11101100₂` = $128 + 64 + 32 + 8 + 4 = 236$.\n- Bốn bit đầu là **`1110`** (`1110|1100₂`) → nằm trong `11100000₂`–`11101111₂` (`224–239`) → **Lớp D (Multicast)**.",
     "image": null
   },
   {
@@ -7894,7 +7894,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "/26 có 2 bit 1 ở octet cuối (11000000) = 128 + 64 = 192.",
+    "explanation": "/26 có 2 bit 1 ở octet cuối (11000000) = 128 + 64 = 192.\n\n**Phân tích nhị phân:**\n```text\nMask /26 (255.255.255.192): 11111111.11111111.11111111.11|000000\nĐáp án 255.255.255.192   : 11111111.11111111.11111111.11|000000\n```",
     "image": null
   },
   {
@@ -7916,7 +7916,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "256 - 224 = 32.",
+    "explanation": "256 - 224 = 32.\n\n**Phân tích nhị phân:**\n```text\n255.255.255.224   : 11111111.11111111.11111111.11100000\n```",
     "image": null
   },
   {
@@ -7938,7 +7938,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Số bit host = 32 - 27 = 5. Số host khả dụng = 2^5 - 2 = 30.",
+    "explanation": "Số bit host = 32 - 27 = 5. Số host khả dụng = 2^5 - 2 = 30.\n\n**Phân tích nhị phân:**\n- Mask `/27`: `11111111.11111111.11111111.111|00000` (`255.255.255.224`).\n- Sau vạch `|` còn **5 bit `0`** (host) → $2^5 - 2 = 32 - 2 =$ **`30`** host khả dụng.",
     "image": null
   },
   {
@@ -7960,7 +7960,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "/26 có bước nhảy 64 (các mạng .0, .64, .128, .192). Số 75 thuộc khoảng [64, 127].",
+    "explanation": "/26 có bước nhảy 64 (các mạng .0, .64, .128, .192). Số 75 thuộc khoảng [64, 127].\n\n**Phân tích nhị phân:**\n```text\n192.168.10.75/26  : 11000000.10101000.00001010.01|001011\nMask /26 (255.255.255.192): 11111111.11111111.11111111.11|000000\nĐáp án 192.168.10.64     : 11000000.10101000.00001010.01|000000\n```",
     "image": null
   },
   {
@@ -7982,7 +7982,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Mạng kế tiếp bắt đầu tại .128 nên Broadcast là 128 - 1 = .127.",
+    "explanation": "Mạng kế tiếp bắt đầu tại .128 nên Broadcast là 128 - 1 = .127.\n\n**Phân tích nhị phân:**\n```text\n192.168.10.75/26  : 11000000.10101000.00001010.01|001011\nMask /26 (255.255.255.192): 11111111.11111111.11111111.11|000000\nĐáp án 192.168.10.127    : 11000000.10101000.00001010.01|111111\n```",
     "image": null
   },
   {
@@ -8004,7 +8004,7 @@
     "correct_answer": "C",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "/30 còn 2 bit host, cung cấp 2^2 - 2 = 2 địa chỉ host khả dụng.",
+    "explanation": "/30 còn 2 bit host, cung cấp 2^2 - 2 = 2 địa chỉ host khả dụng.\n\n**Phân tích nhị phân:**\n- Cần 2 host → giữ **2 bit `0`** ở cuối ($2^2 - 2 = 2$), phần còn lại là $32 - 2 = 30$ bit `1`.\n- Mask `/30`: `11111111.11111111.11111111.111111|00` (`255.255.255.252`).",
     "image": null
   },
   {
@@ -8026,7 +8026,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "/20 là 255.255.240.0, bước nhảy 16 ở octet 3 (0, 16, 32, 48). Số 45 nằm trong [32, 47].",
+    "explanation": "/20 là 255.255.240.0, bước nhảy 16 ở octet 3 (0, 16, 32, 48). Số 45 nằm trong [32, 47].\n\n**Phân tích nhị phân:**\n```text\n172.16.45.100/20  : 10101100.00010000.0010|1101.01100100\nMask /20 (255.255.240.0): 11111111.11111111.1111|0000.00000000\nĐáp án 172.16.32.0       : 10101100.00010000.0010|0000.00000000\n```",
     "image": null
   },
   {
@@ -8048,7 +8048,7 @@
     "correct_answer": "A",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Mạng bắt đầu từ 172.16.32.0, mạng kế tiếp là 172.16.48.0 nên Broadcast là 172.16.47.255.",
+    "explanation": "Mạng bắt đầu từ 172.16.32.0, mạng kế tiếp là 172.16.48.0 nên Broadcast là 172.16.47.255.\n\n**Phân tích nhị phân:**\n```text\n172.16.45.100/20  : 10101100.00010000.0010|1101.01100100\nMask /20 (255.255.240.0): 11111111.11111111.1111|0000.00000000\nĐáp án 172.16.47.255     : 10101100.00010000.0010|1111.11111111\n```",
     "image": null
   },
   {
@@ -8070,7 +8070,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "2^2 = 4 (thiếu), 2^3 = 8 >= 6 nên cần mượn 3 bit (/27).",
+    "explanation": "2^2 = 4 (thiếu), 2^3 = 8 >= 6 nên cần mượn 3 bit (/27).\n\n**Phân tích nhị phân:**\n- Mask gốc `/24`: `11111111.11111111.11111111 | 00000000`.\n- Mượn **3 bit** sang phần mạng → `/27`: `11111111.11111111.11111111.111|00000` → tạo $2^3 = 8 \\ge 6$ mạng con (mỗi mạng còn 5 bit host = 30 host).",
     "image": null
   },
   {
@@ -8092,7 +8092,7 @@
     "correct_answer": "C",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Bước nhảy 16: mạng 1 là [0..15], mạng 2 là [16..31], nên .31 là Broadcast.",
+    "explanation": "Bước nhảy 16: mạng 1 là [0..15], mạng 2 là [16..31], nên .31 là Broadcast.\n\n**Phân tích nhị phân:**\n```text\n255.255.255.240   : 11111111.11111111.11111111.1111|0000\nMask /28 (255.255.255.240): 11111111.11111111.11111111.1111|0000\nĐáp án 192.168.1.31      : 11000000.10101000.00000001.0001|1111\n```",
     "image": null
   },
   {
@@ -8114,7 +8114,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "/27 có bước nhảy 32. A (.30) thuộc [0, 31], còn B (.33) thuộc [32, 63].",
+    "explanation": "/27 có bước nhảy 32. A (.30) thuộc [0, 31], còn B (.33) thuộc [32, 63].\n\n**Phân tích nhị phân:**\n```text\n192.168.1.30/27   : 11000000.10101000.00000001.000|11110\n192.168.1.33/27   : 11000000.10101000.00000001.001|00001\nMask /27 (255.255.255.224): 11111111.11111111.11111111.111|00000\n```",
     "image": null
   },
   {
@@ -8136,7 +8136,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Sắp xếp từ lớn đến nhỏ giúp tránh chồng lấp địa chỉ và tiết kiệm không gian IP.",
+    "explanation": "Sắp xếp từ lớn đến nhỏ giúp tránh chồng lấp địa chỉ và tiết kiệm không gian IP.\n\n**Phân tích nhị phân:**\n- Minh họa căn biên nhị phân khi cấp phòng lớn trước:\n  - `/26` (62 host): `11111111.11111111.11111111.11|000000` — 6 bit cuối = `000000` (bội số `64`)\n  - `/27` (30 host): `11111111.11111111.11111111.111|00000` — 5 bit cuối = `00000` (bội số `32`)\n  - `/28` (14 host): `11111111.11111111.11111111.1111|0000` — 4 bit cuối = `0000` (bội số `16`)\n- Cấp từ lớn xuống nhỏ đảm bảo các subnet sau luôn rơi đúng biên bit `0`, không bị phân mảnh.",
     "image": null
   },
   {
@@ -8158,7 +8158,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "/26 có 6 bit host -> 2^6 - 2 = 62 >= 55. (/27 chỉ có 30 host).",
+    "explanation": "/26 có 6 bit host -> 2^6 - 2 = 62 >= 55. (/27 chỉ có 30 host).\n\n**Phân tích nhị phân:**\n- Thử $h = 5$: `...111|00000` → $2^5 - 2 = 30 < 55$ (thiếu).\n- Chọn $h = 6$: `11111111.11111111.11111111.11|000000` (`/26`) → $2^6 - 2 = 62 \\ge 55$ (đủ, tối ưu).",
     "image": null
   },
   {
@@ -8180,7 +8180,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "/25 chia đôi octet cuối thành [0..127] và [128..255]. Số 130 nằm trong dải host [129..254].",
+    "explanation": "/25 chia đôi octet cuối thành [0..127] và [128..255]. Số 130 nằm trong dải host [129..254].\n\n**Phân tích nhị phân:**\n```text\n10.1.2.130/25     : 00001010.00000001.00000010.1|0000010\nMask /25 (255.255.255.128): 11111111.11111111.11111111.1|0000000\nĐáp án 10.1.2.129        : 00001010.00000001.00000010.1|0000001\nĐáp án 10.1.2.254        : 00001010.00000001.00000010.1|1111110\n```",
     "image": null
   },
   {
@@ -8202,7 +8202,7 @@
     "correct_answer": "A",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Phần Host được biểu diễn bằng các bit 0 trong Subnet Mask (có 2 bit 0).",
+    "explanation": "Phần Host được biểu diễn bằng các bit 0 trong Subnet Mask (có 2 bit 0).\n\n**Phân tích nhị phân:**\n- Octet cuối Subnet Mask: `111111|00₂` (= `252`).\n- Gồm **6 bit `1`** (phần mạng, prefix `/30`) và **2 bit `0`** (phần host).",
     "image": null
   },
   {
@@ -8224,7 +8224,7 @@
     "correct_answer": "C",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "2^10 - 2 = 1022 >= 1000 -> cần 10 bit host -> Prefix = 32 - 10 = /22.",
+    "explanation": "2^10 - 2 = 1022 >= 1000 -> cần 10 bit host -> Prefix = 32 - 10 = /22.\n\n**Phân tích nhị phân:**\n```text\n150.100.0.0/16    : 10010110.01100100 | 00000000.00000000\nMask /16 (255.255.0.0): 11111111.11111111 | 00000000.00000000\n```",
     "image": null
   },
   {
@@ -8246,7 +8246,7 @@
     "correct_answer": "C",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Số bit mượn thêm = 22 - 16 = 6 bit -> 2^6 = 64 mạng con.",
+    "explanation": "Số bit mượn thêm = 22 - 16 = 6 bit -> 2^6 = 64 mạng con.\n\n**Phân tích nhị phân:**\n```text\n150.100.0.0/16    : 10010110.01100100 | 00000000.00000000\nMask /16 (255.255.0.0): 11111111.11111111 | 00000000.00000000\n```",
     "image": null
   },
   {
@@ -8268,7 +8268,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Host đầu tiên luôn bằng địa chỉ Network + 1.",
+    "explanation": "Host đầu tiên luôn bằng địa chỉ Network + 1.\n\n**Phân tích nhị phân:**\n```text\n192.168.50.192/29 : 11000000.10101000.00110010.11000|000\nMask /29 (255.255.255.248): 11111111.11111111.11111111.11111|000\nĐáp án 192.168.50.193    : 11000000.10101000.00110010.11000|001\n```",
     "image": null
   },
   {
@@ -8290,7 +8290,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Với h = 4 thì 2^4 - 2 = 14 host (thiếu). Phải chọn h = 5 (2^5 - 2 = 30 host) -> Prefix = 32 - 5 = /27 (255.255.255.224).",
+    "explanation": "Với h = 4 thì 2^4 - 2 = 14 host (thiếu). Phải chọn h = 5 (2^5 - 2 = 30 host) -> Prefix = 32 - 5 = /27 (255.255.255.224).\n\n**Phân tích nhị phân:**\n```text\nMask /27 (255.255.255.224): 11111111.11111111.11111111.111|00000\nĐáp án 255.255.255.224   : 11111111.11111111.11111111.111|00000\n```",
     "image": null
   },
   {
@@ -8312,7 +8312,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "/27 chỉ cho 30 host (không đủ). Cần h = 6 bit host (2^6 - 2 = 62 host) -> /26 (255.255.255.192).",
+    "explanation": "/27 chỉ cho 30 host (không đủ). Cần h = 6 bit host (2^6 - 2 = 62 host) -> /26 (255.255.255.192).\n\n**Phân tích nhị phân:**\n```text\nMask /26 (255.255.255.192): 11111111.11111111.11111111.11|000000\nĐáp án 255.255.255.192   : 11111111.11111111.11111111.11|000000\n```",
     "image": null
   },
   {
@@ -8334,7 +8334,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Với h = 6 thì 2^6 - 2 = 62 host, vừa đủ yêu cầu -> /26 (255.255.255.192).",
+    "explanation": "Với h = 6 thì 2^6 - 2 = 62 host, vừa đủ yêu cầu -> /26 (255.255.255.192).\n\n**Phân tích nhị phân:**\n```text\nMask /26 (255.255.255.192): 11111111.11111111.11111111.11|000000\nĐáp án 255.255.255.192   : 11111111.11111111.11111111.11|000000\n```",
     "image": null
   },
   {
@@ -8356,7 +8356,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "2^3 - 2 = 6 host -> cần 3 bit host -> Prefix = 32 - 3 = /29 (255.255.255.248).",
+    "explanation": "2^3 - 2 = 6 host -> cần 3 bit host -> Prefix = 32 - 3 = /29 (255.255.255.248).\n\n**Phân tích nhị phân:**\n```text\nMask /29 (255.255.255.248): 11111111.11111111.11111111.11111|000\nĐáp án 255.255.255.248   : 11111111.11111111.11111111.11111|000\n```",
     "image": null
   },
   {
@@ -8378,7 +8378,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "/25 chỉ có 2^7 - 2 = 126 host (thiếu). Phải chọn h = 8 (2^8 - 2 = 254 host) -> /24 (255.255.255.0).",
+    "explanation": "/25 chỉ có 2^7 - 2 = 126 host (thiếu). Phải chọn h = 8 (2^8 - 2 = 254 host) -> /24 (255.255.255.0).\n\n**Phân tích nhị phân:**\n```text\n172.16.0.0/16     : 10101100.00010000 | 00000000.00000000\nMask /16 (255.255.0.0): 11111111.11111111 | 00000000.00000000\nĐáp án 255.255.255.0     : 11111111.11111111 | 11111111.00000000\n```",
     "image": null
   },
   {
@@ -8400,7 +8400,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Tìm s sao cho 2^s >= 10 -> s = 4 (2^4 = 16 mạng con). Lớp C mượn 4 bit -> /24 + 4 = /28 (255.255.255.240).",
+    "explanation": "Tìm s sao cho 2^s >= 10 -> s = 4 (2^4 = 16 mạng con). Lớp C mượn 4 bit -> /24 + 4 = /28 (255.255.255.240).\n\n**Phân tích nhị phân:**\n```text\nMask /28 (255.255.255.240): 11111111.11111111.11111111.1111|0000\nĐáp án 255.255.255.240   : 11111111.11111111.11111111.1111|0000\n```",
     "image": null
   },
   {
@@ -8422,7 +8422,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "2^9 - 2 = 510 host >= 500 -> cần 9 bit host -> Prefix = 32 - 9 = /23 (255.255.254.0).",
+    "explanation": "2^9 - 2 = 510 host >= 500 -> cần 9 bit host -> Prefix = 32 - 9 = /23 (255.255.254.0).\n\n**Phân tích nhị phân:**\n```text\n172.20.0.0/16     : 10101100.00010100 | 00000000.00000000\nMask /16 (255.255.0.0): 11111111.11111111 | 00000000.00000000\nĐáp án 255.255.254.0     : 11111111.11111111 | 11111110.00000000\n```",
     "image": null
   },
   {
@@ -8444,7 +8444,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "2^4 = 16 (thiếu), 2^5 = 32 >= 30 -> mượn 5 bit từ /16 thành /21 (255.255.248.0).",
+    "explanation": "2^4 = 16 (thiếu), 2^5 = 32 >= 30 -> mượn 5 bit từ /16 thành /21 (255.255.248.0).\n\n**Phân tích nhị phân:**\n```text\nMask /21 (255.255.248.0): 11111111.11111111.11111|000.00000000\nĐáp án 255.255.248.0     : 11111111.11111111.11111|000.00000000\n```",
     "image": null
   },
   {
@@ -8466,7 +8466,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Cần 12 host -> h = 4 (2^4 - 2 = 14 host). Lớp C có 8 bit host -> còn 8 - 4 = 4 bit để chia subnet -> 2^4 = 16 subnet.",
+    "explanation": "Cần 12 host -> h = 4 (2^4 - 2 = 14 host). Lớp C có 8 bit host -> còn 8 - 4 = 4 bit để chia subnet -> 2^4 = 16 subnet.\n\n**Phân tích nhị phân:**\n- Cần tối thiểu 12 host → giữ **4 bit `0`** cuối ($2^4 - 2 = 14 \\ge 12$), tức prefix `/28`.\n- So sánh với `/24`: `11111111.11111111.11111111.1111|0000` → đã mượn **4 bit** (từ bit 25 đến 28) → tối đa $2^4 =$ **`16` subnet**.",
     "image": null
   },
   {
@@ -8488,7 +8488,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "2^2 - 2 = 2 host khả dụng -> h = 2 bit host -> Prefix = 32 - 2 = /30 (255.255.255.252).",
+    "explanation": "2^2 - 2 = 2 host khả dụng -> h = 2 bit host -> Prefix = 32 - 2 = /30 (255.255.255.252).\n\n**Phân tích nhị phân:**\n```text\nMask /30 (255.255.255.252): 11111111.11111111.11111111.111111|00\nĐáp án 255.255.255.252   : 11111111.11111111.11111111.111111|00\n```",
     "image": null
   },
   {
@@ -8510,7 +8510,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Cần 90 interfaces -> 2^h - 2 >= 90 -> h = 7 bit host -> Prefix = 32 - 7 = /25 (bước nhảy 128). Các subnet hợp lệ là 223.1.17.0/25 và 223.1.17.128/25.",
+    "explanation": "Cần 90 interfaces -> 2^h - 2 >= 90 -> h = 7 bit host -> Prefix = 32 - 7 = /25 (bước nhảy 128). Các subnet hợp lệ là 223.1.17.0/25 và 223.1.17.128/25.\n\n**Phân tích nhị phân:**\n```text\n223.1.17.0/24     : 11011111.00000001.00010001 | 00000000\nMask /25 (255.255.255.128): 11111111.11111111.11111111.1|0000000\nĐáp án 223.1.17.128/25   : 11011111.00000001.00010001.1|0000000\n→ Toàn bộ 7 bit host sau vạch `|` đều = 0 (Network ID hợp lệ)\n```",
     "image": null
   },
   {
@@ -8532,7 +8532,7 @@
     "correct_answer": "A",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Cần 50 interfaces -> h = 6 (2^6 - 2 = 62) -> /26 (bước nhảy 64: .0, .64, .128, .192). 192.168.10.64/26 là địa chỉ mạng hợp lệ.",
+    "explanation": "Cần 50 interfaces -> h = 6 (2^6 - 2 = 62) -> /26 (bước nhảy 64: .0, .64, .128, .192). 192.168.10.64/26 là địa chỉ mạng hợp lệ.\n\n**Phân tích nhị phân:**\n```text\n192.168.10.0/24   : 11000000.10101000.00001010 | 00000000\nMask /26 (255.255.255.192): 11111111.11111111.11111111.11|000000\nĐáp án 192.168.10.64/26  : 11000000.10101000.00001010.01|000000\n→ Toàn bộ 6 bit host sau vạch `|` đều = 0 (Network ID hợp lệ)\n```",
     "image": null
   },
   {
@@ -8554,7 +8554,7 @@
     "correct_answer": "A",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Cần 25 interfaces -> h = 5 (2^5 - 2 = 30) -> /27 (bước nhảy 32: .0, .32, .64, .96, .128...). Do đó 200.10.5.96/27 hợp lệ.",
+    "explanation": "Cần 25 interfaces -> h = 5 (2^5 - 2 = 30) -> /27 (bước nhảy 32: .0, .32, .64, .96, .128...). Do đó 200.10.5.96/27 hợp lệ.\n\n**Phân tích nhị phân:**\n```text\n200.10.5.0/24     : 11001000.00001010.00000101 | 00000000\nMask /27 (255.255.255.224): 11111111.11111111.11111111.111|00000\nĐáp án 200.10.5.96/27    : 11001000.00001010.00000101.011|00000\n→ Toàn bộ 5 bit host sau vạch `|` đều = 0 (Network ID hợp lệ)\n```",
     "image": null
   },
   {
@@ -8576,7 +8576,7 @@
     "correct_answer": "A",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Cần 12 interfaces -> h = 4 (2^4 - 2 = 14) -> /28 (bước nhảy 16: .0, .16, .32, .48...). 172.16.4.16/28 là hợp lệ.",
+    "explanation": "Cần 12 interfaces -> h = 4 (2^4 - 2 = 14) -> /28 (bước nhảy 16: .0, .16, .32, .48...). 172.16.4.16/28 là hợp lệ.\n\n**Phân tích nhị phân:**\n```text\n172.16.4.0/24     : 10101100.00010000.00000100 | 00000000\nMask /28 (255.255.255.240): 11111111.11111111.11111111.1111|0000\nĐáp án 172.16.4.16/28    : 10101100.00010000.00000100.0001|0000\n→ Toàn bộ 4 bit host sau vạch `|` đều = 0 (Network ID hợp lệ)\n```",
     "image": null
   },
   {
@@ -8598,7 +8598,7 @@
     "correct_answer": "A",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Cần 120 interfaces -> h = 7 (2^7 - 2 = 126) -> /25 (bước nhảy 128). Chỉ có .0/25 và .128/25 hợp lệ.",
+    "explanation": "Cần 120 interfaces -> h = 7 (2^7 - 2 = 126) -> /25 (bước nhảy 128). Chỉ có .0/25 và .128/25 hợp lệ.\n\n**Phân tích nhị phân:**\n```text\n10.0.50.0/24      : 00001010.00000000.00110010 | 00000000\nMask /25 (255.255.255.128): 11111111.11111111.11111111.1|0000000\nĐáp án 10.0.50.0/25      : 00001010.00000000.00110010.0|0000000\n→ Toàn bộ 7 bit host sau vạch `|` đều = 0 (Network ID hợp lệ)\n```",
     "image": null
   },
   {
@@ -8620,7 +8620,7 @@
     "correct_answer": "A",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Cần 6 interfaces -> h = 3 (2^3 - 2 = 6) -> /29 (bước nhảy 8: .0, .8, .16, .24, .32, .40...). 198.51.100.40/29 hợp lệ.",
+    "explanation": "Cần 6 interfaces -> h = 3 (2^3 - 2 = 6) -> /29 (bước nhảy 8: .0, .8, .16, .24, .32, .40...). 198.51.100.40/29 hợp lệ.\n\n**Phân tích nhị phân:**\n```text\n198.51.100.0/24   : 11000110.00110011.01100100 | 00000000\nMask /29 (255.255.255.248): 11111111.11111111.11111111.11111|000\nĐáp án 198.51.100.40/29  : 11000110.00110011.01100100.00101|000\n→ Toàn bộ 3 bit host sau vạch `|` đều = 0 (Network ID hợp lệ)\n```",
     "image": null
   },
   {
@@ -8642,7 +8642,7 @@
     "correct_answer": "A",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Cần 60 interfaces -> h = 6 (2^6 - 2 = 62) -> /26 (bước nhảy 64: .0, .64, .128, .192). 223.1.17.192/26 hợp lệ.",
+    "explanation": "Cần 60 interfaces -> h = 6 (2^6 - 2 = 62) -> /26 (bước nhảy 64: .0, .64, .128, .192). 223.1.17.192/26 hợp lệ.\n\n**Phân tích nhị phân:**\n```text\n223.1.17.0/24     : 11011111.00000001.00010001 | 00000000\nMask /26 (255.255.255.192): 11111111.11111111.11111111.11|000000\nĐáp án 223.1.17.192/26   : 11011111.00000001.00010001.11|000000\n→ Toàn bộ 6 bit host sau vạch `|` đều = 0 (Network ID hợp lệ)\n```",
     "image": null
   },
   {
@@ -8664,7 +8664,7 @@
     "correct_answer": "A",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Cần 400 interfaces -> h = 9 (2^9 - 2 = 510) -> /23 (bước nhảy 2 ở octet 3: 0.0, 2.0). Do đó 172.20.2.0/23 là hợp lệ.",
+    "explanation": "Cần 400 interfaces -> h = 9 (2^9 - 2 = 510) -> /23 (bước nhảy 2 ở octet 3: 0.0, 2.0). Do đó 172.20.2.0/23 là hợp lệ.\n\n**Phân tích nhị phân:**\n```text\n172.20.0.0/22     : 10101100.00010100.000000|00.00000000\nMask /23 (255.255.254.0): 11111111.11111111.1111111|0.00000000\nĐáp án 172.20.2.0/23     : 10101100.00010100.0000001|0.00000000\n→ Toàn bộ 9 bit host sau vạch `|` đều = 0 (Network ID hợp lệ)\n```",
     "image": null
   },
   {
@@ -8686,7 +8686,7 @@
     "correct_answer": "A",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Cần 2 interfaces -> h = 2 (2^2 - 2 = 2) -> /30 (bước nhảy 4: .0, .4, .8, .12, .16, .20...). 203.0.113.20/30 chia hết cho 4 nên hợp lệ.",
+    "explanation": "Cần 2 interfaces -> h = 2 (2^2 - 2 = 2) -> /30 (bước nhảy 4: .0, .4, .8, .12, .16, .20...). 203.0.113.20/30 chia hết cho 4 nên hợp lệ.\n\n**Phân tích nhị phân:**\n```text\n203.0.113.0/24    : 11001011.00000000.01110001 | 00000000\nMask /30 (255.255.255.252): 11111111.11111111.11111111.111111|00\nĐáp án 203.0.113.20/30   : 11001011.00000000.01110001.000101|00\n→ Toàn bộ 2 bit host sau vạch `|` đều = 0 (Network ID hợp lệ)\n```",
     "image": null
   },
   {
@@ -8708,7 +8708,7 @@
     "correct_answer": "A",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Cần 200 interfaces -> h = 8 (2^8 - 2 = 254) -> /24 (bước nhảy 1 ở octet 3, octet 4 là 0). Do đó 10.10.5.0/24 là hợp lệ.",
+    "explanation": "Cần 200 interfaces -> h = 8 (2^8 - 2 = 254) -> /24 (bước nhảy 1 ở octet 3, octet 4 là 0). Do đó 10.10.5.0/24 là hợp lệ.\n\n**Phân tích nhị phân:**\n```text\n10.10.0.0/21      : 00001010.00001010.00000|000.00000000\nMask /24 (255.255.255.0): 11111111.11111111.11111111 | 00000000\nĐáp án 10.10.5.0/24      : 00001010.00001010.00000101 | 00000000\n→ Toàn bộ 8 bit host sau vạch `|` đều = 0 (Network ID hợp lệ)\n```",
     "image": null
   },
   {
@@ -8730,7 +8730,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "4 dải /23 liên tiếp từ 16.0 đến 23.255 có phần bit chung là 21 bit (16 = 00010000, 18 = 00010010, 20 = 00010100, 22 = 00010110 -> 5 bit đầu của octet 3 giống nhau: 16 + 5 = 21). Kết quả là 200.23.16.0/21.",
+    "explanation": "4 dải /23 liên tiếp từ 16.0 đến 23.255 có phần bit chung là 21 bit (16 = 00010000, 18 = 00010010, 20 = 00010100, 22 = 00010110 -> 5 bit đầu của octet 3 giống nhau: 16 + 5 = 21). Kết quả là 200.23.16.0/21.\n\n**Phân tích nhị phân:**\n```text\n200.23.16.0/23 : 11001000.00010111.00010|000.00000000\n200.23.18.0/23 : 11001000.00010111.00010|010.00000000\n200.23.20.0/23 : 11001000.00010111.00010|100.00000000\n200.23.22.0/23 : 11001000.00010111.00010|110.00000000\n------------------------------------------------------\nLCP /21: 11001000.00010111.00010|000.00000000  (= 200.23.16.0/21)\n```",
     "image": null
   },
   {
@@ -8752,7 +8752,7 @@
     "correct_answer": "A",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Gộp 4 mạng /24 liền kề -> lùi lại log2(4) = 2 bit: /24 - 2 = /22. Tuyến gộp là 192.168.0.0/22.",
+    "explanation": "Gộp 4 mạng /24 liền kề -> lùi lại log2(4) = 2 bit: /24 - 2 = /22. Tuyến gộp là 192.168.0.0/22.\n\n**Phân tích nhị phân:**\n```text\n192.168.0.0/24 : 11000000.10101000.000000|00.00000000\n192.168.1.0/24 : 11000000.10101000.000000|01.00000000\n192.168.2.0/24 : 11000000.10101000.000000|10.00000000\n192.168.3.0/24 : 11000000.10101000.000000|11.00000000\n------------------------------------------------------\nLCP /22: 11000000.10101000.000000|00.00000000  (= 192.168.0.0/22)\n```",
     "image": null
   },
   {
@@ -8774,7 +8774,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "10 = 00001010, 11 = 00001011. Hai số này chung 7 bit đầu ở octet 3 -> 16 + 7 = /23. Tuyến gộp là 172.16.10.0/23.",
+    "explanation": "10 = 00001010, 11 = 00001011. Hai số này chung 7 bit đầu ở octet 3 -> 16 + 7 = /23. Tuyến gộp là 172.16.10.0/23.\n\n**Phân tích nhị phân:**\n```text\n172.16.10.0/24 : 10101100.00010000.0000101|0.00000000\n172.16.11.0/24 : 10101100.00010000.0000101|1.00000000\n------------------------------------------------------\nLCP /23: 10101100.00010000.0000101|0.00000000  (= 172.16.10.0/23)\n```",
     "image": null
   },
   {
@@ -8796,7 +8796,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Gộp 8 mạng /24 liền kề -> lùi lại log2(8) = 3 bit: /24 - 3 = /21. Tuyến gộp bắt đầu tại 10.1.8.0/21 (bao trùm từ 8.0 đến 15.255).",
+    "explanation": "Gộp 8 mạng /24 liền kề -> lùi lại log2(8) = 3 bit: /24 - 3 = /21. Tuyến gộp bắt đầu tại 10.1.8.0/21 (bao trùm từ 8.0 đến 15.255).\n\n**Phân tích nhị phân:**\n```text\n10.1.8.0/24 : 00001010.00000001.00001|000.00000000\n10.1.15.0/24 : 00001010.00000001.00001|111.00000000\n------------------------------------------------------\nLCP /21: 00001010.00000001.00001|000.00000000  (= 10.1.8.0/21)\n```",
     "image": null
   },
   {
@@ -8818,7 +8818,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "12 = 00001100, 14 = 00001110. Chung 6 bit đầu ở octet 3 -> 16 + 6 = /22. Tuyến gộp là 192.168.12.0/22 (từ 12.0 đến 15.255).",
+    "explanation": "12 = 00001100, 14 = 00001110. Chung 6 bit đầu ở octet 3 -> 16 + 6 = /22. Tuyến gộp là 192.168.12.0/22 (từ 12.0 đến 15.255).\n\n**Phân tích nhị phân:**\n```text\n192.168.12.0/24 : 11000000.10101000.000011|00.00000000\n192.168.14.0/24 : 11000000.10101000.000011|10.00000000\n------------------------------------------------------\nLCP /22: 11000000.10101000.000011|00.00000000  (= 192.168.12.0/22)\n```",
     "image": null
   },
   {
@@ -8840,7 +8840,7 @@
     "correct_answer": "A",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "4 mạng /26 liền kề chiếm trọn octet cuối (0 đến 255) -> /26 - 2 = /24 (198.51.100.0/24).",
+    "explanation": "4 mạng /26 liền kề chiếm trọn octet cuối (0 đến 255) -> /26 - 2 = /24 (198.51.100.0/24).\n\n**Phân tích nhị phân:**\n```text\n198.51.100.0/26 : 11000110.00110011.01100100 | 00000000\n198.51.100.64/26 : 11000110.00110011.01100100 | 01000000\n198.51.100.128/26 : 11000110.00110011.01100100 | 10000000\n198.51.100.192/26 : 11000110.00110011.01100100 | 11000000\n------------------------------------------------------\nLCP /24: 11000110.00110011.01100100 | 00000000  (= 198.51.100.0/24)\n```",
     "image": null
   },
   {
@@ -8862,7 +8862,7 @@
     "correct_answer": "A",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Các mạng trải dài từ 4.0 đến 19.255. Đổi octet 3 sang nhị phân: 4 = 00000100, 19 = 00010011 -> chung 3 bit đầu (000). Prefix = 16 + 3 = /19. Tuyến gộp là 172.20.0.0/19.",
+    "explanation": "Các mạng trải dài từ 4.0 đến 19.255. Đổi octet 3 sang nhị phân: 4 = 00000100, 19 = 00010011 -> chung 3 bit đầu (000). Prefix = 16 + 3 = /19. Tuyến gộp là 172.20.0.0/19.\n\n**Phân tích nhị phân:**\n```text\n172.20.4.0/22 : 10101100.00010100.000|00100.00000000\n172.20.8.0/22 : 10101100.00010100.000|01000.00000000\n172.20.12.0/22 : 10101100.00010100.000|01100.00000000\n172.20.16.0/22 : 10101100.00010100.000|10000.00000000\n------------------------------------------------------\nLCP /19: 10101100.00010100.000|00000.00000000  (= 172.20.0.0/19)\n```",
     "image": null
   },
   {
@@ -8884,7 +8884,7 @@
     "correct_answer": "A",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Gộp 2 mạng /25 liền kề -> lùi 1 bit thành /24 (192.168.100.0/24).",
+    "explanation": "Gộp 2 mạng /25 liền kề -> lùi 1 bit thành /24 (192.168.100.0/24).\n\n**Phân tích nhị phân:**\n```text\n192.168.100.0/25 : 11000000.10101000.01100100 | 00000000\n192.168.100.128/25 : 11000000.10101000.01100100 | 10000000\n------------------------------------------------------\nLCP /24: 11000000.10101000.01100100 | 00000000  (= 192.168.100.0/24)\n```",
     "image": null
   },
   {
@@ -8906,7 +8906,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "/21 tương đương bước nhảy 8 ở octet 3 (24 - 21 = 3 -> 2^3 = 8 mạng /24). Từ 16 cộng thêm 7 là 23.",
+    "explanation": "/21 tương đương bước nhảy 8 ở octet 3 (24 - 21 = 3 -> 2^3 = 8 mạng /24). Từ 16 cộng thêm 7 là 23.\n\n**Phân tích nhị phân:**\n```text\n192.168.16.0/21 : 11000000.10101000.00010|000.00000000\n192.168.16.0/24 : 11000000.10101000.00010|000.00000000\n192.168.23.0/24 : 11000000.10101000.00010|111.00000000\n------------------------------------------------------\nLCP /21: 11000000.10101000.00010|000.00000000  (= 192.168.16.0/21)\n```",
     "image": null
   },
   {
@@ -8928,7 +8928,7 @@
     "correct_answer": "A",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "4 mạng /22 liền kề bắt đầu từ 0 -> lùi log2(4) = 2 bit: /22 - 2 = /20 (10.2.0.0/20, bao trùm 0.0 đến 15.255).",
+    "explanation": "4 mạng /22 liền kề bắt đầu từ 0 -> lùi log2(4) = 2 bit: /22 - 2 = /20 (10.2.0.0/20, bao trùm 0.0 đến 15.255).\n\n**Phân tích nhị phân:**\n```text\n10.2.0.0/22 : 00001010.00000010.0000|0000.00000000\n10.2.4.0/22 : 00001010.00000010.0000|0100.00000000\n10.2.8.0/22 : 00001010.00000010.0000|1000.00000000\n10.2.12.0/22 : 00001010.00000010.0000|1100.00000000\n------------------------------------------------------\nLCP /20: 00001010.00000010.0000|0000.00000000  (= 10.2.0.0/20)\n```",
     "image": null
   },
   {
@@ -8950,7 +8950,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Router luôn ưu tiên tuyến có prefix dài nhất/cụ thể nhất (Longest Prefix Match).",
+    "explanation": "Router luôn ưu tiên tuyến có prefix dài nhất/cụ thể nhất (Longest Prefix Match).\n\n**Phân tích nhị phân:**\n```text\n200.23.16.0/20 : 11001000.00010111.0001|0000.00000000\n200.23.16.0/22 : 11001000.00010111.0001|0000.00000000\n------------------------------------------------------\nLCP /20: 11001000.00010111.0001|0000.00000000  (= 200.23.16.0/20)\n```",
     "image": null
   },
   {
@@ -8972,7 +8972,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "40 = 00101000, 42 = 00101010 -> chung 6 bit đầu ở octet 3 -> 16 + 6 = /22. Tuyến gộp là 192.168.40.0/22.",
+    "explanation": "40 = 00101000, 42 = 00101010 -> chung 6 bit đầu ở octet 3 -> 16 + 6 = /22. Tuyến gộp là 192.168.40.0/22.\n\n**Phân tích nhị phân:**\n```text\n192.168.40.0/23 : 11000000.10101000.001010|00.00000000\n192.168.42.0/23 : 11000000.10101000.001010|10.00000000\n------------------------------------------------------\nLCP /22: 11000000.10101000.001010|00.00000000  (= 192.168.40.0/22)\n```",
     "image": null
   },
   {
@@ -8994,7 +8994,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "Gộp 2 mạng /24 liền kề bắt đầu từ số chẵn 32 -> lùi 1 bit thành 172.16.32.0/23.",
+    "explanation": "Gộp 2 mạng /24 liền kề bắt đầu từ số chẵn 32 -> lùi 1 bit thành 172.16.32.0/23.\n\n**Phân tích nhị phân:**\n```text\n172.16.32.0/24 : 10101100.00010000.0010000|0.00000000\n172.16.33.0/24 : 10101100.00010000.0010000|1.00000000\n------------------------------------------------------\nLCP /23: 10101100.00010000.0010000|0.00000000  (= 172.16.32.0/23)\n```",
     "image": null
   },
   {
@@ -9016,7 +9016,7 @@
     "correct_answer": "A",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "16 = 2^4 -> lùi 4 bit từ /24: 24 - 4 = /20. Tuyến gộp là 192.168.64.0/20 (bao trùm từ 64.0 đến 79.255).",
+    "explanation": "16 = 2^4 -> lùi 4 bit từ /24: 24 - 4 = /20. Tuyến gộp là 192.168.64.0/20 (bao trùm từ 64.0 đến 79.255).\n\n**Phân tích nhị phân:**\n- `192.168.64.0/24` → `11000000.10101000.01000000 | 00000000`",
     "image": null
   },
   {
@@ -9038,7 +9038,7 @@
     "correct_answer": "B",
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
-    "explanation": "50 = 00110010, 51 = 00110011 -> chung 7 bit đầu ở octet 4 -> 24 + 7 = /31. Tuyến gộp là 203.0.113.50/31.",
+    "explanation": "50 = 00110010, 51 = 00110011 -> chung 7 bit đầu ở octet 4 -> 24 + 7 = /31. Tuyến gộp là 203.0.113.50/31.\n\n**Phân tích nhị phân:**\n```text\n203.0.113.50/32 : 11001011.00000000.01110001.0011001|0\n203.0.113.51/32 : 11001011.00000000.01110001.0011001|1\n------------------------------------------------------\nLCP /31: 11001011.00000000.01110001.0011001|0  (= 203.0.113.50/31)\n```",
     "image": null
   },
   {
@@ -9809,6 +9809,556 @@
     "answer_source": "Đáp án đề gốc",
     "key_warning": null,
     "explanation": "Máy tính lưu ánh xạ IP-MAC trong ARP Cache (có thể xem bằng lệnh `arp -a`).",
+    "image": null
+  },
+  {
+    "id": "q_0457",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Cần chia một subnet con trong prefix `192.168.45.0/24` đủ hỗ trợ **31 interfaces**. Địa chỉ nào sau đây thỏa mãn và tối ưu nhất?",
+    "options": {
+      "A": "`192.168.45.32/27`",
+      "B": "`192.168.45.96/26`",
+      "C": "`192.168.45.192/26`",
+      "D": "`192.168.46.128/26`"
+    },
+    "correct_answer": "C",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- Cần 31 interfaces → tìm $h$ sao cho $2^h - 2 \\ge 31$: với $h = 5$ chỉ có $2^5 - 2 = 30 < 31$ (thiếu 1 host), nên phải chọn **$h = 6$** ($2^6 - 2 = 62$ host).\n- Prefix tương ứng: $32 - 6 = /26$, bước nhảy ở octet thứ 4 là $256 - 192 = 64$ (các địa chỉ mạng hợp lệ: `.0`, `.64`, `.128`, `.192`).\n- **A (Sai):** `/27` chỉ hỗ trợ tối đa $30$ host, không đủ cho 31 interfaces.\n- **B (Sai):** `96` không chia hết cho $64$ nên không phải địa chỉ mạng (Network ID) của `/26`.\n- **C (Đúng):** `192.168.45.192/26` nằm trong `192.168.45.0/24`, `192` chia hết cho $64$, hỗ trợ 62 host (tối ưu).\n- **D (Sai):** Khác octet thứ 3 (`46`), nằm ngoài prefix cha `192.168.45.0/24`.\n\n**Phân tích nhị phân:**\n```text\n192.168.45.0/24   : 11000000.10101000.00101101 | 00000000\nMask /26 (255.255.255.192): 11111111.11111111.11111111.11|000000\nĐáp án 192.168.45.192/26 : 11000000.10101000.00101101.11|000000\n→ Toàn bộ 6 bit host sau vạch `|` đều = 0 (Network ID hợp lệ)\n```",
+    "image": null
+  },
+  {
+    "id": "q_0458",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Cần chia một subnet con trong prefix `210.24.8.0/24` đủ hỗ trợ **14 interfaces**. Địa chỉ nào sau đây thỏa mãn và tối ưu nhất?",
+    "options": {
+      "A": "`210.24.8.40/28`",
+      "B": "`210.24.8.112/28`",
+      "C": "`210.24.8.128/29`",
+      "D": "`210.24.9.112/28`"
+    },
+    "correct_answer": "B",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- Cần 14 interfaces → tìm $h$ sao cho $2^h - 2 \\ge 14$: chọn **$h = 4$** vì $2^4 - 2 = 14$ (vừa đủ, tối ưu).\n- Prefix tương ứng: $32 - 4 = /28$, bước nhảy ở octet thứ 4 là $2^4 = 16$ (các mạng hợp lệ: `.0`, `.16`, `.32`, ..., `.112`, `.128`, ...).\n- **A (Sai):** `40` không chia hết cho $16$ nên không phải Network ID của `/28`.\n- **B (Đúng):** `210.24.8.112/28` nằm trong `210.24.8.0/24`, `112 = 7 × 16` hợp lệ và đủ 14 host.\n- **C (Sai):** `/29` chỉ có $2^3 - 2 = 6$ host, thiếu.\n- **D (Sai):** Octet thứ 3 là `9`, nằm ngoài prefix cha `210.24.8.0/24`.\n\n**Phân tích nhị phân:**\n```text\n210.24.8.0/24     : 11010010.00011000.00001000 | 00000000\nMask /28 (255.255.255.240): 11111111.11111111.11111111.1111|0000\nĐáp án 210.24.8.112/28   : 11010010.00011000.00001000.0111|0000\n→ Toàn bộ 4 bit host sau vạch `|` đều = 0 (Network ID hợp lệ)\n```",
+    "image": null
+  },
+  {
+    "id": "q_0459",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Cần chia một subnet con trong prefix `172.18.30.0/24` đủ hỗ trợ **15 interfaces**. Địa chỉ nào sau đây thỏa mãn và tối ưu nhất?",
+    "options": {
+      "A": "`172.18.30.64/28`",
+      "B": "`172.18.30.48/27`",
+      "C": "`172.18.31.160/27`",
+      "D": "`172.18.30.160/27`"
+    },
+    "correct_answer": "D",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- Cần 15 interfaces → với $h = 4$ chỉ có $2^4 - 2 = 14 < 15$ (thiếu 1 host), nên phải chọn **$h = 5$** ($2^5 - 2 = 30$ host).\n- Prefix tương ứng: $32 - 5 = /27$, bước nhảy ở octet thứ 4 là $2^5 = 32$ (các mạng hợp lệ: `.0`, `.32`, `.64`, `.96`, `.128`, `.160`, `.192`, `.224`).\n- **A (Sai):** `/28` chỉ có 14 host, không đủ cho 15 interfaces.\n- **B (Sai):** `48` không chia hết cho $32$ nên không phải Network ID của `/27`.\n- **C (Sai):** Octet thứ 3 là `31`, nằm ngoài prefix cha `172.18.30.0/24`.\n- **D (Đúng):** `172.18.30.160/27` nằm trong `172.18.30.0/24`, `160 = 5 × 32` hợp lệ và tối ưu.\n\n**Phân tích nhị phân:**\n```text\n172.18.30.0/24    : 10101100.00010010.00011110 | 00000000\nMask /27 (255.255.255.224): 11111111.11111111.11111111.111|00000\nĐáp án 172.18.30.160/27  : 10101100.00010010.00011110.101|00000\n→ Toàn bộ 5 bit host sau vạch `|` đều = 0 (Network ID hợp lệ)\n```",
+    "image": null
+  },
+  {
+    "id": "q_0460",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Cần chia một subnet con trong prefix `220.5.12.0/24` đủ hỗ trợ **63 interfaces**. Địa chỉ nào sau đây thỏa mãn và tối ưu nhất?",
+    "options": {
+      "A": "`220.5.12.128/25`",
+      "B": "`220.5.12.192/26`",
+      "C": "`220.5.12.64/25`",
+      "D": "`220.5.13.128/25`"
+    },
+    "correct_answer": "A",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- Cần 63 interfaces → với $h = 6$ chỉ có $2^6 - 2 = 62 < 63$ (thiếu 1 host), nên phải chọn **$h = 7$** ($2^7 - 2 = 126$ host).\n- Prefix tương ứng: $32 - 7 = /25$, bước nhảy ở octet thứ 4 là $128$ (chỉ có 2 subnet hợp lệ: `.0/25` và `.128/25`).\n- **A (Đúng):** `220.5.12.128/25` thuộc `220.5.12.0/24`, đúng biên bước nhảy 128 và tối ưu.\n- **B (Sai):** `/26` chỉ hỗ trợ tối đa 62 host, thiếu 1 host.\n- **C (Sai):** `64` không chia hết cho $128$ nên không phải Network ID của `/25`.\n- **D (Sai):** Octet thứ 3 là `13`, nằm ngoài prefix cha `220.5.12.0/24`.\n\n**Phân tích nhị phân:**\n```text\n220.5.12.0/24     : 11011100.00000101.00001100 | 00000000\nMask /25 (255.255.255.128): 11111111.11111111.11111111.1|0000000\nĐáp án 220.5.12.128/25   : 11011100.00000101.00001100.1|0000000\n→ Toàn bộ 7 bit host sau vạch `|` đều = 0 (Network ID hợp lệ)\n```",
+    "image": null
+  },
+  {
+    "id": "q_0461",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Cần chia một subnet con trong prefix `10.20.8.0/22` đủ hỗ trợ **250 interfaces**. Địa chỉ nào sau đây thỏa mãn và tối ưu nhất?",
+    "options": {
+      "A": "`10.20.12.0/24`",
+      "B": "`10.20.10.0/24`",
+      "C": "`10.20.9.128/24`",
+      "D": "`10.20.10.0/25`"
+    },
+    "correct_answer": "B",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- Prefix cha `10.20.8.0/22` bao gồm dải từ `10.20.8.0` đến `10.20.11.255`.\n- Cần 250 interfaces → chọn **$h = 8$** vì $2^8 - 2 = 254 \\ge 250$ (trong khi $h = 7$ chỉ có 126).\n- Prefix tương ứng: $32 - 8 = /24$ (octet thứ 4 bắt buộc phải là `0`).\n- **A (Sai):** `10.20.12.0` nằm ngoài dải `10.20.8.0/22` (dải cha kết thúc ở `10.20.11.255`).\n- **B (Đúng):** `10.20.10.0/24` nằm trong `10.20.8.0/22`, đúng biên `/24` và đủ 254 host.\n- **C (Sai):** Octet thứ 4 là `128`, không phải Network ID của `/24`.\n- **D (Sai):** `/25` chỉ hỗ trợ 126 host, không đủ cho 250 interfaces.\n\n**Phân tích nhị phân:**\n```text\n10.20.8.0/22      : 00001010.00010100.000010|00.00000000\nMask /24 (255.255.255.0): 11111111.11111111.11111111 | 00000000\nĐáp án 10.20.10.0/24     : 00001010.00010100.00001010 | 00000000\n→ Toàn bộ 8 bit host sau vạch `|` đều = 0 (Network ID hợp lệ)\n```",
+    "image": null
+  },
+  {
+    "id": "q_0462",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Cần chia một subnet con trong prefix `172.24.16.0/21` đủ hỗ trợ **500 interfaces**. Địa chỉ nào sau đây thỏa mãn và tối ưu nhất?",
+    "options": {
+      "A": "`172.24.19.0/23`",
+      "B": "`172.24.24.0/23`",
+      "C": "`172.24.20.0/23`",
+      "D": "`172.24.20.0/24`"
+    },
+    "correct_answer": "C",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- Prefix cha `172.24.16.0/21` có dải `172.24.16.0` – `172.24.23.255`.\n- Cần 500 interfaces → chọn **$h = 9$** vì $2^9 - 2 = 510 \\ge 500$ (trong khi $h = 8$ chỉ có 254).\n- Prefix tương ứng: $32 - 9 = /23$, bước nhảy ở octet thứ 3 là $2$ (`16.0`, `18.0`, `20.0`, `22.0`).\n- **A (Sai):** `19` là số lẻ, không chia hết cho $2$ nên không phải Network ID của `/23`.\n- **B (Sai):** `172.24.24.0` nằm ngoài prefix cha `172.24.16.0/21`.\n- **C (Đúng):** `172.24.20.0/23` nằm trong `172.24.16.0/21`, `20` chia hết cho $2$, hỗ trợ 510 host.\n- **D (Sai):** `/24` chỉ có 254 host, thiếu.\n\n**Phân tích nhị phân:**\n```text\n172.24.16.0/21    : 10101100.00011000.00010|000.00000000\nMask /23 (255.255.254.0): 11111111.11111111.1111111|0.00000000\nĐáp án 172.24.20.0/23    : 10101100.00011000.0001010|0.00000000\n→ Toàn bộ 9 bit host sau vạch `|` đều = 0 (Network ID hợp lệ)\n```",
+    "image": null
+  },
+  {
+    "id": "q_0463",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Cần chia một subnet con trong prefix `195.80.4.0/24` đủ hỗ trợ **5 interfaces**. Địa chỉ nào sau đây thỏa mãn và tối ưu nhất?",
+    "options": {
+      "A": "`195.80.4.76/29`",
+      "B": "`195.80.4.72/30`",
+      "C": "`195.80.5.72/29`",
+      "D": "`195.80.4.72/29`"
+    },
+    "correct_answer": "D",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- Cần 5 interfaces → với $h = 2$ chỉ có $2^2 - 2 = 2 < 5$, nên chọn **$h = 3$** ($2^3 - 2 = 6$ host).\n- Prefix tương ứng: $32 - 3 = /29$, bước nhảy ở octet thứ 4 là $2^3 = 8$ (`.0`, `.8`, `.16`, ..., `.64`, `.72`, `.80`, ...).\n- **A (Sai):** `76` không chia hết cho $8$ nên không phải Network ID của `/29`.\n- **B (Sai):** `/30` chỉ có 2 host, không đủ cho 5 interfaces.\n- **C (Sai):** Octet thứ 3 là `5`, nằm ngoài prefix cha `195.80.4.0/24`.\n- **D (Đúng):** `195.80.4.72/29` thuộc `195.80.4.0/24`, `72 = 9 × 8` hợp lệ và tối ưu.\n\n**Phân tích nhị phân:**\n```text\n195.80.4.0/24     : 11000011.01010000.00000100 | 00000000\nMask /29 (255.255.255.248): 11111111.11111111.11111111.11111|000\nĐáp án 195.80.4.72/29    : 11000011.01010000.00000100.01001|000\n→ Toàn bộ 3 bit host sau vạch `|` đều = 0 (Network ID hợp lệ)\n```",
+    "image": null
+  },
+  {
+    "id": "q_0464",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Cần chia một subnet con trong prefix `10.100.0.0/20` đủ hỗ trợ **1000 interfaces**. Địa chỉ nào sau đây thỏa mãn và tối ưu nhất?",
+    "options": {
+      "A": "`10.100.12.0/22`",
+      "B": "`10.100.10.0/22`",
+      "C": "`10.100.16.0/22`",
+      "D": "`10.100.12.0/23`"
+    },
+    "correct_answer": "A",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- Prefix cha `10.100.0.0/20` có dải `10.100.0.0` – `10.100.15.255`.\n- Cần 1000 interfaces → chọn **$h = 10$** vì $2^{10} - 2 = 1022 \\ge 1000$ (trong khi $h = 9$ chỉ có 510).\n- Prefix tương ứng: $32 - 10 = /22$, bước nhảy ở octet thứ 3 là $4$ (`0.0`, `4.0`, `8.0`, `12.0`).\n- **A (Đúng):** `10.100.12.0/22` thuộc `10.100.0.0/20`, `12` chia hết cho $4$, hỗ trợ 1022 host.\n- **B (Sai):** `10` không chia hết cho $4$ nên không phải Network ID của `/22`.\n- **C (Sai):** `10.100.16.0` nằm ngoài dải `10.100.0.0/20`.\n- **D (Sai):** `/23` chỉ có 510 host, thiếu.\n\n**Phân tích nhị phân:**\n```text\n10.100.0.0/20     : 00001010.01100100.0000|0000.00000000\nMask /22 (255.255.252.0): 11111111.11111111.111111|00.00000000\nĐáp án 10.100.12.0/22    : 00001010.01100100.000011|00.00000000\n→ Toàn bộ 10 bit host sau vạch `|` đều = 0 (Network ID hợp lệ)\n```",
+    "image": null
+  },
+  {
+    "id": "q_0465",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Cần chia một subnet con trong prefix `198.18.20.0/23` đủ hỗ trợ **127 interfaces**. Địa chỉ nào sau đây thỏa mãn và tối ưu nhất?",
+    "options": {
+      "A": "`198.18.21.128/25`",
+      "B": "`198.18.21.0/24`",
+      "C": "`198.18.22.0/24`",
+      "D": "`198.18.20.128/24`"
+    },
+    "correct_answer": "B",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- Prefix cha `198.18.20.0/23` có dải `198.18.20.0` – `198.18.21.255`.\n- Cần 127 interfaces → với $h = 7$ chỉ có $2^7 - 2 = 126 < 127$ (thiếu 1 host), nên phải chọn **$h = 8$** ($2^8 - 2 = 254$ host).\n- Prefix tương ứng: $32 - 8 = /24$ (octet thứ 4 bắt buộc bằng `0`).\n- **A (Sai):** `/25` chỉ hỗ trợ tối đa 126 host, thiếu 1 host.\n- **B (Đúng):** `198.18.21.0/24` thuộc `198.18.20.0/23`, đúng biên `/24` và tối ưu.\n- **C (Sai):** `198.18.22.0` nằm ngoài prefix cha `198.18.20.0/23`.\n- **D (Sai):** Octet thứ 4 là `128`, không phải Network ID của `/24`.\n\n**Phân tích nhị phân:**\n```text\n198.18.20.0/23    : 11000110.00010010.0001010|0.00000000\nMask /24 (255.255.255.0): 11111111.11111111.11111111 | 00000000\nĐáp án 198.18.21.0/24    : 11000110.00010010.00010101 | 00000000\n→ Toàn bộ 8 bit host sau vạch `|` đều = 0 (Network ID hợp lệ)\n```",
+    "image": null
+  },
+  {
+    "id": "q_0466",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Cần chia một subnet con trong prefix `203.113.152.0/24` đủ hỗ trợ **20 interfaces**. Địa chỉ nào sau đây thỏa mãn và tối ưu nhất?",
+    "options": {
+      "A": "`203.113.152.192/28`",
+      "B": "`203.113.152.144/27`",
+      "C": "`203.113.152.224/27`",
+      "D": "`203.113.153.224/27`"
+    },
+    "correct_answer": "C",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- Cần 20 interfaces → với $h = 4$ chỉ có $2^4 - 2 = 14 < 20$, nên chọn **$h = 5$** ($2^5 - 2 = 30$ host).\n- Prefix tương ứng: $32 - 5 = /27$, bước nhảy ở octet thứ 4 là $32$ (`.0`, `.32`, `.64`, `.96`, `.128`, `.160`, `.192`, `.224`).\n- **A (Sai):** `/28` chỉ hỗ trợ tối đa 14 host, thiếu.\n- **B (Sai):** `144` không chia hết cho $32$ nên không phải Network ID của `/27`.\n- **C (Đúng):** `203.113.152.224/27` thuộc `203.113.152.0/24`, `224 = 7 × 32` hợp lệ và tối ưu.\n- **D (Sai):** Octet thứ 3 là `153`, nằm ngoài prefix cha `203.113.152.0/24`.\n\n**Phân tích nhị phân:**\n```text\n203.113.152.0/24  : 11001011.01110001.10011000 | 00000000\nMask /27 (255.255.255.224): 11111111.11111111.11111111.111|00000\nĐáp án 203.113.152.224/27: 11001011.01110001.10011000.111|00000\n→ Toàn bộ 5 bit host sau vạch `|` đều = 0 (Network ID hợp lệ)\n```",
+    "image": null
+  },
+  {
+    "id": "q_0467",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Collision & Broadcast Domain",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ chuyên đề - Đề 5: Collision & Broadcast Domain"
+    ],
+    "question_vi": "Có bao nhiêu **vùng va chạm (*collision domains*)** trong một mạng gồm **45 máy tính, 6 Hub và 3 Repeater** (không có Switch hay Router)?",
+    "options": {
+      "A": "1",
+      "B": "6",
+      "C": "9",
+      "D": "45"
+    },
+    "correct_answer": "A",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- **Hub** và **Repeater** đều là thiết bị **Tầng 1 (Physical)**, chỉ khuếch đại/phát lặp lại tín hiệu điện mà không lọc khung.\n- Mọi thiết bị nối qua Hub và Repeater đều dùng chung **1 đường truyền logic** → chỉ có **1 vùng va chạm duy nhất** *(tương tự câu `88 máy, 10 Hub, 2 Repeater` ở `q_0291`)*.\n- **B, C, D (Sai):** Số lượng Hub, Repeater hay máy tính không làm tăng số collision domain khi thiếu Switch/Bridge/Router.",
+    "image": null
+  },
+  {
+    "id": "q_0468",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Collision & Broadcast Domain",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ chuyên đề - Đề 5: Collision & Broadcast Domain"
+    ],
+    "question_vi": "Trong mạng gồm **88 máy tính, 10 Hub và 2 Repeater** (không có Switch hay Router), có bao nhiêu **vùng quảng bá (*broadcast domains*)**?",
+    "options": {
+      "A": "10",
+      "B": "1",
+      "C": "12",
+      "D": "88"
+    },
+    "correct_answer": "B",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- Chỉ có **Router (Tầng 3)** hoặc **VLAN** mới chia tách broadcast domain.\n- Hub và Repeater ở Tầng 1 chuyển tiếp mọi tín hiệu (kể cả gói broadcast) ra toàn mạng → chỉ có **1 vùng quảng bá**.",
+    "image": null
+  },
+  {
+    "id": "q_0469",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Collision & Broadcast Domain",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ chuyên đề - Đề 5: Collision & Broadcast Domain"
+    ],
+    "question_vi": "Một **Switch 24 cổng** nối trực tiếp với **24 máy tính** (chưa chia VLAN, không có Router). Mạng có bao nhiêu **collision domain** và **broadcast domain**?",
+    "options": {
+      "A": "1 CD, 1 BD",
+      "B": "1 CD, 24 BD",
+      "C": "24 CD, 1 BD",
+      "D": "24 CD, 24 BD"
+    },
+    "correct_answer": "C",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- Switch (Tầng 2) tách **collision domain theo từng cổng**: 24 cổng hoạt động → **24 collision domains**.\n- Chưa chia VLAN và không có Router nên gói broadcast vẫn đi tới tất cả 24 máy → **1 broadcast domain**.",
+    "image": null
+  },
+  {
+    "id": "q_0470",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Collision & Broadcast Domain",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ chuyên đề - Đề 5: Collision & Broadcast Domain"
+    ],
+    "question_vi": "Một **Router có 4 cổng mạng** đang hoạt động, mỗi cổng nối với 1 nhánh LAN độc lập. Router này tạo ra bao nhiêu **collision domain** và **broadcast domain**?",
+    "options": {
+      "A": "1 CD, 1 BD",
+      "B": "4 CD, 1 BD",
+      "C": "1 CD, 4 BD",
+      "D": "4 CD, 4 BD"
+    },
+    "correct_answer": "D",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- Router (Tầng 3) cô lập **cả collision domain lẫn broadcast domain** trên từng cổng.\n- Với 4 cổng hoạt động độc lập → **4 collision domains** và **4 broadcast domains**.",
+    "image": null
+  },
+  {
+    "id": "q_0471",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Collision & Broadcast Domain",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ chuyên đề - Đề 5: Collision & Broadcast Domain"
+    ],
+    "question_vi": "Một **Switch 8 cổng**: 5 cổng cắm 5 máy tính, 3 cổng còn lại mỗi cổng cắm 1 Hub (mỗi Hub gắn 10 máy tính). Có bao nhiêu **collision domain**?",
+    "options": {
+      "A": "8",
+      "B": "35",
+      "C": "38",
+      "D": "3"
+    },
+    "correct_answer": "A",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- Mỗi cổng của Switch tạo ra **1 collision domain riêng**.\n- 5 cổng cắm máy tính → 5 CD; 3 cổng cắm 3 Hub (toàn bộ 10 máy sau mỗi Hub gom chung 1 CD) → 3 CD.\n- Tổng: `5 + 3 = 8` collision domains.",
+    "image": null
+  },
+  {
+    "id": "q_0472",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Collision & Broadcast Domain",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ chuyên đề - Đề 5: Collision & Broadcast Domain"
+    ],
+    "question_vi": "Với cùng mô hình mạng trên (**Switch 8 cổng**: 5 máy tính + 3 Hub mỗi Hub 10 máy, **không chia VLAN, không có Router**), có bao nhiêu **broadcast domain**?",
+    "options": {
+      "A": "3",
+      "B": "1",
+      "C": "8",
+      "D": "35"
+    },
+    "correct_answer": "B",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- Không có Router và không chia VLAN nên toàn bộ máy tính trên Switch lẫn sau cả 3 Hub đều nhận chung gói broadcast Layer 2 → **1 broadcast domain**.",
+    "image": null
+  },
+  {
+    "id": "q_0473",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Collision & Broadcast Domain",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ chuyên đề - Đề 5: Collision & Broadcast Domain"
+    ],
+    "question_vi": "Hai **Switch S1 và S2** được nối với nhau bằng **1 sợi cáp uplink**. S1 nối trực tiếp **6 máy tính**, S2 nối trực tiếp **8 máy tính** (không chia VLAN). Có bao nhiêu **collision domain**?",
+    "options": {
+      "A": "14",
+      "B": "16",
+      "C": "15",
+      "D": "2"
+    },
+    "correct_answer": "C",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- Đếm số liên kết độc lập được tách bởi cổng Switch:\n  - 6 dây từ S1 đến 6 máy = `6 CD`.\n  - 8 dây từ S2 đến 8 máy = `8 CD`.\n  - 1 dây uplink nối S1–S2 = **`1 CD`** *(lưu ý: không đếm thành 2!)*.\n- Tổng: `6 + 8 + 1 = 15` collision domains.",
+    "image": null
+  },
+  {
+    "id": "q_0474",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Collision & Broadcast Domain",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ chuyên đề - Đề 5: Collision & Broadcast Domain"
+    ],
+    "question_vi": "Một **Router** có 2 cổng LAN hoạt động: **Cổng 1** nối vào 1 Switch (đang gắn **10 máy tính**), **Cổng 2** nối vào 1 Hub (đang gắn **12 máy tính**). Có bao nhiêu **collision domain**?",
+    "options": {
+      "A": "2",
+      "B": "22",
+      "C": "23",
+      "D": "12"
+    },
+    "correct_answer": "D",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- Nhánh cổng 1 (Switch + 10 máy): 10 dây (Switch–máy) + 1 dây (Router–Switch) = `11 CD`.\n- Nhánh cổng 2 (Hub + 12 máy): toàn bộ nhánh Hub + dây nối Router gom thành `1 CD`.\n- Tổng: `11 + 1 = 12` collision domains.",
+    "image": null
+  },
+  {
+    "id": "q_0475",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Collision & Broadcast Domain",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ chuyên đề - Đề 5: Collision & Broadcast Domain"
+    ],
+    "question_vi": "Với mạng ở câu trên (**Router 2 cổng LAN**: cổng 1 nối Switch 10 máy, cổng 2 nối Hub 12 máy), có bao nhiêu **broadcast domain**?",
+    "options": {
+      "A": "2",
+      "B": "1",
+      "C": "12",
+      "D": "22"
+    },
+    "correct_answer": "A",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- Router chặn gói broadcast giữa 2 cổng LAN của nó.\n- Nhánh cổng 1 là 1 broadcast domain, nhánh cổng 2 là 1 broadcast domain → tổng **`2` broadcast domains**.",
+    "image": null
+  },
+  {
+    "id": "q_0476",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Collision & Broadcast Domain",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ chuyên đề - Đề 5: Collision & Broadcast Domain"
+    ],
+    "question_vi": "Một **Bridge 2 cổng** nối giữa 2 **Hub** (mỗi Hub gắn 15 máy tính). Mạng có bao nhiêu **collision domain** và **broadcast domain**?",
+    "options": {
+      "A": "1 CD, 1 BD",
+      "B": "2 CD, 1 BD",
+      "C": "2 CD, 2 BD",
+      "D": "30 CD, 1 BD"
+    },
+    "correct_answer": "B",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- Bridge (Tầng 2) hoạt động tương tự Switch 2 cổng: **tách collision domain** (mỗi cổng = 1 CD) nên 2 nhánh Hub thành **2 CD**.\n- Bridge không chặn broadcast Layer 2 nên vẫn chỉ có **1 BD**.",
+    "image": null
+  },
+  {
+    "id": "q_0477",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Collision & Broadcast Domain",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ chuyên đề - Đề 5: Collision & Broadcast Domain"
+    ],
+    "question_vi": "Một **Switch 24 cổng** được cấu hình thành **3 VLAN** độc lập (VLAN 10, 20, 30), mỗi VLAN gồm 8 cổng đều cắm máy tính (**không có Router**). Số **collision domain** và **broadcast domain** lần lượt là?",
+    "options": {
+      "A": "3 CD, 3 BD",
+      "B": "24 CD, 1 BD",
+      "C": "24 CD, 3 BD",
+      "D": "3 CD, 24 BD"
+    },
+    "correct_answer": "C",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- 24 cổng hoạt động trên Switch → **24 collision domains**.\n- Mỗi VLAN cô lập hoàn toàn gói broadcast Layer 2 → 3 VLAN = **3 broadcast domains**.",
+    "image": null
+  },
+  {
+    "id": "q_0478",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Collision & Broadcast Domain",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ chuyên đề - Đề 5: Collision & Broadcast Domain"
+    ],
+    "question_vi": "Hai **Router R1 và R2** nối trực tiếp với nhau qua cổng WAN. R1 có 1 cổng LAN nối Switch (4 máy), R2 có 1 cổng LAN nối Switch (5 máy). Mạng có bao nhiêu **broadcast domain**?",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "9",
+      "D": "3"
+    },
+    "correct_answer": "D",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- Mỗi cổng/liên kết của Router là 1 broadcast domain riêng:\n  1. LAN của R1 (4 máy + Switch) = `1 BD`.\n  2. Liên kết điểm-điểm giữa R1 và R2 = `1 BD`.\n  3. LAN của R2 (5 máy + Switch) = `1 BD`.\n- Tổng: **`3` broadcast domains**.",
+    "image": null
+  },
+  {
+    "id": "q_0479",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Collision & Broadcast Domain",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ chuyên đề - Đề 5: Collision & Broadcast Domain"
+    ],
+    "question_vi": "Trong cùng mô hình trên (**R1–R2 nối nhau**; R1 nối Switch 4 máy, R2 nối Switch 5 máy), có tổng cộng bao nhiêu **collision domain**?",
+    "options": {
+      "A": "12",
+      "B": "9",
+      "C": "11",
+      "D": "13"
+    },
+    "correct_answer": "A",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- Cụm R1 + Switch 1 (4 máy): `4` (Switch–máy) + `1` (R1–Switch) = `5 CD`.\n- Cụm R2 + Switch 2 (5 máy): `5` (Switch–máy) + `1` (R2–Switch) = `6 CD`.\n- Liên kết R1–R2: **`1 CD`**.\n- Tổng: `5 + 6 + 1 = 12` collision domains.",
+    "image": null
+  },
+  {
+    "id": "q_0480",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Collision & Broadcast Domain",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ chuyên đề - Đề 5: Collision & Broadcast Domain"
+    ],
+    "question_vi": "Thiết bị mạng nào sau đây giúp mở rộng khoảng cách truyền vật lý nhưng **không** làm tăng số **collision domain**?",
+    "options": {
+      "A": "Switch",
+      "B": "Repeater / Hub",
+      "C": "Bridge",
+      "D": "Router"
+    },
+    "correct_answer": "B",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- **Repeater** và **Hub** hoạt động ở **Tầng 1 (Physical)**, chỉ tái tạo/chuyển tiếp tín hiệu bit ra mọi cổng nên không chia tách vùng va chạm.\n- Bridge/Switch (Tầng 2) và Router (Tầng 3) đều chia collision domain theo từng cổng.",
+    "image": null
+  },
+  {
+    "id": "q_0481",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Collision & Broadcast Domain",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ chuyên đề - Đề 5: Collision & Broadcast Domain"
+    ],
+    "question_vi": "Một mạng gồm **3 Hub** nối tiếp nhau qua **2 Repeater** (tổng 40 máy tính). Nếu thay duy nhất **Hub ở giữa** bằng một **Switch 4 cổng** (2 cổng nối 2 nhánh Hub còn lại, 2 cổng cắm trực tiếp 2 máy tính), số **collision domain** thay đổi thế nào?",
+    "options": {
+      "A": "Giữ nguyên là 1",
+      "B": "Tăng từ 1 lên 2",
+      "C": "Tăng từ 1 lên 4",
+      "D": "Tăng từ 1 lên 40"
+    },
+    "correct_answer": "C",
+    "answer_source": "Giảng viên giải",
+    "key_warning": null,
+    "explanation": "**Giải thích chi tiết:**\n- **Ban đầu:** toàn bộ 3 Hub + 2 Repeater chỉ ở Tầng 1 → **`1` collision domain**.\n- **Sau khi thay:** Switch 4 cổng chia tách độc lập cả 4 cổng đang dùng (1 nhánh Hub trái + 1 nhánh Hub phải + 2 máy tính cắm trực tiếp) → **`4` collision domains**.",
     "image": null
   }
 ]

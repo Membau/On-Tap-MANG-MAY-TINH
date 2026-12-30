@@ -194,3 +194,85 @@ Cấp phát tự động **4 thông số**: IP Address (kèm *lease time*), Subn
 | **Định dạng dữ liệu** | SMI / ASN.1 (mỗi module có OID dạng `1.3.6.1...`) | **YANG Data Model** sinh tài liệu **XML** chặt chẽ |
 | **Giao vận & Bảo mật** | **UDP** (không đảm bảo, mặc định kém an toàn) | **SSH / TLS trên nền TCP** (an toàn, tin cậy) |
 | **Giao dịch đa thiết bị** | Không hỗ trợ (cấu hình từng máy) | **Hỗ trợ *Atomic Commit* & Rollback** toàn mạng |
+
+## 8. Hướng dẫn giải chi tiết các dạng bài tập tính toán IP (dạng nhị phân)
+
+### 8.1. Bảng đổi nhanh Nhị phân 8-bit & Subnet Mask chuẩn
+Mỗi octet IPv4 gồm **8 bit** theo trọng số giảm dần: `128 | 64 | 32 | 16 | 8 | 4 | 2 | 1`.
+
+| Prefix | Subnet Mask (thập phân) | Octet thay đổi (nhị phân) | Số bit host ($h$) | Bước nhảy | Tổng IP ($2^h$) | Host khả dụng ($2^h - 2$) |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| `/24` | `255.255.255.0` | `00000000` (octet 4) | 8 | 256 (1 ở oct 3) | 256 | 254 |
+| `/25` | `255.255.255.128` | `1\|0000000` | 7 | 128 | 128 | 126 |
+| `/26` | `255.255.255.192` | `11\|000000` | 6 | 64 | 64 | 62 |
+| `/27` | `255.255.255.224` | `111\|00000` | 5 | 32 | 32 | 30 |
+| `/28` | `255.255.255.240` | `1111\|0000` | 4 | 16 | 16 | 14 |
+| `/29` | `255.255.255.248` | `11111\|000` | 3 | 8 | 8 | 6 |
+| `/30` | `255.255.255.252` | `111111\|00` | 2 | 4 | 4 | 2 |
+
+> Mẹo nhớ nhanh số thập phân của bit mạng: `128`, `192` (128+64), `224` (+32), `240` (+16), `248` (+8), `252` (+4), `254` (+2), `255` (+1).
+
+### 8.2. Dạng 1: Phân lớp IPv4 (*Classful*) theo các bit đầu
+Đổi **octet thứ nhất** sang nhị phân 8-bit rồi nhìn các bit cao nhất bên trái:
+
+| Lớp | Bit đầu cố định | Khoảng Octet 1 | Mask mặc định (CIDR) | Dải Private / Ghi chú |
+| :--- | :--- | :--- | :--- | :--- |
+| **A** | `0`xxxxxxx | `1–126` | `255.0.0.0` (`/8`) | `10.0.0.0/8` (`127.0.0.0/8` là Loopback) |
+| **B** | `10`xxxxxx | `128–191` | `255.255.0.0` (`/16`) | `172.16.0.0/12` (`172.16`–`172.31`) |
+| **C** | `110`xxxxx | `192–223` | `255.255.255.0` (`/24`) | `192.168.0.0/16` |
+| **D** | `1110`xxxx | `224–239` | Multicast | Không gán cho host |
+| **E** | `1111`xxxx | `240–255` | Dự phòng / nghiên cứu | Không gán cho host |
+
+- **Ví dụ:** `135.20.44.99` → octet 1 là `135 = 128 + 7 = 10000111₂`. Hai bit đầu là **`10`** → **Lớp B** (`/16`), giữ nguyên 16 bit đầu: Network ID mặc định = `135.20.0.0`.
+- **Ví dụ bẫy:** `172.32.5.1` → octet 2 là `32 = 00100000₂`, vượt khỏi dải Private lớp B `172.16`–`172.31` (`00010000₂`–`00011111₂`) → **Public lớp B**.
+
+### 8.3. Dạng 2: Chia mạng con (*Subnetting / CIDR*) & Chia Subnet theo số Interfaces (giải bằng nhị phân)
+**Quy trình 4 bước chuẩn:**
+1. **Tìm số bit host $h$:** giải bất phương trình $2^h - 2 \ge N$ (trừ 2 địa chỉ: phần host toàn `0` là **Network ID**, phần host toàn `1` là **Broadcast ID**).
+2. **Tính prefix mới:** $p = 32 - h$ → viết **Subnet Mask** dạng nhị phân gồm $p$ bit `1` bên trái, $h$ bit `0` bên phải.
+3. **Kiểm tra Network ID bằng phép `AND` nhị phân:** đặt vạch `|` ngay sau bit thứ $p$. Một địa chỉ chỉ là **Network ID hợp lệ** khi **tất cả $h$ bit sau vạch `|` đều bằng `0`**.
+4. **Kiểm tra nằm trong prefix cha:** toàn bộ các bit trong phần prefix cha phải **giống hệt** prefix cha.
+
+**Ví dụ mẫu 1:** *Cần chia subnet trong `223.1.17.0/24` đủ hỗ trợ **90 interfaces**.*
+- $h = 6 \Rightarrow 2^6 - 2 = 62 < 90$ (thiếu); chọn **$h = 7$** $\Rightarrow 2^7 - 2 = 126 \ge 90$.
+- Prefix mới: $32 - 7 = /25$ → Mask = `11111111.11111111.11111111.1|0000000`.
+```text
+Prefix cha /24 : 11011111.00000001.00010001 | 00000000   (223.1.17.0/24)
+Subnet hop le 1: 11011111.00000001.00010001.0 | 0000000  (223.1.17.0/25)
+Subnet hop le 2: 11011111.00000001.00010001.1 | 0000000  (223.1.17.128/25)
+Dap an nhieu   : 11011111.00000001.00010001.0 | 1000000  (223.1.17.64/25 -> sai vi sau '|' co bit 1!)
+```
+
+**Ví dụ mẫu 2 (bẫy biên):** *Chia subnet trong `192.168.45.0/24` đủ **31 interfaces**.*
+- Đừng nhầm với `30`! Với $h = 5 \Rightarrow 2^5 - 2 = 30 < 31$ (thiếu đúng 1 host), bắt buộc nâng lên **$h = 6$** ($2^6 - 2 = 62$, prefix `/26`).
+- Sau vạch `|` của `/26` phải có **6 bit `0` liên tiếp**:
+```text
+192.168.45.192/26 : 11000000.10101000.00101101.11 | 000000  -> DUNG (6 bit host = 0)
+192.168.45.96/26  : 11000000.10101000.00101101.01 | 100000  -> SAI (bit host con so 1)
+```
+
+### 8.4. Dạng 3: Gộp tuyến (*Route Aggregation*) & Longest Prefix Match bằng nhị phân
+**Quy trình 3 bước:**
+1. Viết nhị phân các prefix tại các **octet khác nhau**, gióng thẳng cột theo từng bit.
+2. Quét từ trái sang phải để tìm **đoạn bit chung dài nhất (LCP)** có độ dài $k$.
+3. Đặt tất cả các bit từ vị trí $k+1$ đến $32$ bằng `0` → thu được **Supernet** `/k`.
+
+**Ví dụ mẫu:** Gộp 4 mạng `200.23.16.0/22`, `200.23.20.0/22`, `200.23.24.0/22`, `200.23.28.0/22` (2 octet đầu giống hệt, xét octet 3):
+```text
+16 = 0001 | 0000
+20 = 0001 | 0100
+24 = 0001 | 1000
+28 = 0001 | 1100
+------------------
+LCP = 8 + 8 + 4 = 20 bit chung -> 200.23.16.0/20 (octet 3 = 00010000 = 16)
+```
+- **Lưu ý Longest Prefix Match (LPM):** Khi bảng định tuyến có cả `200.23.16.0/20` và `200.23.16.0/22` cùng khớp với IP đích, Router luôn chọn prefix **dài hơn** (`/22` khớp 22 bit > `/20` khớp 20 bit).
+
+### 8.5. Dạng 4: Mạch ảo (*Virtual Circuit*) & Địa chỉ IPv6
+- **Bảng chuyển tiếp mạch ảo (VC):** Mỗi dòng tại Router gồm **4 thành phần**: `(In Interface, In VC#) → (Out Interface, Out VC#)`.
+  - Mỗi chặng (link) được phép **đổi nhãn VC** (*VC number translation*) để tránh trùng nhãn toàn cục; chỉ cần 2 mạch ảo **trùng cả cổng vào lẫn nhãn VC vào** mới bị xung đột.
+  - Thứ tự 3 pha: **Thiết lập (*VC Setup*) → Truyền dữ liệu (*Data Transfer*) → Giải phóng (*VC Teardown*)**.
+- **Địa chỉ IPv6 (128 bit = 8 nhóm × 16 bit hex):**
+  - Bỏ các số `0` đứng đầu mỗi nhóm (`0db8` → `db8`).
+  - Thay **một lần duy nhất** chuỗi dài nhất các nhóm `0000` liên tiếp bằng `::`.
+  - Tiền tố quan trọng: `fe80::/10` (Link-Local), `::1/128` (Loopback), `ff00::/8` (Multicast), `2000::/3` (Global Unicast).
