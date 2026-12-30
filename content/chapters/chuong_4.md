@@ -268,10 +268,56 @@ LCP = 8 + 8 + 4 = 20 bit chung -> 200.23.16.0/20 (octet 3 = 00010000 = 16)
 ```
 - **Lưu ý Longest Prefix Match (LPM):** Khi bảng định tuyến có cả `200.23.16.0/20` và `200.23.16.0/22` cùng khớp với IP đích, Router luôn chọn prefix **dài hơn** (`/22` khớp 22 bit > `/20` khớp 20 bit).
 
-### 8.5. Dạng 4: Mạch ảo (*Virtual Circuit*) & Địa chỉ IPv6
-- **Bảng chuyển tiếp mạch ảo (VC):** Mỗi dòng tại Router gồm **4 thành phần**: `(In Interface, In VC#) → (Out Interface, Out VC#)`.
-  - Mỗi chặng (link) được phép **đổi nhãn VC** (*VC number translation*) để tránh trùng nhãn toàn cục; chỉ cần 2 mạch ảo **trùng cả cổng vào lẫn nhãn VC vào** mới bị xung đột.
-  - Thứ tự 3 pha: **Thiết lập (*VC Setup*) → Truyền dữ liệu (*Data Transfer*) → Giải phóng (*VC Teardown*)**.
+### 8.5. Dạng 4: Mạch ảo (*Virtual Circuit*) — Hướng dẫn giải từng bước
+
+#### 1. Ba chức năng & ba pha hoạt động
+- **3 chức năng cốt lõi của mạng VC:** `call setup` (thiết lập cuộc gọi/mạch ảo), `forwarding` (chuyển tiếp), và `routing` (định tuyến).
+- **Thứ tự đúng 3 pha:** **Thiết lập mạch ảo (*Setup*) → Truyền dữ liệu (*Data Transfer*) → Giải phóng mạch ảo (*Teardown*)**.
+
+#### 2. Bảng chuyển tiếp VC (4 cột) & Quy tắc đổi nhãn (*VC Number Translation*)
+- Mỗi dòng (*entry*) trong bảng chuyển tiếp của Router VC gồm **4 thành phần**:
+
+| Cổng vào (*In Intf*) | Nhãn VC vào (*In VC#*) | Cổng ra (*Out Intf*) | Nhãn VC ra (*Out VC#*) |
+| :---: | :---: | :---: | :---: |
+| `1` | `12` | `3` | `22` |
+| `2` | `13` | `4` | `22` |
+
+- **Tại sao đổi nhãn VC ở từng chặng (*VC translation*)?** Giúp **giảm độ dài trường VC** trong header gói tin và cho phép mỗi router **tự cấp phát số VC cục bộ** trên từng liên kết (không phải đồng bộ 1 số duy nhất trên toàn mạng).
+- **2 quy tắc vàng chống trùng nhãn (rất hay ra bẫy!):**
+  1. **Cùng 1 đường truyền (cùng cổng vào hoặc cùng cổng ra):** Hai mạch ảo **BẮT BUỘC khác nhãn VC** để router phân biệt được gói nào thuộc VC nào.
+  2. **Khác cổng vào, gộp chung 1 cổng ra:** Được phép có **cùng nhãn VC vào** (ví dụ: từ B vào cổng `1` với `VC=35`, từ C vào cổng `2` với `VC=35`), **nhưng** khi đẩy chung ra cổng `3` (về phía `H3`) thì **bắt buộc đổi sang 2 nhãn VC ra khác nhau**.
+
+#### 3. Quy trình 4 bước giải bài sơ đồ hình thoi `A, B, C, D` (`H1, H2, H3`)
+1. **Bước 1 — Xác định đường đi & chiều truyền:**
+   - Theo dõi đúng chuỗi đỉnh (ví dụ `H1 → A → B → D → H3` hoặc `H2 → A → C → D → H3`).
+   - **Cẩn thận bẫy chiều ngược:** Nếu gói phản hồi đi từ `H3 → D → B → A → H1`, phải **đảo ngược cặp `(Cổng vào ↔ Cổng ra)`** (tại `A`: chiều đi là `1 → 3`, chiều về là `3 → 1`).
+2. **Bước 2 — Đọc đúng số cổng gắn sát từng đỉnh Router:**
+   - Ví dụ chuẩn trên sơ đồ hình thoi kinh điển (`diamond_abcd.png`):
+     - `A`: cổng `1` nối `H1`, cổng `2` nối `H2`, cổng `3` nối `B`, cổng `4` nối `C`.
+     - `B`: cổng `1` nối `A`, cổng `2` nối `D`.
+     - `C`: cổng `1` nối `A`, cổng `2` nối `D`.
+     - `D`: cổng `1` nối `B`, cổng `2` nối `C`, cổng `3` nối `H3`.
+   - Bảng chuyển tiếp chiều đi (`H1 → B → D → H3` và `H2 → C → D → H3`):
+     - **Router A:** `(In=1, VC=12 → Out=3, VC=22)` và `(In=2, VC=13 → Out=4, VC=22)`.
+     - **Router B:** `(In=1, VC=22 → Out=2, VC=35)`.
+     - **Router D:** `(In=1, VC=35 → Out=3, VC=50)` và `(In=2, VC=35 → Out=3, VC=60)` *(đổi 2 nhãn VC ra khác nhau vì cùng ra cổng `3`!)*.
+3. **Bước 3 — Tra bảng khi gói tin đến:**
+   - Khớp đúng **cả cặp `(Cổng vào, In VC#)`** → **thay nhãn** bằng `Out VC#` → đẩy ra đúng cổng `Out Intf`.
+   - Ví dụ: bảng Router B có `(In=1, VC=22 → Out=2, VC=35)` và `(In=1, VC=18 → Out=2, VC=40)`. Gói vào cổng `1` mang `VC=18` → **ra cổng `2` với `VC=40`**.
+4. **Bước 4 — Đánh giá trạng thái (*state*) & sự cố đứt đường:**
+   - **Mọi router trên đường đi** (kể cả router lõi B, C — không chỉ router biên A, D) đều phải lưu **1 dòng trạng thái cho mỗi VC đi qua**.
+   - Nếu hỏng cổng `3` của Router A (nối B): các mạch ảo qua nhánh trên bị **gián đoạn** → phải **chạy lại pha Setup** để lập mạch ảo mới qua nhánh dưới (cổng `4` → C → D → H3).
+   - Trên sơ đồ hình thoi `A, B, C, D` chỉ có **2 đường đi đơn giản** (không lặp đỉnh) từ `H1` tới `H3`: `H1–A–B–D–H3` và `H1–A–C–D–H3`.
+
+#### 4. Phân biệt Virtual Circuit vs. Datagram (giải thích bẫy đề thi!)
+| Tiêu chí | Mạng Virtual Circuit (VC) | Mạng Datagram (IP Internet) |
+| :--- | :--- | :--- |
+| **Thông tin tra bảng** | **`(Cổng vào, Nhãn VC)`** | **Chỉ IP đích** |
+| **Tách 2 luồng `H1→H3` & `H2→H3` ra 2 nhánh tại Router A** | **ĐƯỢC** (khác cổng vào / nhãn VC) | **KHÔNG** (cùng IP đích `H3` → ra chung 1 cổng!) |
+| **Trạng thái tại Router** | Phải lưu 1 dòng cho mỗi VC | Không lưu trạng thái từng kết nối |
+| **QoS & chịu lỗi** | Đảm bảo **QoS tốt hơn**; đứt link phải *setup* lại | Linh hoạt khi router hỏng; *best-effort* |
+
+### 8.6. Dạng 5: Địa chỉ IPv6
 - **Địa chỉ IPv6 (128 bit = 8 nhóm × 16 bit hex):**
   - Bỏ các số `0` đứng đầu mỗi nhóm (`0db8` → `db8`).
   - Thay **một lần duy nhất** chuỗi dài nhất các nhóm `0000` liên tiếp bằng `::`.

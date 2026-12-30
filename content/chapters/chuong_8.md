@@ -224,7 +224,10 @@
   - **IPv6 đã loại bỏ Broadcast** (chỉ còn Unicast, Multicast, Anycast) `[1921]`.
   - **Tunneling** `[1921]`: Bọc gói IPv6 bên trong gói IPv4 để đi qua đoạn mạng trung gian chỉ hỗ trợ IPv4.
 - **Virtual Circuit (VC) vs. Datagram** `[0132] [0001]`:
-  - 3 chức năng VC: **`call setup`, `forwarding`, `routing`** `[0132]`. VC đảm bảo **QoS tốt hơn**, nhưng kém chịu lỗi hơn Datagram khi router giữa hỏng `[0001]`.
+  - 3 chức năng VC: **`call setup`, `forwarding`, `routing`** `[0132]`; 3 pha đúng thứ tự: **Setup → Data Transfer → Teardown**.
+  - **Cách làm bảng chuyển tiếp VC (4 cột):** mỗi dòng là **`(In Intf, In VC#) → (Out Intf, Out VC#)`**. Khi gói tin đến, khớp cả `(In Intf, In VC#)`, **đổi nhãn** thành `Out VC#` rồi đẩy ra `Out Intf`.
+  - **Quy tắc trùng/đổi nhãn:** 2 VC trên **cùng 1 đường truyền** bắt buộc **khác nhãn VC**; 2 VC **khác cổng vào** được trùng nhãn VC vào, nhưng khi gộp ra **cùng 1 cổng ra** phải đổi sang **2 nhãn VC ra khác nhau**. Chiều phản hồi ngược nhớ **đảo `(Vào ↔ Ra)`**. *(Xem quy trình 4 bước giải sơ đồ hình thoi tại **Chương 4, Mục 8.5**!)*
+  - VC đảm bảo **QoS tốt hơn**, nhưng mọi router trên đường (kể cả router lõi) phải lưu trạng thái & kém chịu lỗi hơn Datagram khi router giữa hỏng `[0001]`.
   - Datagram chỉ định tuyến theo **IP đích** (không phân biệt IP/cổng nguồn như VC) nên không thể ép 2 luồng H1→H3 và H2→H3 đi 2 đường khác nhau ở Router A chỉ dựa vào đích H3 `[0132v2]`.
 
 ### 4.4. 🔥 Thuật toán & Giao thức Định tuyến: Dijkstra, DV, OSPF, RIP, BGP `[2231] [2121] [1921] [0132] [0001]`
