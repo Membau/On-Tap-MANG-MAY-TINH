@@ -711,7 +711,7 @@
     ],
     "question_vi": "Các nhà cung cấp dịch vụ Internet (ISP) trao đổi lưu lượng mạng với nhau thông qua đâu?",
     "options": {
-      "A": "Điểm trung chuyển Internet (**IXP** — *Internet Exchange Point*).",
+      "A": "Điểm trung chuyển Internet (IXP — *Internet Exchange Point*).",
       "B": "Thiết bị đầu cuối thuê bao.",
       "C": "Đầu cuối của ISP.",
       "D": "Đầu cuối Internet."
@@ -1030,7 +1030,7 @@
       "A": "Để máy khách có thể được phục vụ đồng thời nhiều máy chủ.",
       "B": "Để máy khách có thể được phục vụ bởi nhiều máy chủ.",
       "C": "Để máy chủ có thể chạy nhiều ứng dụng mạng khác nhau.",
-      "D": "Để máy chủ có thể phục vụ được **đồng thời** nhiều máy khách."
+      "D": "Để máy chủ có thể phục vụ được đồng thời nhiều máy khách."
     },
     "correct_answer": "D",
     "answer_source": "Đáp án đề gốc",
@@ -1220,7 +1220,7 @@
     "options": {
       "A": "Mail server A gửi mail tới B qua SMTP, ngay khi nhận được B đẩy ngay sang ứng dụng của Bình qua POP3.",
       "B": "Mail server A gửi mail tới B qua SMTP, B gửi cho Bình qua HTTP/HTTPS.",
-      "C": "Trình duyệt gửi mail lên server A qua **HTTP/HTTPS** → server A gửi sang server B qua **SMTP** → ứng dụng của Bình tải về qua **POP3**.",
+      "C": "Trình duyệt gửi mail lên server A qua HTTP/HTTPS → server A gửi sang server B qua SMTP → ứng dụng của Bình tải về qua POP3.",
       "D": "Trình duyệt gửi qua HTTP/HTTPS → server A sang server B qua SMTP → B gửi Bình qua HTTPS."
     },
     "correct_answer": "C",
@@ -1285,7 +1285,7 @@
     "question_vi": "Khi chạy lệnh `nslookup thihockymmt.hcmut.edu.vn` thu được kết quả:\n```text\nServer: wifi-cse.hcmut.edu.vn\nAddress: 172.28.211.1\n\n*** wifi-cse.hcmut.edu.vn can't find thihockymmt.hcmut.edu.vn: Non-existent domain\n```\nKết quả trên cho biết:",
     "options": {
       "A": "Địa chỉ IP `172.28.211.1` là của máy tính hiện tại.",
-      "B": "Địa chỉ IP `172.28.211.1` là của **DNS server** trả lời câu truy vấn.",
+      "B": "Địa chỉ IP `172.28.211.1` là của DNS server trả lời câu truy vấn.",
       "C": "Địa chỉ IP `172.28.211.1` là của domain `thihockymmt.hcmut.edu.vn`.",
       "D": "Domain `thihockymmt.hcmut.edu.vn` còn có tên khác là `wifi-cse.hcmut.edu.vn`."
     },
@@ -1517,7 +1517,7 @@
     "question_vi": "Chọn phát biểu **SAI** về giao thức **SMTP**:",
     "options": {
       "A": "Yêu cầu thông điệp ở định dạng 7-bit ASCII.",
-      "B": "Là giao thức kiểu **kéo (*pull protocol*)**.",
+      "B": "Là giao thức kiểu kéo (*pull protocol*).",
       "C": "Chuyển thư từ mail server này sang mail server khác.",
       "D": "Chịu trách nhiệm truyền tải email qua Internet."
     },
@@ -1537,7 +1537,7 @@
     ],
     "question_vi": "Điều gì xảy ra nếu một DNS server không có thông tin về vị trí IP của một hostname?",
     "options": {
-      "A": "Server truy vấn lên **Root server** (hoặc server cấp cao phù hợp).",
+      "A": "Server truy vấn lên Root server (hoặc server cấp cao phù hợp).",
       "B": "Server hỏi máy chủ láng giềng.",
       "C": "Yêu cầu bị hủy bỏ ngay.",
       "D": "Không phương án nào đúng."
@@ -1579,7 +1579,7 @@
     ],
     "question_vi": "**Web Cookie** là một mẩu dữ liệu nhỏ được:",
     "options": {
-      "A": "Website gửi về và **lưu trong trình duyệt người dùng** khi duyệt web.",
+      "A": "Website gửi về và lưu trong trình duyệt người dùng khi duyệt web.",
       "B": "Người dùng tự viết và lưu vĩnh viễn trên DNS server.",
       "C": "Root DNS server gửi tới mọi server khác.",
       "D": "Gửi giữa các Root server với nhau."
@@ -1623,7 +1623,7 @@
     "options": {
       "A": "Mỗi Name Server chỉ phục vụ cho đúng một tên miền.",
       "B": "Mỗi tên miền chỉ được phục vụ bởi đúng một Name Server.",
-      "C": "Một Name Server có thể phục vụ **nhiều tên miền** khác nhau.",
+      "C": "Một Name Server có thể phục vụ nhiều tên miền khác nhau.",
       "D": "Toàn bộ tên miền trên Internet chỉ do duy nhất 1 Name Server quản lý."
     },
     "correct_answer": "C",
@@ -1663,7 +1663,7 @@
     ],
     "question_vi": "Cho DNS record: `hcmut-server.hcmut.edu.vn. 86400 IN A 172.28.2.2`. Chọn phát biểu ĐÚNG:",
     "options": {
-      "A": "Thời gian sống (*TTL*) của record là **1 ngày** (`86400` giây).",
+      "A": "Thời gian sống (*TTL*) của record là 1 ngày (`86400` giây).",
       "B": "Record thuộc kiểu *Additional*.",
       "C": "IP của `www.hcmut.edu.vn` là `172.28.2.2`.",
       "D": "Tất cả đều sai."
@@ -1708,7 +1708,7 @@
       "A": "Các `GET request` không thể *cache* được.",
       "B": "Một `POST request` bị giới hạn rất nghiêm ngặt về chiều dài URL.",
       "C": "Nên dùng phương thức `GET` khi gửi mật khẩu.",
-      "D": "Các `GET request` **có thể đánh dấu (*bookmark*) và cache được**."
+      "D": "Các `GET request` có thể đánh dấu (*bookmark*) và cache được."
     },
     "correct_answer": "D",
     "answer_source": "Đáp án đề gốc",
@@ -1728,7 +1728,7 @@
     "options": {
       "A": "Trang web có văn bản và 4 ảnh thì trình duyệt chỉ gửi 1 request và nhận 5 response.",
       "B": "Không có phát biểu nào đúng.",
-      "C": "Nội dung của 2 đối tượng khác nhau của một trang web **có thể được gửi trên cùng 1 kết nối TCP** (*Persistent HTTP*).",
+      "C": "Nội dung của 2 đối tượng khác nhau của một trang web có thể được gửi trên cùng 1 kết nối TCP (*Persistent HTTP*).",
       "D": "Mọi `HTTP response` đều bắt buộc có phần body chứa dữ liệu."
     },
     "correct_answer": "C",
@@ -1915,7 +1915,7 @@
     ],
     "question_vi": "Ưu điểm của giao thức **IMAP** so với **POP3** là:",
     "options": {
-      "A": "Thích hợp cho người dùng di chuyển nhiều, dùng **nhiều thiết bị khác nhau**.",
+      "A": "Thích hợp cho người dùng di chuyển nhiều, dùng nhiều thiết bị khác nhau.",
       "B": "Email chỉ đọc được khi offline.",
       "C": "Không hỗ trợ tạo thư mục.",
       "D": "Không cần mail server luôn bật."
@@ -1958,7 +1958,7 @@
     "question_vi": "Vì sao HTTP, POP3, SMTP phù hợp với **TCP** hơn UDP?",
     "options": {
       "A": "Vì do cùng một lập trình viên tạo ra.",
-      "B": "Vì tất cả đều đòi hỏi dữ liệu đến **đúng thứ tự và không bị mất gói**.",
+      "B": "Vì tất cả đều đòi hỏi dữ liệu đến đúng thứ tự và không bị mất gói.",
       "C": "Vì TCP mặc định mã hóa toàn bộ dữ liệu.",
       "D": "Vì các ứng dụng này chấp nhận mất một phần dữ liệu."
     },
@@ -2427,7 +2427,7 @@
     "question_vi": "Bắt gói bằng Wireshark thu được dòng thông tin được khoanh khung:\n```text\n192.168.1.102 → 128.119.245.12 | TCP | 62 | 1161 -> 80 [SYN] Seq=0 Win=16384 MSS=1460\n```\nPhát biểu nào sau đây ĐÚNG?",
     "options": {
       "A": "Đây là gói tin gửi yêu cầu nội dung trang Web (`HTTP GET`).",
-      "B": "Đây là gói tin được sử dụng trong quá trình **tạo kết nối** (TCP 3-way handshake).",
+      "B": "Đây là gói tin được sử dụng trong quá trình tạo kết nối (TCP 3-way handshake).",
       "C": "Đây là gói tin yêu cầu ngắt kết nối.",
       "D": "Đây là gói tin quảng bá (broadcast)."
     },
@@ -2471,7 +2471,7 @@
     "question_vi": "Chọn phát biểu **ĐÚNG** về giao thức TCP:",
     "options": {
       "A": "Kích thước `Receive Window (rwnd)` không thay đổi suốt kết nối.",
-      "B": "Kích thước `Receive Window (rwnd)` được lưu trong **header** của phân đoạn TCP.",
+      "B": "Kích thước `Receive Window (rwnd)` được lưu trong header của phân đoạn TCP.",
       "C": "Khi gửi file lớn, nếu `SEQ` gói trước là `n` thì `SEQ` gói ngay sau phải là `n + 1`.",
       "D": "Nếu `SampleRTT` cuối bằng `2` thì `TimeoutInterval` hiện tại chắc chắn phải lớn hơn `2`."
     },
@@ -2985,7 +2985,7 @@
     "question_vi": "Phát biểu nào sau đây **SAI** đối với dịch vụ không kết nối (*connectionless*) ở tầng vận chuyển?",
     "options": {
       "A": "Các gói không được đánh số thứ tự.",
-      "B": "Các gói **không bao giờ bị trễ** (*Packets are not delayed*).",
+      "B": "Các gói không bao giờ bị trễ (*Packets are not delayed*).",
       "C": "Không có gói xác nhận ACK.",
       "D": "Gói tin có thể đến đích không đúng thứ tự."
     },
@@ -3090,7 +3090,7 @@
     "question_vi": "Chọn phát biểu **ĐÚNG** về `Sequence number` trong một kết nối TCP:",
     "options": {
       "A": "Luôn bắt đầu bằng 0 khi mở kết nối.",
-      "B": "Giá trị lớn nhất của số thứ tự là **$2^{32} - 1$**.",
+      "B": "Giá trị lớn nhất của số thứ tự là $2^{32} - 1$.",
       "C": "Luôn đếm ngược từ lớn về nhỏ.",
       "D": "Hai chiều gửi/nhận dùng chung một bộ đếm."
     },
@@ -3112,7 +3112,7 @@
     "options": {
       "A": "Các packet không được đánh số thứ tự.",
       "B": "Có thể mất hoặc nhân đôi gói mà không phát hiện.",
-      "C": "Cơ chế xác nhận (`ACK`), header lớn và bắt tay làm **tăng overhead / độ trễ**.",
+      "C": "Cơ chế xác nhận (`ACK`), header lớn và bắt tay làm tăng overhead / độ trễ.",
       "D": "Ứng dụng phải tự sắp xếp thứ tự gói tin."
     },
     "correct_answer": "C",
@@ -3174,7 +3174,7 @@
     "question_vi": "Ở giai đoạn **Bắt đầu chậm (*Slow Start*)** trong kiểm soát tắc nghẽn TCP:",
     "options": {
       "A": "`cwnd = 1 MSS` và tăng thêm `1 MSS` sau mỗi RTT.",
-      "B": "`cwnd = 1 MSS`, sau đó tăng thêm `1 MSS` cho mỗi ACK (**tăng gấp đôi mỗi RTT — hàm mũ**).",
+      "B": "`cwnd = 1 MSS`, sau đó tăng thêm `1 MSS` cho mỗi ACK (tăng gấp đôi mỗi RTT — hàm mũ).",
       "C": "`cwnd` do ứng dụng tự đặt tùy ý.",
       "D": "`cwnd` cố định không đổi."
     },
@@ -3195,7 +3195,7 @@
     "question_vi": "Trong kiểm soát tắc nghẽn của **TCP Reno**, nếu máy gửi nhận được **3 Duplicate ACKs** liên tiếp thì:",
     "options": {
       "A": "`cwnd = 1 MSS` và chuyển sang tăng theo hàm mũ.",
-      "B": "`cwnd` **giảm một nửa** (`ssthresh = cwnd/2, cwnd = ssthresh`) và chuyển sang **tăng tuyến tính**.",
+      "B": "`cwnd` giảm một nửa (`ssthresh = cwnd/2, cwnd = ssthresh`) và chuyển sang tăng tuyến tính.",
       "C": "`cwnd = 1 MSS` và chuyển sang tăng tuyến tính.",
       "D": "`cwnd` giảm một nửa và chuyển sang tăng theo hàm mũ."
     },
@@ -3302,7 +3302,7 @@
     "options": {
       "A": "Chỉ dùng cho mạng cực lớn.",
       "B": "Nhà quản trị chỉ cần bật giao thức định tuyến động.",
-      "C": "Nhà quản trị **phải cấu hình thủ công từng dòng lệnh** cho các mạng đích cần thiết.",
+      "C": "Nhà quản trị phải cấu hình thủ công từng dòng lệnh cho các mạng đích cần thiết.",
       "D": "Router tự động trao đổi bảng định tuyến khi đứt cáp."
     },
     "correct_answer": "C",
@@ -4410,7 +4410,7 @@
     "question_vi": "Phát biểu nào sau đây **ĐÚNG** khi đề cập đến giao thức định tuyến **RIP**?",
     "options": {
       "A": "Router quảng bá thông tin định tuyến tới tất cả router khác trong cùng AS.",
-      "B": "Router **chỉ** gửi thông tin định tuyến đến các **router hàng xóm** trực tiếp của nó.",
+      "B": "Router chỉ gửi thông tin định tuyến đến các router hàng xóm trực tiếp của nó.",
       "C": "Router gửi thông tin định tuyến ra ngoài AS.",
       "D": "Router chỉ gửi thông tin cho router mới gia nhập AS."
     },
@@ -5165,7 +5165,7 @@
     ],
     "question_vi": "Host 1 gửi gói tin tới Host 2 qua 3 router `A – B – C`. Cổng `e0` của router `C` (nối Host 2) bị hỏng (`down`). Router `C` sẽ làm gì?",
     "options": {
-      "A": "Router C gửi bản tin **ICMP** báo về **Host 1** rằng không thể tới Host 2.",
+      "A": "Router C gửi bản tin ICMP báo về Host 1 rằng không thể tới Host 2.",
       "B": "Router C chỉ gửi ICMP báo về Router B.",
       "C": "Router C chỉ gửi ICMP báo về A và B.",
       "D": "Tất cả đều sai."
@@ -5292,7 +5292,7 @@
     "question_vi": "Khi hai nút **IPv6** muốn giao tiếp qua một đoạn mạng trung gian chỉ toàn các router **IPv4**, giải pháp tốt nhất là:",
     "options": {
       "A": "Chỉ dùng Dual-stack.",
-      "B": "Đường hầm (**Tunneling** — bọc gói IPv6 bên trong gói IPv4).",
+      "B": "Đường hầm (Tunneling — bọc gói IPv6 bên trong gói IPv4).",
       "C": "Không có giải pháp nào.",
       "D": "Bắt buộc thay thế toàn bộ router Internet."
     },
@@ -5459,7 +5459,7 @@
     ],
     "question_vi": "Chúng ta nên dùng **định tuyến mặc định (*default routing*)** ở đâu?",
     "options": {
-      "A": "Trên **stub network** — mạng chỉ có **1 lối ra duy nhất**.",
+      "A": "Trên stub network — mạng chỉ có 1 lối ra duy nhất.",
       "B": "Mạng có nhiều hơn 1 lối ra.",
       "C": "Mạng có ít nhất 5 lối ra.",
       "D": "Mạng có tối đa 5 lối ra."
@@ -5483,7 +5483,7 @@
       "A": "Trả về bản tin định tuyến cũ kèm cờ dừng.",
       "B": "Ngăn thông tin gửi ngược về router gốc (*split horizon*).",
       "C": "Ngăn cập nhật khôi phục lại đường vừa mới bật lên.",
-      "D": "Router đặt **metric (chi phí) của một liên kết vừa bị đứt bằng vô cực (`infinity` / 16 trong RIP)**."
+      "D": "Router đặt metric (chi phí) của một liên kết vừa bị đứt bằng vô cực (`infinity` / 16 trong RIP)."
     },
     "correct_answer": "D",
     "answer_source": "Giảng viên giải",
@@ -5695,7 +5695,7 @@
       "A": "A và B cập nhật nhanh chóng và ổn định ngay.",
       "B": "A biết nhưng B không bao giờ biết.",
       "C": "Vòng lặp định tuyến luôn xảy ra trong mọi trường hợp.",
-      "D": "Vòng lặp định tuyến (*count-to-infinity*) xảy ra khi **B gửi bảng định tuyến cho A trước khi A kịp báo tin đứt link cho B**."
+      "D": "Vòng lặp định tuyến (*count-to-infinity*) xảy ra khi B gửi bảng định tuyến cho A trước khi A kịp báo tin đứt link cho B."
     },
     "correct_answer": "D",
     "answer_source": "Đáp án đề gốc",
@@ -5737,7 +5737,7 @@
       "A": "Cả R1 và R2 đều chặn mọi Telnet.",
       "B": "R1 cho qua Telnet (net 1 không cài Telnet), R2 chặn outbound.",
       "C": "R1 chặn inbound Telnet, R2 chặn outbound Telnet.",
-      "D": "**R1** chặn Telnet nhắm vào `net 1` nhưng **cho phép chuyển tiếp Telnet tới `net 2`**; **R2** chặn Telnet đi từ `net 2` sang `net 1`."
+      "D": "R1 chặn Telnet nhắm vào `net 1` nhưng cho phép chuyển tiếp Telnet tới `net 2`; R2 chặn Telnet đi từ `net 2` sang `net 1`."
     },
     "correct_answer": "D",
     "answer_source": "Giảng viên giải",
@@ -5757,7 +5757,7 @@
     "options": {
       "A": "BGP luôn tìm đường ngắn nhất về khoảng cách vật lý.",
       "B": "BGP chỉ dùng định tuyến trong nội bộ AS.",
-      "C": "BGP có thể **không trả về đường ngắn nhất** vì phụ thuộc vào **chính sách (*policy*)** của từng AS.",
+      "C": "BGP có thể không trả về đường ngắn nhất vì phụ thuộc vào chính sách (*policy*) của từng AS.",
       "D": "BGP dựa trên giao thức Link State."
     },
     "correct_answer": "C",
@@ -5778,7 +5778,7 @@
     "options": {
       "A": "Dùng một DHCP server.",
       "B": "Dùng một Proxy server mà không cần đăng ký IP public nào.",
-      "C": "Đăng ký **1 địa chỉ public IP** làm Internet gateway (chạy NAT/PAT) cho toàn bộ 250 máy.",
+      "C": "Đăng ký 1 địa chỉ public IP làm Internet gateway (chạy NAT/PAT) cho toàn bộ 250 máy.",
       "D": "Đăng ký 250 public IP riêng cho từng máy."
     },
     "correct_answer": "C",
@@ -5881,7 +5881,7 @@
     ],
     "question_vi": "Trong mạng chuyển mạch gói (*datagram packet switching*), các gói tin được định tuyến như thế nào?",
     "options": {
-      "A": "Định tuyến theo từng chặng (*hop-by-hop*) dựa vào **địa chỉ IP đích**.",
+      "A": "Định tuyến theo từng chặng (*hop-by-hop*) dựa vào địa chỉ IP đích.",
       "B": "Mỗi router lưu toàn bộ đường đi cố định của mọi cặp máy.",
       "C": "Mỗi gói mang số hiệu mạch ảo VC.",
       "D": "Thiết lập mạch ảo cố định trước khi gửi."
@@ -5925,7 +5925,7 @@
     "options": {
       "A": "Dữ liệu đóng gói từ tầng trên.",
       "B": "ICMPv6 Header.",
-      "C": "Base Header cố định **40 bytes**.",
+      "C": "Base Header cố định 40 bytes.",
       "D": "Extension Header."
     },
     "correct_answer": "C",
@@ -6053,7 +6053,7 @@
     ],
     "question_vi": "Một **Hub** tốc độ `100 Mbps` có `12 cổng`. Tốc độ tối đa của mỗi cổng sẽ là:",
     "options": {
-      "A": "Tối đa `100 Mbps` khi chỉ có **1 máy tính** đang truyền trên Hub.",
+      "A": "Tối đa `100 Mbps` khi chỉ có 1 máy tính đang truyền trên Hub.",
       "B": "Tối đa `100 Mbps` đồng thời cho cả 12 máy.",
       "C": "Tối thiểu `8.3 Mbps` luôn được đảm bảo.",
       "D": "Tối thiểu `100 Mbps` khi 1 máy cắm vào."
@@ -6235,7 +6235,7 @@
     "question_vi": "Chiến lược **Selective Repeat** trong tầng vận chuyển có đặc điểm nào sau đây?",
     "options": {
       "A": "Cài đặt dễ hơn Go-Back-N.",
-      "B": "Hiệu suất tốt khi kênh truyền có tỷ lệ lỗi cao **và** bên nhận phải lưu tạm gói đến không theo thứ tự.",
+      "B": "Hiệu suất tốt khi kênh truyền có tỷ lệ lỗi cao và bên nhận phải lưu tạm gói đến không theo thứ tự.",
       "C": "Yêu cầu truyền lại nhiều gói hơn Go-Back-N.",
       "D": "Chỉ cần 1 timer duy nhất ở bên gửi."
     },
@@ -6257,7 +6257,7 @@
     "options": {
       "A": "Router chỉ cần 1 card mạng vật lý và 1 địa chỉ IP.",
       "B": "Nếu máy `B` (LAN 1) gửi yêu cầu tới server `s2` (LAN 2), `s2` có thể biết trực tiếp địa chỉ MAC của `B`.",
-      "C": "Nếu máy `H` (LAN 2) gửi yêu cầu tới server `s2` (LAN 2), `s2` **có thể biết** địa chỉ MAC của `H` (và LAN 2 có topo hình **Sao**).",
+      "C": "Nếu máy `H` (LAN 2) gửi yêu cầu tới server `s2` (LAN 2), `s2` có thể biết địa chỉ MAC của `H` (và LAN 2 có topo hình Sao).",
       "D": "Máy `B` có thể biết tất cả địa chỉ MAC của mọi cổng trên Router."
     },
     "correct_answer": "C",
@@ -6472,7 +6472,7 @@
     "question_vi": "Khi một khung dữ liệu (*frame*) đến một LAN Switch và địa chỉ MAC đích **không có** trong bảng MAC, Switch sẽ làm gì?",
     "options": {
       "A": "Chuyển frame đến cổng đầu tiên sẵn sàng.",
-      "B": "Chuyển frame đến **tất cả các cổng ngoại trừ cổng mà frame đi vào** (*flooding*).",
+      "B": "Chuyển frame đến tất cả các cổng ngoại trừ cổng mà frame đi vào (*flooding*).",
       "C": "Gửi thông điệp hỏi ngược lại nguồn gửi.",
       "D": "Loại bỏ frame đó."
     },
@@ -6495,7 +6495,7 @@
       "A": "Switch tự động lưu trữ các gói bị đụng độ và gửi lại.",
       "B": "Router tự động lưu trữ các gói bị đụng độ và gửi lại.",
       "C": "Dữ liệu tự tái tạo tại máy nhận.",
-      "D": "Các máy gửi ngừng truyền và sẽ **gửi lại dữ liệu sau một thời gian chờ ngẫu nhiên**."
+      "D": "Các máy gửi ngừng truyền và sẽ gửi lại dữ liệu sau một thời gian chờ ngẫu nhiên."
     },
     "correct_answer": "D",
     "answer_source": "Đáp án đề gốc",
@@ -6920,7 +6920,7 @@
       "A": "MAC của Switch nối Host A.",
       "B": "MAC của Switch nối HTTPS Server.",
       "C": "MAC của Router A tại cổng `Fa0/0`.",
-      "D": "MAC của Router A tại cổng **`Fa0/1`**."
+      "D": "MAC của Router A tại cổng `Fa0/1`."
     },
     "correct_answer": "D",
     "answer_source": "Đáp án đề gốc",
@@ -6961,7 +6961,7 @@
     "options": {
       "A": "A gửi ARP query tới `00-00-00-00-00-00`; B trả về MAC của A.",
       "B": "A gửi ARP query tới `FF-FF-FF-FF-FF-FF`; B gửi lại tới IP của A.",
-      "C": "A gửi ARP query tới **`FF-FF-FF-FF-FF-FF`** (chứa IP của B); B trả gói ARP reply chứa MAC của B gửi tới **MAC của A**.",
+      "C": "A gửi ARP query tới `FF-FF-FF-FF-FF-FF` (chứa IP của B); B trả gói ARP reply chứa MAC của B gửi tới MAC của A.",
       "D": "A gửi ARP query tới `00-00-00-00-00-00`; B trả tới IP của A."
     },
     "correct_answer": "C",
@@ -6981,7 +6981,7 @@
     "question_vi": "Khi di chuyển máy tính từ LAN A sang LAN B thuộc **hai subnet khác nhau**, điều gì thay đổi?",
     "options": {
       "A": "Địa chỉ MAC thay đổi.",
-      "B": "**Chỉ địa chỉ IP** của máy thay đổi.",
+      "B": "Chỉ địa chỉ IP của máy thay đổi.",
       "C": "Cả MAC lẫn IP đều thay đổi.",
       "D": "Cả MAC lẫn IP đều không đổi."
     },
@@ -7002,7 +7002,7 @@
     "question_vi": "Máy tính A nằm trong LAN nối ra Internet qua Default Gateway `G` để gửi dữ liệu tới máy `B` trên Internet. Trong **Ethernet frame rời khỏi A**, địa chỉ đích L2 là:",
     "options": {
       "A": "IP của Default gateway G.",
-      "B": "**MAC address của Default gateway G**.",
+      "B": "MAC address của Default gateway G.",
       "C": "IP của máy B.",
       "D": "MAC của máy B."
     },
@@ -7046,7 +7046,7 @@
       "A": "Điều khiển dòng dữ liệu (*Flow control*).",
       "B": "Phát hiện lỗi (*Error detection*).",
       "C": "Sửa lỗi (*Error correction*).",
-      "D": "**Định tuyến (*Routing*)**."
+      "D": "Định tuyến (*Routing*)."
     },
     "correct_answer": "D",
     "answer_source": "Đáp án đề gốc",
@@ -7067,7 +7067,7 @@
       "A": "Bên ngoài máy tính.",
       "B": "Bộ nhớ chính (RAM).",
       "C": "CPU của máy tính.",
-      "D": "**NIC (*Network Interface Card* — card mạng)**."
+      "D": "NIC (*Network Interface Card* — card mạng)."
     },
     "correct_answer": "D",
     "answer_source": "Đáp án đề gốc",
@@ -7087,7 +7087,7 @@
     "options": {
       "A": "Chỉ phát hiện lỗi trên từng cụm dữ liệu.",
       "B": "Phát hiện và sửa lỗi cho một cụm nhiều bit bất kỳ.",
-      "C": "Phát hiện và **sửa lỗi cho bit lỗi riêng lẻ** (1 bit error).",
+      "C": "Phát hiện và sửa lỗi cho bit lỗi riêng lẻ (1 bit error).",
       "D": "Chỉ phát hiện lỗi trên 1 bit mà không sửa được."
     },
     "correct_answer": "C",
@@ -7106,7 +7106,7 @@
     ],
     "question_vi": "Lựa chọn nào **không phải** là đặc tính của một giao thức đa truy cập lý tưởng trên kênh `R bps`?",
     "options": {
-      "A": "**Cần nút điều khiển tập trung** để quản lý.",
+      "A": "Cần nút điều khiển tập trung để quản lý.",
       "B": "Khi M nút gửi, mỗi nút được tốc độ trung bình `R/M`.",
       "C": "Không cần đồng bộ hóa đồng hồ/khe thời gian (phi tập trung).",
       "D": "Khi 1 nút gửi, nó được dùng trọn tốc độ `R`."
@@ -7128,7 +7128,7 @@
     "question_vi": "Giải thuật **CSMA/CD** có ưu điểm gì so với **CSMA** thuần?",
     "options": {
       "A": "Đảm bảo đụng độ không bao giờ xảy ra.",
-      "B": "Nâng cao hiệu quả kênh truyền bằng cách **giảm thời gian truyền dữ liệu vô ích sau khi đụng độ đã xảy ra**.",
+      "B": "Nâng cao hiệu quả kênh truyền bằng cách giảm thời gian truyền dữ liệu vô ích sau khi đụng độ đã xảy ra.",
       "C": "Dễ hiện thực phần cứng hơn.",
       "D": "Không chịu ảnh hưởng của trễ lan truyền."
     },
@@ -7148,7 +7148,7 @@
     ],
     "question_vi": "Trong CSMA, máy gửi đã lắng nghe kênh rỗi rồi mới truyền. Tại sao đụng độ vẫn có thể xảy ra?",
     "options": {
-      "A": "Do **độ trễ lan truyền**: tín hiệu từ A chưa kịp tới B nên B tưởng kênh vẫn rỗi và cùng phát.",
+      "A": "Do độ trễ lan truyền: tín hiệu từ A chưa kịp tới B nên B tưởng kênh vẫn rỗi và cùng phát.",
       "B": "Do thiết bị phát hiện đụng độ luôn bị hỏng.",
       "C": "Do cường độ tín hiệu biến đổi hình sin.",
       "D": "Do tốc độ CPU chậm."
@@ -7258,7 +7258,7 @@
       "A": "Là dạng cụ thể của TDMA.",
       "B": "Là chuẩn dùng cho Ethernet LAN.",
       "C": "Là dạng cụ thể của FDMA.",
-      "D": "Tất cả người dùng **dùng chung một dải tần số và gửi dữ liệu đồng thời**, phân biệt bằng mã trực giao."
+      "D": "Tất cả người dùng dùng chung một dải tần số và gửi dữ liệu đồng thời, phân biệt bằng mã trực giao."
     },
     "correct_answer": "D",
     "answer_source": "Đáp án đề gốc",
@@ -7277,7 +7277,7 @@
     "question_vi": "Trong mạng không dây **Wi-Fi (IEEE 802.11)**, lý do nào giải thích việc dùng **CSMA/CA** thay cho **CSMA/CD**?",
     "options": {
       "A": "Đụng độ không bao giờ xảy ra trên sóng vô tuyến.",
-      "B": "Do lấn át công suất thu/phát và **vấn đề trạm ẩn (*hidden/exposed stations*)** nên không thể phát hiện đụng độ chắc chắn.",
+      "B": "Do lấn át công suất thu/phát và vấn đề trạm ẩn (*hidden/exposed stations*) nên không thể phát hiện đụng độ chắc chắn.",
       "C": "CSMA/CD chỉ hoạt động ở tầng Ứng dụng.",
       "D": "CSMA/CA nhanh hơn CSMA/CD."
     },
@@ -7300,7 +7300,7 @@
       "A": "WAN",
       "B": "MAN",
       "C": "LAN",
-      "D": "**PAN (*Personal Area Network*)**"
+      "D": "PAN (*Personal Area Network*)"
     },
     "correct_answer": "D",
     "answer_source": "Đáp án đề gốc",
@@ -7320,7 +7320,7 @@
     "options": {
       "A": "Mạng di động tế bào (Cellular).",
       "B": "Bluetooth.",
-      "C": "**IEEE 802.11 WLAN (Wi-Fi)**.",
+      "C": "IEEE 802.11 WLAN (Wi-Fi).",
       "D": "Ad-hoc cá nhân."
     },
     "correct_answer": "C",
@@ -7342,7 +7342,7 @@
       "A": "WiMAX là tên gọi khác của Wi-Fi.",
       "B": "Wi-Fi là chuẩn duy nhất cho mọi mạng không dây.",
       "C": "Access point bắt buộc phải có trong mạng ad-hoc.",
-      "D": "Bộ chuẩn **IEEE 802.11x** được sử dụng cho các mạng nội bộ không dây (*Wireless LAN*)."
+      "D": "Bộ chuẩn IEEE 802.11x được sử dụng cho các mạng nội bộ không dây (*Wireless LAN*)."
     },
     "correct_answer": "D",
     "answer_source": "Đáp án đề gốc",
@@ -7535,7 +7535,7 @@
     "question_vi": "**SSL/TLS** sử dụng loại giải thuật mã hóa nào?",
     "options": {
       "A": "Chỉ giải thuật Public-key.",
-      "B": "Sử dụng **cả hai** giải thuật Public-key và Symmetric-key.",
+      "B": "Sử dụng cả hai giải thuật Public-key và Symmetric-key.",
       "C": "Chỉ giải thuật Symmetric-key.",
       "D": "Không dùng cả hai."
     },
@@ -7601,7 +7601,7 @@
     "options": {
       "A": "Dùng `Ka` mã hóa và `Kb` khác `Ka` giải mã.",
       "B": "Dùng `Kb` mã hóa và `Ka` khác `Kb` giải mã.",
-      "C": "Nếu dùng khóa `Ka` để mã hóa thì dùng **chính khóa `Ka`** đó để giải mã.",
+      "C": "Nếu dùng khóa `Ka` để mã hóa thì dùng chính khóa `Ka` đó để giải mã.",
       "D": "Không sử dụng khóa nào."
     },
     "correct_answer": "C",
