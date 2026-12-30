@@ -4,7 +4,14 @@ import math
 
 import streamlit as st
 
-from src.data_loader import get_chapter_list, get_exam_list, get_topic_list, load_quiz_bank
+from src.data_loader import (
+    HCMUT_EXAM_MATRIX,
+    generate_hcmut_mock_exam,
+    get_chapter_list,
+    get_exam_list,
+    get_topic_list,
+    load_quiz_bank,
+)
 from src.ui_helpers import ensure_profile_shape, render_question_card
 
 profile = ensure_profile_shape(st.session_state["profile"])
@@ -19,7 +26,7 @@ ctrl_col1, ctrl_col2 = st.columns([3, 2], vertical_alignment="center")
 with ctrl_col1:
     quiz_mode = st.segmented_control(
         "Chế độ luyện tập",
-        options=["Theo Chương", "Theo Dạng bài", "Theo Đề gốc", "Câu sai & Bookmark"],
+        options=["Theo Chương", "Theo Dạng bài", "Theo Đề gốc", "Đề mẫu HCMUT", "Câu sai & Bookmark"],
         default="Theo Chương",
         key="quiz_mode",
         width="stretch",
@@ -46,7 +53,14 @@ wrong_ids = set(profile.get("wrong_ids", []))
 wrong_streaks = profile.get("wrong_streaks", {})
 bookmark_ids = set(profile.get("bookmarks", []))
 is_review_mode = quiz_mode == "Câu sai & Bookmark"
+is_mock_mode = quiz_mode == "Đề mẫu HCMUT"
 review_answers = st.session_state.get("review_session_answers", {})
+mock_answers = st.session_state.get("mock_exam_answers", {})
+active_session_key = (
+    "mock_exam_answers"
+    if is_mock_mode
+    else ("review_session_answers" if is_review_mode else None)
+)
 
 if quiz_mode == "Theo Chương":
     ch_list = get_chapter_list(all_questions)
@@ -120,6 +134,56 @@ elif quiz_mode == "Theo Đề gốc":
     filtered = [q for q in all_questions if sel_exam in q.get("source_exams", [])]
     pool_label = f"exam_{sel_exam}"
 
+elif quiz_mode == "Đề mẫu HCMUT":
+    matrix_txt = " · ".join(f"Ch.{ch}: {cnt}" for ch, cnt in HCMUT_EXAM_MATRIX.items())
+    st.caption(
+        f"**Ma trận đề cuối kỳ HCMUT ({sum(HCMUT_EXAM_MATRIX.values())} câu):** {matrix_txt}. "
+        "Bốc ngẫu nhiên từ **356 câu đề gốc HCMUT**, ẩn đáp án sẵn cho mỗi lần thi thử "
+        "(vẫn ghi nhận câu sai vào `wrong_ids` và không làm mất thống kê Trang chủ)."
+    )
+    mock_ids: list[str] = st.session_state.get("mock_exam_ids", [])
+    mc1, mc2 = st.columns([2, 2], vertical_alignment="center")
+    with mc1:
+        if st.button(
+            "Tạo đề mẫu 60 câu mới",
+            icon=":material/shuffle:",
+            type="primary",
+            key="btn_gen_mock_exam",
+            width="stretch",
+        ):
+            st.session_state["mock_exam_ids"] = generate_hcmut_mock_exam(all_questions)
+            st.session_state["mock_exam_round"] = int(st.session_state.get("mock_exam_round", 0)) + 1
+            st.session_state["mock_exam_answers"] = {}
+            st.session_state["wrong_streak_events"] = {}
+            st.session_state["quiz_focus_idx"] = 0
+            st.session_state["quiz_list_page"] = 1
+            st.rerun()
+    with mc2:
+        if st.button(
+            "Làm lại đề hiện tại",
+            icon=":material/restart_alt:",
+            disabled=(not mock_ids),
+            key="btn_retry_mock_exam",
+            width="stretch",
+        ):
+            st.session_state["mock_exam_answers"] = {}
+            st.session_state["wrong_streak_events"] = {}
+            st.session_state["quiz_focus_idx"] = 0
+            st.session_state["quiz_list_page"] = 1
+            st.rerun()
+
+    if not mock_ids:
+        st.info(
+            "Bấm **Tạo đề mẫu 60 câu mới** để sinh một đề thi thử đúng ma trận cuối kỳ CO3093 HCMUT.",
+            icon=":material/assignment:",
+        )
+        st.stop()
+
+    q_by_id = {q["id"]: q for q in all_questions}
+    filtered = [q_by_id[qid] for qid in mock_ids if qid in q_by_id]
+    round_no = int(st.session_state.get("mock_exam_round", 1))
+    pool_label = f"mock_exam_{round_no}"
+
 else:  # Câu sai & Bookmark
     rv_col1, rv_col2 = st.columns([3, 2], vertical_alignment="center")
     with rv_col1:
@@ -178,7 +242,34 @@ if total_pool == 0:
     st.info("Không có câu hỏi nào phù hợp với bộ lọc hiện tại.", icon=":material/info:")
     st.stop()
 
-if is_review_mode:
+if is_mock_mode:
+    round_no = int(st.session_state.get("mock_exam_round", 1))
+    done_in_pool = sum(1 for q in filtered if q["id"] in mock_answers)
+    correct_in_pool = sum(1 for q in filtered if mock_answers.get(q["id"], {}).get("is_correct") is True)
+    score_10 = (correct_in_pool / total_pool) * 10.0
+    st.progress(
+        done_in_pool / total_pool,
+        text=f"Đề mẫu #{round_no}: Đã làm {done_in_pool}/{total_pool} câu · Đúng {correct_in_pool} · Điểm: {score_10:.2f}/10",
+    )
+    with st.expander(
+        "Bảng phân tích kết quả theo chương (Ma trận 60 câu HCMUT)",
+        expanded=(done_in_pool == total_pool),
+    ):
+        rows = [
+            "| Chương | Số câu | Đã làm | Đúng | Tỉ lệ đúng |",
+            "| :--- | :---: | :---: | :---: | :---: |",
+        ]
+        for ch_num in sorted(HCMUT_EXAM_MATRIX):
+            ch_qs = [q for q in filtered if int(q.get("chapter", 0)) == ch_num]
+            if not ch_qs:
+                continue
+            ch_done = sum(1 for q in ch_qs if q["id"] in mock_answers)
+            ch_ok = sum(1 for q in ch_qs if mock_answers.get(q["id"], {}).get("is_correct") is True)
+            pct = f"{(ch_ok / ch_done * 100):.0f}%" if ch_done else "—"
+            rows.append(f"| Chương {ch_num} | {len(ch_qs)} | {ch_done} | {ch_ok} | {pct} |")
+        rows.append(f"| **Tổng cộng** | **{total_pool}** | **{done_in_pool}** | **{correct_in_pool}** | **{score_10:.2f}/10** |")
+        st.markdown("\n".join(rows))
+elif is_review_mode:
     done_in_pool = sum(1 for q in filtered if q["id"] in review_answers)
     correct_in_pool = sum(1 for q in filtered if review_answers.get(q["id"], {}).get("is_correct") is True)
     streak_one_cnt = sum(
@@ -233,7 +324,13 @@ if view_mode == "Focus (1 câu)":
             st.rerun()
 
     # Render current question inside @st.fragment
-    render_question_card(filtered[idx], key_prefix="focus", display_index=idx + 1, review_mode=is_review_mode)
+    render_question_card(
+        filtered[idx],
+        key_prefix="focus",
+        display_index=idx + 1,
+        review_mode=is_review_mode,
+        session_key=active_session_key,
+    )
 
     # Bottom Prev / Next for one-handed iPhone 15 use
     nav_cols_b = st.columns([1, 1])
@@ -268,7 +365,11 @@ if view_mode == "Focus (1 câu)":
                 q_num = row_start + offset
                 rid = rq["id"]
                 star = "★" if rid in bookmark_ids else ""
-                ans_source = review_answers if is_review_mode else quiz_answers
+                ans_source = (
+                    mock_answers
+                    if is_mock_mode
+                    else (review_answers if is_review_mode else quiz_answers)
+                )
                 if rid in ans_source:
                     mark = "✓" if ans_source[rid].get("is_correct") else "✗"
                 else:
@@ -306,4 +407,5 @@ else:
             key_prefix=f"list_p{cur_page}_{abs_idx}",
             display_index=abs_idx + 1,
             review_mode=is_review_mode,
+            session_key=active_session_key,
         )

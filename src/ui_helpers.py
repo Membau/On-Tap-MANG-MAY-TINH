@@ -115,7 +115,12 @@ def sync_profile_now(force_silent: bool = False) -> tuple[bool, str]:
     return ok, msg
 
 
-def record_quiz_answer(q: dict[str, Any], selected: str, review_mode: bool = False) -> None:
+def record_quiz_answer(
+    q: dict[str, Any],
+    selected: str,
+    review_mode: bool = False,
+    session_key: str | None = None,
+) -> None:
     """Save answer in profile, update wrong_ids/wrong_streaks (2 consecutive correct clears), and auto-sync to Gist."""
     profile = ensure_profile_shape(st.session_state["profile"])
     qid = q["id"]
@@ -159,8 +164,9 @@ def record_quiz_answer(q: dict[str, Any], selected: str, review_mode: bool = Fal
         "is_correct": is_correct,
     }
 
-    if review_mode:
-        st.session_state.setdefault("review_session_answers", {})[qid] = {
+    effective_session_key = session_key or ("review_session_answers" if review_mode else None)
+    if effective_session_key:
+        st.session_state.setdefault(effective_session_key, {})[qid] = {
             "selected": sel,
             "is_correct": is_correct,
         }
@@ -175,10 +181,15 @@ def clear_quiz_answer(qid: str) -> None:
     sync_profile_now(force_silent=True)
 
 
+def clear_session_answer(qid: str, session_key: str = "review_session_answers") -> None:
+    """Clear only a temporary session answer (review or mock exam) without touching stats or streaks."""
+    st.session_state.get(session_key, {}).pop(qid, None)
+    st.session_state.get("wrong_streak_events", {}).pop(qid, None)
+
+
 def clear_review_answer(qid: str) -> None:
     """Clear only the temporary review-session answer so the user can retry without touching stats or streaks."""
-    st.session_state.get("review_session_answers", {}).pop(qid, None)
-    st.session_state.get("wrong_streak_events", {}).pop(qid, None)
+    clear_session_answer(qid, "review_session_answers")
 
 
 def toggle_bookmark(qid: str) -> None:
@@ -197,12 +208,14 @@ def render_question_card(
     key_prefix: str = "q",
     display_index: int | None = None,
     review_mode: bool = False,
+    session_key: str | None = None,
 ) -> None:
     """Render a single question card inside @st.fragment for zero-jump iPhone 15 feedback."""
     profile = ensure_profile_shape(st.session_state["profile"])
     qid = q["id"]
-    if review_mode:
-        ans_entry = st.session_state.get("review_session_answers", {}).get(qid)
+    effective_session_key = session_key or ("review_session_answers" if review_mode else None)
+    if effective_session_key:
+        ans_entry = st.session_state.get(effective_session_key, {}).get(qid)
     else:
         ans_entry = profile["quiz_answers"].get(qid)
     selected_so_far = ans_entry.get("selected") if isinstance(ans_entry, dict) else None
@@ -287,7 +300,7 @@ def render_question_card(
                     key=f"{key_prefix}_opt_{qid}_{opt_key}",
                     width="stretch",
                     on_click=record_quiz_answer,
-                    args=(q, opt_key, review_mode),
+                    args=(q, opt_key, review_mode, effective_session_key),
                 )
         else:
             # Show locked visual summary of choices with clear markers
@@ -344,10 +357,10 @@ def render_question_card(
 
             action_cols = st.columns([2, 3], vertical_alignment="center")
             with action_cols[0]:
-                if review_mode:
+                if effective_session_key:
                     retry_label = (
                         f"Ôn lại lần tiếp ({WRONG_CLEAR_STREAK}/{WRONG_CLEAR_STREAK})"
-                        if in_wrong and streak == 1
+                        if review_mode and in_wrong and streak == 1
                         else "Thử lại câu này"
                     )
                     st.button(
@@ -355,8 +368,8 @@ def render_question_card(
                         icon=":material/refresh:",
                         key=f"{key_prefix}_retry_{qid}",
                         width="stretch",
-                        on_click=clear_review_answer,
-                        args=(qid,),
+                        on_click=clear_session_answer,
+                        args=(qid, effective_session_key),
                     )
                 else:
                     st.button(

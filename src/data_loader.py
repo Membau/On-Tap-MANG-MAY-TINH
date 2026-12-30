@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import random
 import re
 from pathlib import Path
 from typing import Any
@@ -99,6 +100,40 @@ def get_topic_list(questions: list[dict[str, Any]]) -> list[tuple[str, int]]:
         if topic:
             counts[topic] = counts.get(topic, 0) + 1
     return sorted(counts.items(), key=lambda x: x[0])
+
+
+HCMUT_EXAM_MATRIX: dict[int, int] = {
+    1: 7,
+    2: 7,
+    3: 15,
+    4: 15,
+    5: 11,
+    6: 1,
+    7: 4,
+}
+
+
+def generate_hcmut_mock_exam(questions: list[dict[str, Any]], seed: int | None = None) -> list[str]:
+    """Sample a 60-question mock exam matching the HCMUT CO3093 final exam matrix.
+
+    Draws strictly from original HCMUT exam questions (excludes 'Bộ 100 câu Chuyên đề').
+    """
+    rng = random.Random(seed)
+    by_chapter: dict[int, list[str]] = {}
+    for q in questions:
+        if q.get("source_group") == "Bộ 100 câu Chuyên đề":
+            continue
+        ch = int(q.get("chapter", 0))
+        by_chapter.setdefault(ch, []).append(str(q["id"]))
+
+    selected_ids: list[str] = []
+    for ch, target_cnt in HCMUT_EXAM_MATRIX.items():
+        pool = by_chapter.get(ch, [])
+        if pool:
+            selected_ids.extend(rng.sample(pool, min(target_cnt, len(pool))))
+
+    rng.shuffle(selected_ids)
+    return selected_ids
 
 
 def count_study_progress(profile: dict[str, Any], chapters_index: list[dict[str, Any]]) -> tuple[int, int]:
