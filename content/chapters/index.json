@@ -261,5 +261,50 @@
         "title": "6. Tường lửa (*Firewalls*) & Hệ thống Phát hiện/Ngăn chặn Xâm nhập (*IDS/IPS*)"
       }
     ]
+  },
+  {
+    "id": "chuong_8",
+    "number": 8,
+    "title": "Siêu Tổng Hợp Lý Thuyết & Khái Niệm Đề Thi HCMUT",
+    "subtitle": "Chắt lọc từ 256 câu đề cuối kỳ HCMUT (ưu tiên 2231 → 2121 → 1921 → 0132 → 0001), giải thích cả khái niệm liên quan đáp án",
+    "file": "chuong_8.md",
+    "sections": [
+      {
+        "id": "sec_0",
+        "title": "Tổng quan chương"
+      },
+      {
+        "id": "sec_1",
+        "title": "1. Tầng Tổng quan, Độ trễ, Thông lượng & Kiến trúc Phân tầng (Ch.1)"
+      },
+      {
+        "id": "sec_2",
+        "title": "2. Tầng Ứng dụng: HTTP, DNS, Email, FTP, P2P & Socket (Ch.2)"
+      },
+      {
+        "id": "sec_3",
+        "title": "3. Tầng Vận chuyển: Mux/Demux, UDP, RDT/GBN/SR & TCP (Ch.3)"
+      },
+      {
+        "id": "sec_4",
+        "title": "4. Tầng Mạng: IPv4, Subnetting/CIDR, NAT, DHCP, ICMP, IPv6, VC & Định tuyến (Ch.4)"
+      },
+      {
+        "id": "sec_5",
+        "title": "5. Tầng Liên kết dữ liệu & Mạng LAN (Ch.5)"
+      },
+      {
+        "id": "sec_6",
+        "title": "6. Mạng Không dây & Di động (Ch.6)"
+      },
+      {
+        "id": "sec_7",
+        "title": "7. An ninh Mạng máy tính (Ch.7)"
+      },
+      {
+        "id": "sec_8",
+        "title": "8. Bảng Tổng Hợp Công Thức, Số Cổng & Bẫy Hay Ra Nhất"
+      }
+    ]
   }
 ]
