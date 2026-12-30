@@ -64,6 +64,7 @@ def empty_user_profile(display_name: str, pin: str) -> dict[str, Any]:
         "quiz_answers": {},
         "bookmarks": [],
         "wrong_ids": [],
+        "wrong_streaks": {},
     }
 
 
@@ -182,6 +183,7 @@ def authenticate_or_register(
         existing.setdefault("quiz_answers", {})
         existing.setdefault("bookmarks", [])
         existing.setdefault("wrong_ids", [])
+        existing.setdefault("wrong_streaks", {})
         return True, "Đã đăng nhập và đồng bộ từ GitHub Gist!", existing
 
     new_profile = empty_user_profile(username, clean_pin)
@@ -234,6 +236,7 @@ def reload_user_profile(
     profile.setdefault("quiz_answers", {})
     profile.setdefault("bookmarks", [])
     profile.setdefault("wrong_ids", [])
+    profile.setdefault("wrong_streaks", {})
     return True, profile, _local_clock_str()
 
 
@@ -246,6 +249,7 @@ def export_profile_json(profile: dict[str, Any]) -> str:
         "quiz_answers": profile.get("quiz_answers", {}),
         "bookmarks": profile.get("bookmarks", []),
         "wrong_ids": profile.get("wrong_ids", []),
+        "wrong_streaks": profile.get("wrong_streaks", {}),
     }
     return json.dumps(exportable, ensure_ascii=False, indent=2)
 
@@ -259,13 +263,27 @@ def import_profile_json(raw: str) -> dict[str, Any]:
     quiz_answers = parsed.get("quiz_answers", {})
     bookmarks = parsed.get("bookmarks", [])
     wrong_ids = parsed.get("wrong_ids", [])
+    wrong_streaks = parsed.get("wrong_streaks", {})
     if not isinstance(study_done, dict) or not isinstance(quiz_answers, dict):
         raise ValueError("Cấu trúc study_done hoặc quiz_answers không hợp lệ.")
     if not isinstance(bookmarks, list) or not isinstance(wrong_ids, list):
         raise ValueError("Cấu trúc bookmarks hoặc wrong_ids không hợp lệ.")
+    if not isinstance(wrong_streaks, dict):
+        raise ValueError("Cấu trúc wrong_streaks không hợp lệ.")
+    norm_wrong_ids = list(dict.fromkeys(str(x) for x in wrong_ids))
+    wrong_id_set = set(norm_wrong_ids)
+    norm_streaks: dict[str, int] = {}
+    for k, v in wrong_streaks.items():
+        sk = str(k)
+        if sk in wrong_id_set:
+            try:
+                norm_streaks[sk] = max(0, int(v))
+            except (TypeError, ValueError):
+                norm_streaks[sk] = 0
     return {
         "study_done": study_done,
         "quiz_answers": quiz_answers,
         "bookmarks": list(dict.fromkeys(str(x) for x in bookmarks)),
-        "wrong_ids": list(dict.fromkeys(str(x) for x in wrong_ids)),
+        "wrong_ids": norm_wrong_ids,
+        "wrong_streaks": norm_streaks,
     }

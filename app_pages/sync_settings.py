@@ -80,6 +80,7 @@ if uploaded is not None:
             profile["quiz_answers"] = imported["quiz_answers"]
             profile["bookmarks"] = imported["bookmarks"]
             profile["wrong_ids"] = imported["wrong_ids"]
+            profile["wrong_streaks"] = imported["wrong_streaks"]
             sync_profile_now(force_silent=True)
             st.success("Đã khôi phục tiến độ thành công!")
             st.rerun()
@@ -100,7 +101,10 @@ with st.expander("Mở khu vực đặt lại dữ liệu (Cẩn thận!)"):
     if st.button("Xóa tiến độ Quiz", disabled=not confirm_quiz, icon=":material/delete_forever:"):
         profile["quiz_answers"] = {}
         profile["wrong_ids"] = []
+        profile["wrong_streaks"] = {}
         profile["bookmarks"] = []
+        st.session_state.pop("review_session_answers", None)
+        st.session_state.pop("wrong_streak_events", None)
         sync_profile_now(force_silent=True)
         st.success("Đã đặt lại tiến độ Quiz.")
         st.rerun()

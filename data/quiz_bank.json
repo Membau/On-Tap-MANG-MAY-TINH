@@ -7610,5 +7610,2205 @@
     "explanation": "**Giải thích chi tiết:** Điểm đặc trưng nhất của mã hóa đối xứng (DES, AES) là **dùng chung 1 khóa bí mật** cho cả hai chiều mã hóa và giải mã.",
     "image": null,
     "id": "q_0356"
+  },
+  {
+    "id": "q_0357",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Phân lớp IP (Classful)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Địa chỉ IPv4 115.45.200.12 thuộc lớp nào theo quy tắc phân lớp mặc định?",
+    "options": {
+      "A": "Lớp A",
+      "B": "Lớp B",
+      "C": "Lớp C",
+      "D": "Lớp D"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Octet đầu tiên là 115, nằm trong khoảng 1–126 nên thuộc lớp A.",
+    "image": null
+  },
+  {
+    "id": "q_0358",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Phân lớp IP (Classful)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Địa chỉ IP có byte đầu tiên ở dạng nhị phân là 10110011 thuộc lớp nào?",
+    "options": {
+      "A": "Lớp A",
+      "B": "Lớp B",
+      "C": "Lớp C",
+      "D": "Lớp D"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Byte đầu bắt đầu bằng hai bit 10 là đặc trưng của lớp B.",
+    "image": null
+  },
+  {
+    "id": "q_0359",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Phân lớp IP (Classful)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Dải địa chỉ nào sau đây là dải địa chỉ IP Private của lớp B?",
+    "options": {
+      "A": "10.0.0.0 – 10.255.255.255",
+      "B": "172.16.0.0 – 172.31.255.255",
+      "C": "192.168.0.0 – 192.168.255.255",
+      "D": "172.0.0.0 – 172.255.255.255"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Dải Private lớp B là 172.16.0.0/12 (từ 172.16.0.0 đến 172.31.255.255).",
+    "image": null
+  },
+  {
+    "id": "q_0360",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Phân lớp IP (Classful)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Địa chỉ 127.0.0.1 được dùng vào mục đích gì?",
+    "options": {
+      "A": "Broadcast cục bộ",
+      "B": "Multicast",
+      "C": "Loopback kiểm tra card mạng",
+      "D": "Địa chỉ Default Gateway"
+    },
+    "correct_answer": "C",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Toàn bộ dải 127.0.0.0/8 dành cho Loopback.",
+    "image": null
+  },
+  {
+    "id": "q_0361",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Phân lớp IP (Classful)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Dải địa chỉ nào sau đây dành riêng cho Multicast (Lớp D)?",
+    "options": {
+      "A": "192.0.0.0 – 223.255.255.255",
+      "B": "224.0.0.0 – 239.255.255.255",
+      "C": "240.0.0.0 – 255.255.255.255",
+      "D": "128.0.0.0 – 191.255.255.255"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Lớp D có 4 bit đầu là 1110, tương ứng octet đầu từ 224 đến 239.",
+    "image": null
+  },
+  {
+    "id": "q_0362",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Phân lớp IP (Classful)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Subnet Mask mặc định của một địa chỉ IP lớp C là gì?",
+    "options": {
+      "A": "255.0.0.0",
+      "B": "255.255.0.0",
+      "C": "255.255.255.0",
+      "D": "255.255.255.128"
+    },
+    "correct_answer": "C",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Lớp C dùng 24 bit đầu làm phần mạng (/24), tương ứng 255.255.255.0.",
+    "image": null
+  },
+  {
+    "id": "q_0363",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Phân lớp IP (Classful)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Với phân lớp mặc định, địa chỉ nào sau đây CÓ THỂ gán cho một máy tính (Host)?",
+    "options": {
+      "A": "224.0.0.5",
+      "B": "192.168.10.0",
+      "C": "127.0.0.10",
+      "D": "10.0.255.255"
+    },
+    "correct_answer": "D",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "10.0.255.255 thuộc lớp A (mask 255.0.0.0), địa chỉ Broadcast là 10.255.255.255 nên .0.255.255 vẫn là host hợp lệ.",
+    "image": null
+  },
+  {
+    "id": "q_0364",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Phân lớp IP (Classful)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Địa chỉ IPv4 172.32.5.1 theo phân lớp là loại địa chỉ gì?",
+    "options": {
+      "A": "Private lớp B",
+      "B": "Public lớp B",
+      "C": "Private lớp C",
+      "D": "Public lớp A"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Dải Private lớp B chỉ đến 172.31.255.255, nên 172.32.x.x là Public lớp B.",
+    "image": null
+  },
+  {
+    "id": "q_0365",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Phân lớp IP (Classful)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Địa chỉ Network ID mặc định của IP 135.20.44.99 là gì?",
+    "options": {
+      "A": "135.0.0.0",
+      "B": "135.20.0.0",
+      "C": "135.20.44.0",
+      "D": "135.20.44.99"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "135 thuộc lớp B (mask /16), giữ nguyên 2 octet đầu, đặt 2 octet sau bằng 0.",
+    "image": null
+  },
+  {
+    "id": "q_0366",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Phân lớp IP (Classful)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Địa chỉ Broadcast mặc định của IP 198.51.100.42 là gì?",
+    "options": {
+      "A": "198.255.255.255",
+      "B": "198.51.255.255",
+      "C": "198.51.100.255",
+      "D": "198.51.100.127"
+    },
+    "correct_answer": "C",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "198 thuộc lớp C (mask /24), đặt toàn bộ octet cuối bằng 255.",
+    "image": null
+  },
+  {
+    "id": "q_0367",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Phân lớp IP (Classful)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Trong lớp A, có tối đa bao nhiêu địa chỉ Host khả dụng trên một mạng không chia subnet?",
+    "options": {
+      "A": "254",
+      "B": "65534",
+      "C": "16777214",
+      "D": "16777216"
+    },
+    "correct_answer": "C",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Lớp A có 24 bit host: 2^24 - 2 = 16,777,214 host.",
+    "image": null
+  },
+  {
+    "id": "q_0368",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Phân lớp IP (Classful)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Địa chỉ IP có byte đầu tiên là 11101100 thuộc lớp nào?",
+    "options": {
+      "A": "Lớp B",
+      "B": "Lớp C",
+      "C": "Lớp D",
+      "D": "Lớp E"
+    },
+    "correct_answer": "C",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "4 bit đầu là 1110 tương ứng với lớp D.",
+    "image": null
+  },
+  {
+    "id": "q_0369",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Ký hiệu CIDR /26 tương ứng với Subnet Mask thập phân nào?",
+    "options": {
+      "A": "255.255.255.128",
+      "B": "255.255.255.192",
+      "C": "255.255.255.224",
+      "D": "255.255.255.240"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "/26 có 2 bit 1 ở octet cuối (11000000) = 128 + 64 = 192.",
+    "image": null
+  },
+  {
+    "id": "q_0370",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Bước nhảy (Block Size) của Subnet Mask 255.255.255.224 ở octet cuối là bao nhiêu?",
+    "options": {
+      "A": "16",
+      "B": "32",
+      "C": "64",
+      "D": "128"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "256 - 224 = 32.",
+    "image": null
+  },
+  {
+    "id": "q_0371",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Một mạng con có prefix /27 chứa tối đa bao nhiêu địa chỉ Host khả dụng?",
+    "options": {
+      "A": "14",
+      "B": "30",
+      "C": "32",
+      "D": "62"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Số bit host = 32 - 27 = 5. Số host khả dụng = 2^5 - 2 = 30.",
+    "image": null
+  },
+  {
+    "id": "q_0372",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Cho địa chỉ 192.168.10.75/26. Địa chỉ Network của mạng chứa IP này là gì?",
+    "options": {
+      "A": "192.168.10.0",
+      "B": "192.168.10.64",
+      "C": "192.168.10.128",
+      "D": "192.168.10.72"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "/26 có bước nhảy 64 (các mạng .0, .64, .128, .192). Số 75 thuộc khoảng [64, 127].",
+    "image": null
+  },
+  {
+    "id": "q_0373",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Cho địa chỉ 192.168.10.75/26. Địa chỉ Broadcast của mạng này là gì?",
+    "options": {
+      "A": "192.168.10.126",
+      "B": "192.168.10.127",
+      "C": "192.168.10.191",
+      "D": "192.168.10.255"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Mạng kế tiếp bắt đầu tại .128 nên Broadcast là 128 - 1 = .127.",
+    "image": null
+  },
+  {
+    "id": "q_0374",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Một liên kết Point-to-Point giữa 2 Router chỉ cần 2 địa chỉ IP khả dụng. Nên dùng prefix nào để tiết kiệm nhất?",
+    "options": {
+      "A": "/28",
+      "B": "/29",
+      "C": "/30",
+      "D": "/24"
+    },
+    "correct_answer": "C",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "/30 còn 2 bit host, cung cấp 2^2 - 2 = 2 địa chỉ host khả dụng.",
+    "image": null
+  },
+  {
+    "id": "q_0375",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Cho IP 172.16.45.100/20. Địa chỉ Network của nó là gì?",
+    "options": {
+      "A": "172.16.0.0",
+      "B": "172.16.32.0",
+      "C": "172.16.40.0",
+      "D": "172.16.45.0"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "/20 là 255.255.240.0, bước nhảy 16 ở octet 3 (0, 16, 32, 48). Số 45 nằm trong [32, 47].",
+    "image": null
+  },
+  {
+    "id": "q_0376",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Cho IP 172.16.45.100/20. Địa chỉ Broadcast của nó là gì?",
+    "options": {
+      "A": "172.16.47.255",
+      "B": "172.16.48.255",
+      "C": "172.16.45.255",
+      "D": "172.16.63.255"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Mạng bắt đầu từ 172.16.32.0, mạng kế tiếp là 172.16.48.0 nên Broadcast là 172.16.47.255.",
+    "image": null
+  },
+  {
+    "id": "q_0377",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Từ một mạng lớp C /24, cần chia thành ít nhất 6 mạng con bằng nhau. Phải mượn bao nhiêu bit từ phần host?",
+    "options": {
+      "A": "2 bit",
+      "B": "3 bit",
+      "C": "4 bit",
+      "D": "5 bit"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "2^2 = 4 (thiếu), 2^3 = 8 >= 6 nên cần mượn 3 bit (/27).",
+    "image": null
+  },
+  {
+    "id": "q_0378",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Với Subnet Mask 255.255.255.240 (/28), địa chỉ nào sau đây là địa chỉ Broadcast?",
+    "options": {
+      "A": "192.168.1.16",
+      "B": "192.168.1.30",
+      "C": "192.168.1.31",
+      "D": "192.168.1.32"
+    },
+    "correct_answer": "C",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Bước nhảy 16: mạng 1 là [0..15], mạng 2 là [16..31], nên .31 là Broadcast.",
+    "image": null
+  },
+  {
+    "id": "q_0379",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Hai máy tính A (192.168.1.30/27) và B (192.168.1.33/27) có nằm cùng một mạng con (subnet) không?",
+    "options": {
+      "A": "Có, cùng mạng 192.168.1.0/27",
+      "B": "Không, A ở mạng .0 và B ở mạng .32",
+      "C": "Có, cùng mạng 192.168.1.0/24",
+      "D": "Không xác định được"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "/27 có bước nhảy 32. A (.30) thuộc [0, 31], còn B (.33) thuộc [32, 63].",
+    "image": null
+  },
+  {
+    "id": "q_0380",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Khi chia VLSM cho các phòng ban với số lượng host khác nhau, nguyên tắc tối ưu nhất là gì?",
+    "options": {
+      "A": "Chia phòng ít host nhất trước",
+      "B": "Chia phòng nhiều host nhất trước",
+      "C": "Chia ngẫu nhiên theo bảng chữ cái",
+      "D": "Dùng chung một Subnet Mask cho mọi phòng"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Sắp xếp từ lớn đến nhỏ giúp tránh chồng lấp địa chỉ và tiết kiệm không gian IP.",
+    "image": null
+  },
+  {
+    "id": "q_0381",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 1: Classful & Subnetting (Phần 1)"
+    ],
+    "question_vi": "Một phòng ban cần 55 địa chỉ IP cho máy tính. Prefix nhỏ nhất (nhiều bit mạng nhất) có thể đáp ứng là gì?",
+    "options": {
+      "A": "/25",
+      "B": "/26",
+      "C": "/27",
+      "D": "/28"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "/26 có 6 bit host -> 2^6 - 2 = 62 >= 55. (/27 chỉ có 30 host).",
+    "image": null
+  },
+  {
+    "id": "q_0382",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Địa chỉ IP 10.1.2.130/25 thuộc dải Host khả dụng nào?",
+    "options": {
+      "A": "10.1.2.1 – 10.1.2.126",
+      "B": "10.1.2.129 – 10.1.2.254",
+      "C": "10.1.2.128 – 10.1.2.255",
+      "D": "10.1.2.1 – 10.1.2.254"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "/25 chia đôi octet cuối thành [0..127] và [128..255]. Số 130 nằm trong dải host [129..254].",
+    "image": null
+  },
+  {
+    "id": "q_0383",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Nếu một địa chỉ IP có octet cuối của Subnet Mask là 11111100, có bao nhiêu bit được dùng cho phần Host?",
+    "options": {
+      "A": "2 bit",
+      "B": "4 bit",
+      "C": "6 bit",
+      "D": "8 bit"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Phần Host được biểu diễn bằng các bit 0 trong Subnet Mask (có 2 bit 0).",
+    "image": null
+  },
+  {
+    "id": "q_0384",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Cho mạng 150.100.0.0/16 cần chia thành các mạng con có tối đa 1000 host mỗi mạng. Prefix mới là gì?",
+    "options": {
+      "A": "/20",
+      "B": "/21",
+      "C": "/22",
+      "D": "/23"
+    },
+    "correct_answer": "C",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "2^10 - 2 = 1022 >= 1000 -> cần 10 bit host -> Prefix = 32 - 10 = /22.",
+    "image": null
+  },
+  {
+    "id": "q_0385",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Trong ví dụ trên (chia 150.100.0.0/16 thành các mạng /22), chia được tất cả bao nhiêu mạng con?",
+    "options": {
+      "A": "16",
+      "B": "32",
+      "C": "64",
+      "D": "128"
+    },
+    "correct_answer": "C",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Số bit mượn thêm = 22 - 16 = 6 bit -> 2^6 = 64 mạng con.",
+    "image": null
+  },
+  {
+    "id": "q_0386",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Địa chỉ Host đầu tiên khả dụng của mạng 192.168.50.192/29 là gì?",
+    "options": {
+      "A": "192.168.50.192",
+      "B": "192.168.50.193",
+      "C": "192.168.50.199",
+      "D": "192.168.50.200"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Host đầu tiên luôn bằng địa chỉ Network + 1.",
+    "image": null
+  },
+  {
+    "id": "q_0387",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Một mạng lớp C cần chứa tối thiểu 15 host mỗi subnet. Phải sử dụng Subnet Mask nào?",
+    "options": {
+      "A": "255.255.255.240 (/28)",
+      "B": "255.255.255.224 (/27)",
+      "C": "255.255.255.192 (/26)",
+      "D": "255.255.255.248 (/29)"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Với h = 4 thì 2^4 - 2 = 14 host (thiếu). Phải chọn h = 5 (2^5 - 2 = 30 host) -> Prefix = 32 - 5 = /27 (255.255.255.224).",
+    "image": null
+  },
+  {
+    "id": "q_0388",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Một phòng ban trong mạng lớp C cần ít nhất 31 địa chỉ IP cho máy tính và gateway. Nên chọn Subnet Mask nào tiết kiệm nhất?",
+    "options": {
+      "A": "255.255.255.224 (/27)",
+      "B": "255.255.255.192 (/26)",
+      "C": "255.255.255.128 (/25)",
+      "D": "255.255.255.240 (/28)"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "/27 chỉ cho 30 host (không đủ). Cần h = 6 bit host (2^6 - 2 = 62 host) -> /26 (255.255.255.192).",
+    "image": null
+  },
+  {
+    "id": "q_0389",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Một chi nhánh cần 62 host khả dụng trong một subnet lớp C. Subnet Mask nào vừa khít nhất?",
+    "options": {
+      "A": "255.255.255.128 (/25)",
+      "B": "255.255.255.192 (/26)",
+      "C": "255.255.255.224 (/27)",
+      "D": "255.255.255.240 (/28)"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Với h = 6 thì 2^6 - 2 = 62 host, vừa đủ yêu cầu -> /26 (255.255.255.192).",
+    "image": null
+  },
+  {
+    "id": "q_0390",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Một mạng lớp C cần chia để mỗi subnet chứa tối thiểu 6 host khả dụng. Phải dùng Subnet Mask nào?",
+    "options": {
+      "A": "255.255.255.252 (/30)",
+      "B": "255.255.255.248 (/29)",
+      "C": "255.255.255.240 (/28)",
+      "D": "255.255.255.224 (/27)"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "2^3 - 2 = 6 host -> cần 3 bit host -> Prefix = 32 - 3 = /29 (255.255.255.248).",
+    "image": null
+  },
+  {
+    "id": "q_0391",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Cần cấp subnet cho 130 máy tính từ một dải lớp B (172.16.0.0/16). Subnet Mask nào tối ưu nhất?",
+    "options": {
+      "A": "255.255.255.128 (/25)",
+      "B": "255.255.255.0 (/24)",
+      "C": "255.255.254.0 (/23)",
+      "D": "255.255.252.0 (/22)"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "/25 chỉ có 2^7 - 2 = 126 host (thiếu). Phải chọn h = 8 (2^8 - 2 = 254 host) -> /24 (255.255.255.0).",
+    "image": null
+  },
+  {
+    "id": "q_0392",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Một công ty có mạng lớp C cần chia thành ít nhất 10 mạng con bằng nhau. Phải dùng Subnet Mask nào?",
+    "options": {
+      "A": "255.255.255.224 (/27)",
+      "B": "255.255.255.240 (/28)",
+      "C": "255.255.255.248 (/29)",
+      "D": "255.255.255.192 (/26)"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Tìm s sao cho 2^s >= 10 -> s = 4 (2^4 = 16 mạng con). Lớp C mượn 4 bit -> /24 + 4 = /28 (255.255.255.240).",
+    "image": null
+  },
+  {
+    "id": "q_0393",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Một trường đại học cần tạo ít nhất 500 host cho mỗi tòa nhà từ mạng lớp B 172.20.0.0/16. Nên chọn Subnet Mask nào?",
+    "options": {
+      "A": "255.255.255.0 (/24)",
+      "B": "255.255.254.0 (/23)",
+      "C": "255.255.252.0 (/22)",
+      "D": "255.255.248.0 (/21)"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "2^9 - 2 = 510 host >= 500 -> cần 9 bit host -> Prefix = 32 - 9 = /23 (255.255.254.0).",
+    "image": null
+  },
+  {
+    "id": "q_0394",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Nếu một mạng lớp B cần chia thành ít nhất 30 mạng con, Subnet Mask nào đáp ứng được với số host mỗi mạng lớn nhất?",
+    "options": {
+      "A": "255.255.240.0 (/20)",
+      "B": "255.255.248.0 (/21)",
+      "C": "255.255.252.0 (/22)",
+      "D": "255.255.254.0 (/23)"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "2^4 = 16 (thiếu), 2^5 = 32 >= 30 -> mượn 5 bit từ /16 thành /21 (255.255.248.0).",
+    "image": null
+  },
+  {
+    "id": "q_0395",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Một mạng lớp C được chia thành các subnet có tối thiểu 12 host mỗi subnet. Có thể chia được tối đa bao nhiêu subnet?",
+    "options": {
+      "A": "8 subnet",
+      "B": "16 subnet",
+      "C": "32 subnet",
+      "D": "4 subnet"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Cần 12 host -> h = 4 (2^4 - 2 = 14 host). Lớp C có 8 bit host -> còn 8 - 4 = 4 bit để chia subnet -> 2^4 = 16 subnet.",
+    "image": null
+  },
+  {
+    "id": "q_0396",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Một đường truyền WAN Point-to-Point chỉ nối đúng 2 thiết bị định tuyến. Để tối ưu IPv4, cần dùng Subnet Mask nào?",
+    "options": {
+      "A": "255.255.255.248 (/29)",
+      "B": "255.255.255.252 (/30)",
+      "C": "255.255.255.240 (/28)",
+      "D": "255.255.255.224 (/27)"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "2^2 - 2 = 2 host khả dụng -> h = 2 bit host -> Prefix = 32 - 2 = /30 (255.255.255.252).",
+    "image": null
+  },
+  {
+    "id": "q_0397",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Cần chia một subnet con trong prefix 223.1.17.0/24 đủ hỗ trợ 90 interfaces. Địa chỉ subnet nào sau đây thỏa mãn và tối ưu nhất?",
+    "options": {
+      "A": "223.1.17.0/26",
+      "B": "223.1.17.128/25",
+      "C": "223.1.17.64/25",
+      "D": "223.1.17.128/26"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Cần 90 interfaces -> 2^h - 2 >= 90 -> h = 7 bit host -> Prefix = 32 - 7 = /25 (bước nhảy 128). Các subnet hợp lệ là 223.1.17.0/25 và 223.1.17.128/25.",
+    "image": null
+  },
+  {
+    "id": "q_0398",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Trong dải 192.168.10.0/24, cần tách một subnet con hỗ trợ 50 interfaces. Địa chỉ nào sau đây là một địa chỉ subnet hợp lệ và tiết kiệm nhất?",
+    "options": {
+      "A": "192.168.10.64/26",
+      "B": "192.168.10.32/26",
+      "C": "192.168.10.0/27",
+      "D": "192.168.10.128/25"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Cần 50 interfaces -> h = 6 (2^6 - 2 = 62) -> /26 (bước nhảy 64: .0, .64, .128, .192). 192.168.10.64/26 là địa chỉ mạng hợp lệ.",
+    "image": null
+  },
+  {
+    "id": "q_0399",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Từ prefix 200.10.5.0/24, cần tạo một subnet hỗ trợ 25 interfaces. Địa chỉ nào sau đây thỏa mãn?",
+    "options": {
+      "A": "200.10.5.96/27",
+      "B": "200.10.5.80/27",
+      "C": "200.10.5.128/28",
+      "D": "200.10.5.64/26"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Cần 25 interfaces -> h = 5 (2^5 - 2 = 30) -> /27 (bước nhảy 32: .0, .32, .64, .96, .128...). Do đó 200.10.5.96/27 hợp lệ.",
+    "image": null
+  },
+  {
+    "id": "q_0400",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Cần chia một subnet trong prefix 172.16.4.0/24 để hỗ trợ 12 interfaces. Địa chỉ subnet nào sau đây đúng chuẩn?",
+    "options": {
+      "A": "172.16.4.16/28",
+      "B": "172.16.4.24/28",
+      "C": "172.16.4.32/29",
+      "D": "172.16.4.0/27"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Cần 12 interfaces -> h = 4 (2^4 - 2 = 14) -> /28 (bước nhảy 16: .0, .16, .32, .48...). 172.16.4.16/28 là hợp lệ.",
+    "image": null
+  },
+  {
+    "id": "q_0401",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Trong dải 10.0.50.0/24, cần cấp một subnet vừa đủ cho 120 interfaces. Địa chỉ nào sau đây thỏa mãn?",
+    "options": {
+      "A": "10.0.50.0/25",
+      "B": "10.0.50.64/25",
+      "C": "10.0.50.0/26",
+      "D": "10.0.50.128/26"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Cần 120 interfaces -> h = 7 (2^7 - 2 = 126) -> /25 (bước nhảy 128). Chỉ có .0/25 và .128/25 hợp lệ.",
+    "image": null
+  },
+  {
+    "id": "q_0402",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Cần chia một subnet trong prefix 198.51.100.0/24 đủ hỗ trợ 6 interfaces cho một VLAN nhỏ. Địa chỉ subnet nào tối ưu nhất?",
+    "options": {
+      "A": "198.51.100.40/29",
+      "B": "198.51.100.44/29",
+      "C": "198.51.100.48/30",
+      "D": "198.51.100.32/28"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Cần 6 interfaces -> h = 3 (2^3 - 2 = 6) -> /29 (bước nhảy 8: .0, .8, .16, .24, .32, .40...). 198.51.100.40/29 hợp lệ.",
+    "image": null
+  },
+  {
+    "id": "q_0403",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Một công ty có dải 223.1.17.0/24 và cần một subnet hỗ trợ 60 interfaces. Địa chỉ subnet nào sau đây hợp lệ?",
+    "options": {
+      "A": "223.1.17.192/26",
+      "B": "223.1.17.160/26",
+      "C": "223.1.17.128/27",
+      "D": "223.1.17.64/25"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Cần 60 interfaces -> h = 6 (2^6 - 2 = 62) -> /26 (bước nhảy 64: .0, .64, .128, .192). 223.1.17.192/26 hợp lệ.",
+    "image": null
+  },
+  {
+    "id": "q_0404",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Cần tách một subnet con từ prefix 172.20.0.0/22 để hỗ trợ 400 interfaces. Địa chỉ subnet nào sau đây thỏa mãn và tối ưu nhất?",
+    "options": {
+      "A": "172.20.2.0/23",
+      "B": "172.20.1.0/23",
+      "C": "172.20.0.0/24",
+      "D": "172.20.2.0/22"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Cần 400 interfaces -> h = 9 (2^9 - 2 = 510) -> /23 (bước nhảy 2 ở octet 3: 0.0, 2.0). Do đó 172.20.2.0/23 là hợp lệ.",
+    "image": null
+  },
+  {
+    "id": "q_0405",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Trong dải 203.0.113.0/24, cần chia một subnet hỗ trợ 2 interfaces cho đường nối điểm-điểm giữa 2 router. Địa chỉ nào sau đây đúng?",
+    "options": {
+      "A": "203.0.113.20/30",
+      "B": "203.0.113.22/30",
+      "C": "203.0.113.18/30",
+      "D": "203.0.113.16/31"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Cần 2 interfaces -> h = 2 (2^2 - 2 = 2) -> /30 (bước nhảy 4: .0, .4, .8, .12, .16, .20...). 203.0.113.20/30 chia hết cho 4 nên hợp lệ.",
+    "image": null
+  },
+  {
+    "id": "q_0406",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Chia mạng con (Subnetting / CIDR)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 2: Subnetting nâng cao (Phần 2)"
+    ],
+    "question_vi": "Trong dải 10.10.0.0/21, cần chia một subnet hỗ trợ 200 interfaces. Địa chỉ subnet nào sau đây là hợp lệ và tối ưu nhất?",
+    "options": {
+      "A": "10.10.5.0/24",
+      "B": "10.10.5.128/24",
+      "C": "10.10.4.0/23",
+      "D": "10.10.5.0/25"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Cần 200 interfaces -> h = 8 (2^8 - 2 = 254) -> /24 (bước nhảy 1 ở octet 3, octet 4 là 0). Do đó 10.10.5.0/24 là hợp lệ.",
+    "image": null
+  },
+  {
+    "id": "q_0407",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Gộp tuyến (Route Aggregation)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Một ISP cấp 4 dải địa chỉ: 200.23.16.0/23, 200.23.18.0/23, 200.23.20.0/23 và 200.23.22.0/23. Tuyến gộp (supernet) chính xác nhất bao trùm vừa khít 4 dải này là gì?",
+    "options": {
+      "A": "200.23.16.0/20",
+      "B": "200.23.16.0/21",
+      "C": "200.23.16.0/22",
+      "D": "200.23.18.0/21"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "4 dải /23 liên tiếp từ 16.0 đến 23.255 có phần bit chung là 21 bit (16 = 00010000, 18 = 00010010, 20 = 00010100, 22 = 00010110 -> 5 bit đầu của octet 3 giống nhau: 16 + 5 = 21). Kết quả là 200.23.16.0/21.",
+    "image": null
+  },
+  {
+    "id": "q_0408",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Gộp tuyến (Route Aggregation)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Thực hiện gộp tuyến cho 4 mạng sau: 192.168.0.0/24, 192.168.1.0/24, 192.168.2.0/24 và 192.168.3.0/24. Địa chỉ tuyến gộp là gì?",
+    "options": {
+      "A": "192.168.0.0/22",
+      "B": "192.168.0.0/23",
+      "C": "192.168.0.0/21",
+      "D": "192.168.1.0/22"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Gộp 4 mạng /24 liền kề -> lùi lại log2(4) = 2 bit: /24 - 2 = /22. Tuyến gộp là 192.168.0.0/22.",
+    "image": null
+  },
+  {
+    "id": "q_0409",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Gộp tuyến (Route Aggregation)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Một Router cần quảng bá gộp 2 mạng con: 172.16.10.0/24 và 172.16.11.0/24. Địa chỉ gộp tuyến nào là đúng?",
+    "options": {
+      "A": "172.16.10.0/22",
+      "B": "172.16.10.0/23",
+      "C": "172.16.8.0/23",
+      "D": "172.16.11.0/23"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "10 = 00001010, 11 = 00001011. Hai số này chung 7 bit đầu ở octet 3 -> 16 + 7 = /23. Tuyến gộp là 172.16.10.0/23.",
+    "image": null
+  },
+  {
+    "id": "q_0410",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Gộp tuyến (Route Aggregation)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Địa chỉ tuyến gộp nào sau đây biểu diễn chính xác cho 8 mạng từ 10.1.8.0/24 đến 10.1.15.0/24?",
+    "options": {
+      "A": "10.1.8.0/20",
+      "B": "10.1.8.0/21",
+      "C": "10.1.8.0/22",
+      "D": "10.1.0.0/21"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Gộp 8 mạng /24 liền kề -> lùi lại log2(8) = 3 bit: /24 - 3 = /21. Tuyến gộp bắt đầu tại 10.1.8.0/21 (bao trùm từ 8.0 đến 15.255).",
+    "image": null
+  },
+  {
+    "id": "q_0411",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Gộp tuyến (Route Aggregation)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Cho 2 mạng: 192.168.12.0/24 và 192.168.14.0/24. Nếu dùng kỹ thuật route aggregation, tuyến gộp nhỏ nhất bao trùm được cả 2 mạng này là gì?",
+    "options": {
+      "A": "192.168.12.0/23",
+      "B": "192.168.12.0/22",
+      "C": "192.168.12.0/21",
+      "D": "192.168.8.0/22"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "12 = 00001100, 14 = 00001110. Chung 6 bit đầu ở octet 3 -> 16 + 6 = /22. Tuyến gộp là 192.168.12.0/22 (từ 12.0 đến 15.255).",
+    "image": null
+  },
+  {
+    "id": "q_0412",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Gộp tuyến (Route Aggregation)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Thực hiện gộp tuyến cho 4 mạng: 198.51.100.0/26, 198.51.100.64/26, 198.51.100.128/26 và 198.51.100.192/26. Kết quả là gì?",
+    "options": {
+      "A": "198.51.100.0/24",
+      "B": "198.51.100.0/25",
+      "C": "198.51.100.0/23",
+      "D": "198.51.100.64/24"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "4 mạng /26 liền kề chiếm trọn octet cuối (0 đến 255) -> /26 - 2 = /24 (198.51.100.0/24).",
+    "image": null
+  },
+  {
+    "id": "q_0413",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Gộp tuyến (Route Aggregation)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Gộp 4 dải mạng: 172.20.4.0/22, 172.20.8.0/22, 172.20.12.0/22 và 172.20.16.0/22. Tuyến gộp nhỏ nhất bao trùm cả 4 mạng là gì?",
+    "options": {
+      "A": "172.20.0.0/19",
+      "B": "172.20.4.0/20",
+      "C": "172.20.0.0/20",
+      "D": "172.20.4.0/19"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Các mạng trải dài từ 4.0 đến 19.255. Đổi octet 3 sang nhị phân: 4 = 00000100, 19 = 00010011 -> chung 3 bit đầu (000). Prefix = 16 + 3 = /19. Tuyến gộp là 172.20.0.0/19.",
+    "image": null
+  },
+  {
+    "id": "q_0414",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Gộp tuyến (Route Aggregation)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Một công ty có 2 mạng con: 192.168.100.0/25 và 192.168.100.128/25. Tuyến gộp chính xác là gì?",
+    "options": {
+      "A": "192.168.100.0/24",
+      "B": "192.168.100.0/23",
+      "C": "192.168.100.128/24",
+      "D": "192.168.100.0/26"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Gộp 2 mạng /25 liền kề -> lùi 1 bit thành /24 (192.168.100.0/24).",
+    "image": null
+  },
+  {
+    "id": "q_0415",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Gộp tuyến (Route Aggregation)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Tuyến gộp 192.168.16.0/21 bao trùm các mạng /24 nào sau đây?",
+    "options": {
+      "A": "192.168.16.0/24 đến 192.168.19.0/24",
+      "B": "192.168.16.0/24 đến 192.168.23.0/24",
+      "C": "192.168.16.0/24 đến 192.168.31.0/24",
+      "D": "192.168.0.0/24 đến 192.168.23.0/24"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "/21 tương đương bước nhảy 8 ở octet 3 (24 - 21 = 3 -> 2^3 = 8 mạng /24). Từ 16 cộng thêm 7 là 23.",
+    "image": null
+  },
+  {
+    "id": "q_0416",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Gộp tuyến (Route Aggregation)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Cho 4 mạng: 10.2.0.0/22, 10.2.4.0/22, 10.2.8.0/22 và 10.2.12.0/22. Địa chỉ supernet tối ưu nhất là gì?",
+    "options": {
+      "A": "10.2.0.0/20",
+      "B": "10.2.0.0/21",
+      "C": "10.2.0.0/19",
+      "D": "10.2.4.0/20"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "4 mạng /22 liền kề bắt đầu từ 0 -> lùi log2(4) = 2 bit: /22 - 2 = /20 (10.2.0.0/20, bao trùm 0.0 đến 15.255).",
+    "image": null
+  },
+  {
+    "id": "q_0417",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Gộp tuyến (Route Aggregation)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Trong bảng định tuyến, Router thấy cả 2 route phù hợp với IP đích: 200.23.16.0/20 và 200.23.16.0/22. Router sẽ chọn route nào để chuyển tiếp gói tin?",
+    "options": {
+      "A": "200.23.16.0/20 vì có nhiều IP hơn",
+      "B": "200.23.16.0/22 vì áp dụng quy tắc Longest Prefix Match",
+      "C": "Chọn ngẫu nhiên một trong hai",
+      "D": "Hủy gói tin vì xung đột tuyến"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Router luôn ưu tiên tuyến có prefix dài nhất/cụ thể nhất (Longest Prefix Match).",
+    "image": null
+  },
+  {
+    "id": "q_0418",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Gộp tuyến (Route Aggregation)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Gộp 2 mạng 192.168.40.0/23 và 192.168.42.0/23 thành một tuyến duy nhất. Kết quả là gì?",
+    "options": {
+      "A": "192.168.40.0/21",
+      "B": "192.168.40.0/22",
+      "C": "192.168.32.0/22",
+      "D": "192.168.42.0/22"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "40 = 00101000, 42 = 00101010 -> chung 6 bit đầu ở octet 3 -> 16 + 6 = /22. Tuyến gộp là 192.168.40.0/22.",
+    "image": null
+  },
+  {
+    "id": "q_0419",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Gộp tuyến (Route Aggregation)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Tuyến gộp nào sau đây bao trùm vừa khít 2 mạng: 172.16.32.0/24 và 172.16.33.0/24?",
+    "options": {
+      "A": "172.16.32.0/22",
+      "B": "172.16.32.0/23",
+      "C": "172.16.33.0/23",
+      "D": "172.16.0.0/16"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Gộp 2 mạng /24 liền kề bắt đầu từ số chẵn 32 -> lùi 1 bit thành 172.16.32.0/23.",
+    "image": null
+  },
+  {
+    "id": "q_0420",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Gộp tuyến (Route Aggregation)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Một ISP cần gộp 16 mạng /24 liên tiếp bắt đầu từ 192.168.64.0/24. Prefix của tuyến gộp là gì?",
+    "options": {
+      "A": "/20",
+      "B": "/21",
+      "C": "/22",
+      "D": "/19"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "16 = 2^4 -> lùi 4 bit từ /24: 24 - 4 = /20. Tuyến gộp là 192.168.64.0/20 (bao trùm từ 64.0 đến 79.255).",
+    "image": null
+  },
+  {
+    "id": "q_0421",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Gộp tuyến (Route Aggregation)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Địa chỉ IP 203.0.113.50/32 và 203.0.113.51/32 khi gộp tuyến tối ưu nhất sẽ cho ra địa chỉ nào?",
+    "options": {
+      "A": "203.0.113.48/30",
+      "B": "203.0.113.50/31",
+      "C": "203.0.113.50/30",
+      "D": "203.0.113.0/24"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "50 = 00110010, 51 = 00110011 -> chung 7 bit đầu ở octet 4 -> 24 + 7 = /31. Tuyến gộp là 203.0.113.50/31.",
+    "image": null
+  },
+  {
+    "id": "q_0422",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Địa chỉ IPv6",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Một địa chỉ IPv6 có độ dài bao nhiêu bit?",
+    "options": {
+      "A": "32 bit",
+      "B": "48 bit",
+      "C": "64 bit",
+      "D": "128 bit"
+    },
+    "correct_answer": "D",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "IPv6 dài 128 bit (gồm 8 nhóm hex, mỗi nhóm 16 bit).",
+    "image": null
+  },
+  {
+    "id": "q_0423",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Địa chỉ IPv6",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Dạng rút gọn chuẩn nhất của địa chỉ IPv6 2001:0db8:0000:0000:0000:ff00:0042:8329 là gì?",
+    "options": {
+      "A": "2001:db8::ff00:42:8329",
+      "B": "2001:db8::ff:42:8329",
+      "C": "2001:db8:0:0:0:ff00:42:8329",
+      "D": "2001:0db8::ff00:0042:8329"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Bỏ số 0 đứng đầu mỗi nhóm (giữ nguyên 0 đứng sau ở ff00) và thay chuỗi nhóm 0000 liên tiếp bằng ::.",
+    "image": null
+  },
+  {
+    "id": "q_0424",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Địa chỉ IPv6",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Trong một địa chỉ IPv6, ký hiệu hai dấu hai chấm liên tiếp '::' được phép sử dụng tối đa bao nhiêu lần?",
+    "options": {
+      "A": "1 lần",
+      "B": "2 lần",
+      "C": "3 lần",
+      "D": "Không giới hạn"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Chỉ dùng duy nhất 1 lần để tránh mơ hồ khi khai triển số lượng nhóm 0000.",
+    "image": null
+  },
+  {
+    "id": "q_0425",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Địa chỉ IPv6",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Địa chỉ IPv6 2001:0000:0000:0001:0000:0000:0000:0001 được rút gọn tối ưu nhất thành gì?",
+    "options": {
+      "A": "2001::1:0:0:0:1",
+      "B": "2001:0:0:1::1",
+      "C": "2001::1::1",
+      "D": "2001:0:0:1:0:0:0:1"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Thay chuỗi dài hơn (3 nhóm 0 liên tiếp) bằng ::.",
+    "image": null
+  },
+  {
+    "id": "q_0426",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Địa chỉ IPv6",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Khai triển đầy đủ của địa chỉ IPv6 fe80::1a:2b là gì?",
+    "options": {
+      "A": "fe80:0000:0000:0000:0000:0000:001a:002b",
+      "B": "fe80:0000:0000:0000:0000:001a:002b",
+      "C": "fe80:0000:0000:0000:0000:0000:1a00:2b00",
+      "D": "00fe:8000:0000:0000:0000:0000:001a:002b"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Hiện có 3 nhóm (fe80, 1a, 2b), bù thêm 5 nhóm 0000 vào :: và điền đủ 4 ký tự mỗi nhóm.",
+    "image": null
+  },
+  {
+    "id": "q_0427",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Địa chỉ IPv6",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Địa chỉ IPv6 rút gọn nào sau đây là KHÔNG HỢP LỆ?",
+    "options": {
+      "A": "::1",
+      "B": "2001:db8::1:0:0:1",
+      "C": "2001::abcd::1234",
+      "D": "fe80::"
+    },
+    "correct_answer": "C",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Dùng ký hiệu :: hai lần là sai quy tắc IPv6.",
+    "image": null
+  },
+  {
+    "id": "q_0428",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Địa chỉ IPv6",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Địa chỉ Loopback trong IPv6 là gì?",
+    "options": {
+      "A": "127.0.0.1",
+      "B": "::0",
+      "C": "::1",
+      "D": "fe80::1"
+    },
+    "correct_answer": "C",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "::1 tương đương với 0000:0000:0000:0000:0000:0000:0000:0001.",
+    "image": null
+  },
+  {
+    "id": "q_0429",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Địa chỉ IPv6",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Nếu một tổ chức được cấp dải IPv6 2001:db8:abcd::/48 và chia subnet theo /52, họ tạo được bao nhiêu mạng con?",
+    "options": {
+      "A": "4",
+      "B": "8",
+      "C": "16",
+      "D": "256"
+    },
+    "correct_answer": "C",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Số bit subnet = 52 - 48 = 4 bit -> 2^4 = 16 mạng con.",
+    "image": null
+  },
+  {
+    "id": "q_0430",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Địa chỉ IPv6",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Tiền tố (prefix) nào sau đây thường dùng cho địa chỉ Link-Local trong IPv6?",
+    "options": {
+      "A": "2001::/16",
+      "B": "fe80::/10",
+      "C": "ff00::/8",
+      "D": "fc00::/7"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "fe80::/10 là địa chỉ Link-Local, chỉ có ý nghĩa trong cùng một mạng LAN.",
+    "image": null
+  },
+  {
+    "id": "q_0431",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Địa chỉ IPv6",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 3: Route Aggregation & IPv6"
+    ],
+    "question_vi": "Trong IPv6, có sử dụng địa chỉ Broadcast như IPv4 không?",
+    "options": {
+      "A": "Có, là ffff::ffff",
+      "B": "Không, IPv6 thay thế Broadcast bằng Multicast",
+      "C": "Có, dùng địa chỉ ff02::1 làm Broadcast",
+      "D": "Có, nhưng chỉ dùng cho Router"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "IPv6 loại bỏ hoàn toàn Broadcast và sử dụng Multicast (như nhóm all-nodes ff02::1).",
+    "image": null
+  },
+  {
+    "id": "q_0432",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Mạch ảo (Virtual Circuit)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Dựa vào sơ đồ mạng mạch ảo 4 Router A, B, C, D, bảng chuyển tiếp nào trong Router A đảm bảo mọi gói tin từ H1 đi H3 đều ra cổng 3, còn từ H2 đi H3 đều ra cổng 4 (giả sử chỉ dùng cặp (Cổng vào, Cổng ra))?",
+    "options": {
+      "A": "(Vào 1 -> Ra 3) và (Vào 2 -> Ra 4)",
+      "B": "(Vào 1 -> Ra 4) và (Vào 2 -> Ra 3)",
+      "C": "(Vào 3 -> Ra 1) và (Vào 4 -> Ra 2)",
+      "D": "(Vào 1 -> Ra 2) và (Vào 2 -> Ra 1)"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "H1 nối vào cổng 1 của A, đường đi qua B ra cổng 3. H2 nối vào cổng 2 của A, đường đi qua C ra cổng 4.",
+    "image": "assets/images/diamond_abcd.png"
+  },
+  {
+    "id": "q_0433",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Mạch ảo (Virtual Circuit)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Một mạch ảo (VC) từ H1 đến H3 đi theo đường H1 -> A -> B -> D -> H3. Tại Router B, cổng vào và cổng ra của gói tin lần lượt là gì?",
+    "options": {
+      "A": "Vào cổng 2, Ra cổng 1",
+      "B": "Vào cổng 1, Ra cổng 2",
+      "C": "Vào cổng 3, Ra cổng 1",
+      "D": "Vào cổng 1, Ra cổng 3"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Nhìn sơ đồ: đường từ A sang B đi vào cổng 1 của B, và đường từ B sang D đi ra cổng 2 của B.",
+    "image": "assets/images/diamond_abcd.png"
+  },
+  {
+    "id": "q_0434",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Mạch ảo (Virtual Circuit)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Một mạch ảo đi từ H2 đến H3 qua đường H2 -> A -> C -> D -> H3. Bảng chuyển tiếp tại Router D cần mục (entry) nào cho chiều đi tới H3?",
+    "options": {
+      "A": "Cổng vào 1 -> Cổng ra 3",
+      "B": "Cổng vào 2 -> Cổng ra 3",
+      "C": "Cổng vào 3 -> Cổng ra 2",
+      "D": "Cổng vào 2 -> Cổng ra 1"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Từ Router C đi tới Router D qua cổng 2 của D, và H3 gắn vào cổng 3 của D.",
+    "image": "assets/images/diamond_abcd.png"
+  },
+  {
+    "id": "q_0435",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Mạch ảo (Virtual Circuit)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Nếu gói tin phản hồi đi ngược từ H3 về H1 qua Router B (đường H3 -> D -> B -> A -> H1), cặp (Cổng vào, Cổng ra) tại Router A là gì?",
+    "options": {
+      "A": "Vào cổng 1, Ra cổng 3",
+      "B": "Vào cổng 3, Ra cổng 1",
+      "C": "Vào cổng 4, Ra cổng 1",
+      "D": "Vào cổng 3, Ra cổng 2"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Chiều về từ B tới A đi vào cổng 3 của A và chuyển ra cổng 1 để tới H1.",
+    "image": "assets/images/diamond_abcd.png"
+  },
+  {
+    "id": "q_0436",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Mạch ảo (Virtual Circuit)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Trong mạng chuyển mạch ảo (Virtual Circuit), mỗi mục (row/entry) trong bảng chuyển tiếp của Router thường gồm 4 thành phần nào?",
+    "options": {
+      "A": "IP nguồn, IP đích, Subnet Mask, Next-hop",
+      "B": "Cổng vào (Incoming Interface), VCI vào, Cổng ra (Outgoing Interface), VCI ra",
+      "C": "MAC nguồn, MAC đích, Port nguồn, Port đích",
+      "D": "Số hiệu hop, Băng thông, Độ trễ, Cổng ra"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Router VC tra cứu cặp (Incoming Interface, Incoming VC#) để đổi sang cặp (Outgoing Interface, Outgoing VC#).",
+    "image": null
+  },
+  {
+    "id": "q_0437",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Mạch ảo (Virtual Circuit)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Giả sử tại Router A có mục bảng chuyển tiếp: (In Intf: 1, In VC: 12) -> (Out Intf: 3, Out VC: 22). Khi gói tin từ H1 đến cổng 1 của A với nhãn VC = 12, Router A sẽ làm gì?",
+    "options": {
+      "A": "Giữ nguyên nhãn VC = 12 và gửi ra cổng 3",
+      "B": "Đổi nhãn VC thành 22 và gửi ra cổng 3",
+      "C": "Đổi nhãn VC thành 12 và gửi ra cổng 4",
+      "D": "Hủy gói tin vì không có địa chỉ IP đích"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Trong VC network, nhãn VC được thay đổi (translation) tại mỗi router trên đường đi theo bảng chuyển tiếp.",
+    "image": "assets/images/diamond_abcd.png"
+  },
+  {
+    "id": "q_0438",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Mạch ảo (Virtual Circuit)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Tại sao mạng chuyển mạch ảo lại cho phép đổi số hiệu VC (VC number translation) ở từng chặng (link) thay vì giữ cố định một số từ đầu đến cuối?",
+    "options": {
+      "A": "Để tăng bảo mật mã hóa dữ liệu",
+      "B": "Để giảm độ dài trường VC trong header gói tin và đơn giản hóa việc cấp phát số VC cục bộ giữa các router",
+      "C": "Để tránh phải dùng bảng chuyển tiếp",
+      "D": "Để tương thích với địa chỉ IPv6"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Nếu giữ chung 1 VC trên toàn mạng, hai chặng phải thống nhất 1 số toàn cục rất tốn thời gian và dễ hết không gian số VC.",
+    "image": null
+  },
+  {
+    "id": "q_0439",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Mạch ảo (Virtual Circuit)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Có 2 mạch ảo cùng đi qua đường truyền từ A sang B (cổng 3 của A sang cổng 1 của B): VC1 (từ H1 -> H3) và VC2 (từ H2 -> H3). Khẳng định nào sau đây là ĐÚNG về nhãn VC của 2 mạch này trên chặng A -> B?",
+    "options": {
+      "A": "Bắt buộc phải giống nhau để B gộp tuyến",
+      "B": "Bắt buộc phải khác nhau để B phân biệt được gói nào thuộc VC1, gói nào thuộc VC2",
+      "C": "Không cần nhãn VC trên chặng A -> B",
+      "D": "Phải bằng địa chỉ IP của H3"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Cùng đi vào cổng 1 của Router B nên B phải dựa vào nhãn VC khác nhau để phân biệt hai kết nối.",
+    "image": "assets/images/diamond_abcd.png"
+  },
+  {
+    "id": "q_0440",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Mạch ảo (Virtual Circuit)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Cho bảng chuyển tiếp tại Router B: (In: 1, VC: 22 -> Out: 2, VC: 35) và (In: 1, VC: 18 -> Out: 2, VC: 40). Một gói tin đi vào cổng 1 của B mang nhãn VC = 18 sẽ đi ra cổng nào và mang nhãn VC bao nhiêu?",
+    "options": {
+      "A": "Cổng 2, VC = 35",
+      "B": "Cổng 2, VC = 40",
+      "C": "Cổng 2, VC = 18",
+      "D": "Cổng 1, VC = 40"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Tra đúng dòng (In: 1, VC: 18) sẽ cho Out: 2 và nhãn VC mới là 40.",
+    "image": "assets/images/diamond_abcd.png"
+  },
+  {
+    "id": "q_0441",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Mạch ảo (Virtual Circuit)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Trong mạng chuyển mạch ảo hình thoi (A, B, C, D), nếu Router D nhận 2 mạch ảo cùng đi tới H3 (ra cổng 3): một mạch từ B (cổng 1, VC=35) và một mạch từ C (cổng 2, VC=35). Điều này có hợp lệ không?",
+    "options": {
+      "A": "Không hợp lệ vì trùng số VC = 35",
+      "B": "Hợp lệ vì khác cổng vào (cổng 1 và cổng 2), nhưng khi đẩy ra cổng 3 tới H3 phải đổi sang 2 nhãn VC ra khác nhau",
+      "C": "Hợp lệ và giữ nguyên cả hai là VC = 35 khi ra cổng 3",
+      "D": "Không hợp lệ vì Router D không thể nhận gói từ cả B và C"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Số VC chỉ có ý nghĩa cục bộ trên từng liên kết (cổng vào). Khi ra cùng cổng 3, Router D phải gán 2 Out VC khác nhau để H3 phân biệt.",
+    "image": "assets/images/diamond_abcd.png"
+  },
+  {
+    "id": "q_0442",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Mạch ảo (Virtual Circuit)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Quá trình hoạt động của một mạng chuyển mạch ảo (Virtual Circuit Network) bao gồm 3 pha theo đúng thứ tự nào?",
+    "options": {
+      "A": "Truyền dữ liệu -> Thiết lập mạch ảo -> Giải phóng mạch ảo",
+      "B": "Thiết lập mạch ảo (Setup) -> Truyền dữ liệu (Data transfer) -> Giải phóng mạch ảo (Teardown)",
+      "C": "Phân giải ARP -> Thiết lập mạch ảo -> Đóng gói TCP",
+      "D": "Định tuyến -> Gộp tuyến -> Truyền dữ liệu"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "VC network phải thiết lập đường đi và bảng chuyển tiếp trước khi truyền dữ liệu, sau đó giải phóng tài nguyên.",
+    "image": null
+  },
+  {
+    "id": "q_0443",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Mạch ảo (Virtual Circuit)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Trên sơ đồ 4 Router A, B, C, D, có tối đa bao nhiêu đường đi đơn giản (không lặp đỉnh) từ H1 đến H3?",
+    "options": {
+      "A": "1 đường",
+      "B": "2 đường",
+      "C": "3 đường",
+      "D": "4 đường"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Có đúng 2 đường: H1-A-B-D-H3 và H1-A-C-D-H3.",
+    "image": "assets/images/diamond_abcd.png"
+  },
+  {
+    "id": "q_0444",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Mạch ảo (Virtual Circuit)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Điểm khác biệt cốt lõi giữa bảng chuyển tiếp trong mạng Datagram (như IP Internet) và mạng Virtual Circuit là gì?",
+    "options": {
+      "A": "Datagram dùng địa chỉ đích để chuyển tiếp, còn Virtual Circuit dùng số hiệu mạch ảo (VC) và cổng vào",
+      "B": "Datagram cần pha thiết lập kết nối trước, còn Virtual Circuit thì không",
+      "C": "Virtual Circuit không cần Router",
+      "D": "Datagram luôn giữ mọi gói tin đi cùng một đường cố định"
+    },
+    "correct_answer": "A",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Datagram định tuyến độc lập từng gói dựa vào Destination IP; VC chuyển tiếp theo trạng thái kết nối (Incoming Interface, VC#).",
+    "image": null
+  },
+  {
+    "id": "q_0445",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Mạch ảo (Virtual Circuit)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Trong mạng chuyển mạch ảo trên sơ đồ, nếu Router A hỏng mất cổng 3, ảnh hưởng gì xảy ra với các mạch ảo từ H1 và H2 đi H3?",
+    "options": {
+      "A": "Mọi gói tin của H1 và H2 đều bị mất vĩnh viễn không có đường thay thế",
+      "B": "Các mạch ảo đang đi qua B (cổng 3) bị gián đoạn; để tiếp tục, H1 cần thiết lập lại mạch ảo mới đi qua C (cổng 4)",
+      "C": "Router B tự động gửi gói tin qua cổng 2 của H2",
+      "D": "Không ảnh hưởng gì vì H1 vẫn đi thẳng sang D"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Cổng 3 nối A với B bị hỏng làm đứt các VC đi qua nhánh trên; cần pha Setup lại để chuyển sang nhánh dưới (qua C).",
+    "image": "assets/images/diamond_abcd.png"
+  },
+  {
+    "id": "q_0446",
+    "chapter": 4,
+    "chapter_name": "Chương 4: Tầng Mạng",
+    "topic": "Mạch ảo (Virtual Circuit)",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Nếu một mạng có 3 kết nối VC đi qua cổng 1 của Router B, mỗi gói tin đi vào cổng 1 cần được B duy trì trạng thái (state). Nhận định nào đúng về khả năng mở rộng của mạng VC?",
+    "options": {
+      "A": "Router không cần lưu bất kỳ trạng thái nào",
+      "B": "Mỗi khi có thêm một kết nối VC đi qua, Router phải cập nhật thêm 1 dòng vào bảng chuyển tiếp",
+      "C": "Số lượng dòng trong bảng chuyển tiếp luôn cố định bằng số cổng của Router",
+      "D": "Chỉ Router biên (A, D) mới cần bảng chuyển tiếp, Router lõi (B, C) thì không"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Tất cả Router trên đường đi của mạch ảo (kể cả B, C) đều phải lưu trạng thái (1 entry cho mỗi mạch ảo).",
+    "image": "assets/images/diamond_abcd.png"
+  },
+  {
+    "id": "q_0447",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Địa chỉ MAC & ARP",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Một địa chỉ MAC chuẩn có độ dài bao nhiêu bit (và bao nhiêu byte)?",
+    "options": {
+      "A": "32 bit (4 byte)",
+      "B": "48 bit (6 byte)",
+      "C": "64 bit (8 byte)",
+      "D": "128 bit (16 byte)"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "MAC dài 48 bit (6 byte), biểu diễn bằng 12 ký tự Hex.",
+    "image": null
+  },
+  {
+    "id": "q_0448",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Địa chỉ MAC & ARP",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "3 byte đầu (24 bit đầu) của một địa chỉ MAC biểu thị thông tin gì?",
+    "options": {
+      "A": "Địa chỉ mạng LAN",
+      "B": "OUI – Mã định danh nhà sản xuất card mạng",
+      "C": "Số serial duy nhất của thiết bị",
+      "D": "Mã kiểm tra lỗi CRC"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "24 bit đầu là OUI do IEEE cấp cho từng hãng sản xuất; 24 bit sau do hãng tự gán.",
+    "image": null
+  },
+  {
+    "id": "q_0449",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Địa chỉ MAC & ARP",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Địa chỉ MAC Broadcast ở tầng Liên kết dữ liệu (Layer 2) là gì?",
+    "options": {
+      "A": "00:00:00:00:00:00",
+      "B": "FF:FF:FF:FF:FF:FF",
+      "C": "255.255.255.255",
+      "D": "FF:00:FF:00:FF:00"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Tất cả 48 bit đều bằng 1, tương đương 12 chữ số F.",
+    "image": null
+  },
+  {
+    "id": "q_0450",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Địa chỉ MAC & ARP",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Giao thức nào dùng để tìm địa chỉ MAC khi đã biết địa chỉ IPv4 trong cùng một mạng LAN?",
+    "options": {
+      "A": "DNS",
+      "B": "DHCP",
+      "C": "ARP",
+      "D": "ICMP"
+    },
+    "correct_answer": "C",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "ARP (Address Resolution Protocol) phân giải từ IPv4 sang địa chỉ MAC.",
+    "image": null
+  },
+  {
+    "id": "q_0451",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Địa chỉ MAC & ARP",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Khi máy A gửi gói tin đến máy B nằm khác mạng (phải đi qua Router R1), thông tin nào THAY ĐỔI ở mỗi chặng?",
+    "options": {
+      "A": "Địa chỉ IP nguồn và đích",
+      "B": "Địa chỉ MAC nguồn và đích",
+      "C": "Số Port nguồn và đích",
+      "D": "Không có thông tin nào thay đổi"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Khi qua Router, địa chỉ IP giữ nguyên (nếu không NAT), còn MAC nguồn/đích được ghi lại cho từng chặng (hop).",
+    "image": null
+  },
+  {
+    "id": "q_0452",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Địa chỉ MAC & ARP",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Trong tình huống ở câu 45 (máy A gửi gói tin đến máy B khác mạng qua Router R1), ở chặng từ A đến R1, địa chỉ MAC đích trong frame là gì?",
+    "options": {
+      "A": "MAC của máy B",
+      "B": "MAC Broadcast (FF:FF:FF:FF:FF:FF)",
+      "C": "MAC của cổng LAN Router R1 (Default Gateway)",
+      "D": "MAC của máy A"
+    },
+    "correct_answer": "C",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Gói tin đến thiết bị ngoài mạng sẽ được A gửi frame tới MAC của Default Gateway (R1).",
+    "image": null
+  },
+  {
+    "id": "q_0453",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Địa chỉ MAC & ARP",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Địa chỉ MAC hoạt động ở tầng nào trong mô hình OSI?",
+    "options": {
+      "A": "Tầng Vật lý (Physical - Layer 1)",
+      "B": "Tầng Liên kết dữ liệu (Data Link - Layer 2)",
+      "C": "Tầng Mạng (Network - Layer 3)",
+      "D": "Tầng Giao vận (Transport - Layer 4)"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Địa chỉ MAC nằm trong header của Frame ở tầng Data Link (Layer 2).",
+    "image": null
+  },
+  {
+    "id": "q_0454",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Địa chỉ MAC & ARP",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Thiết bị Switch Layer 2 dựa vào địa chỉ nào để quyết định chuyển tiếp (forward) khung dữ liệu (frame)?",
+    "options": {
+      "A": "Địa chỉ IP nguồn",
+      "B": "Địa chỉ IP đích",
+      "C": "Địa chỉ MAC nguồn",
+      "D": "Địa chỉ MAC đích"
+    },
+    "correct_answer": "D",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Switch học địa chỉ MAC nguồn vào bảng CAM và tra cứu MAC đích để chuyển tiếp frame.",
+    "image": null
+  },
+  {
+    "id": "q_0455",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Địa chỉ MAC & ARP",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Một gói tin ARP Request được gửi đi với địa chỉ MAC đích là gì?",
+    "options": {
+      "A": "00:00:00:00:00:00",
+      "B": "FF:FF:FF:FF:FF:FF",
+      "C": "Địa chỉ MAC của Router",
+      "D": "Địa chỉ MAC của máy gửi"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "ARP Request gửi dạng Broadcast trong mạng LAN để hỏi 'ai giữ IP này?'.",
+    "image": null
+  },
+  {
+    "id": "q_0456",
+    "chapter": 5,
+    "chapter_name": "Chương 5: Tầng Liên kết dữ liệu & LAN",
+    "topic": "Địa chỉ MAC & ARP",
+    "source_group": "Bộ 100 câu Chuyên đề",
+    "source_exams": [
+      "Bộ 100 câu - Đề 4: Virtual Circuit & MAC/ARP"
+    ],
+    "question_vi": "Cặp địa chỉ IP và MAC tương ứng trên máy tính được lưu tạm thời ở đâu?",
+    "options": {
+      "A": "Routing Table",
+      "B": "ARP Cache (ARP Table)",
+      "C": "DNS Cache",
+      "D": "MAC Address Table của Router"
+    },
+    "correct_answer": "B",
+    "answer_source": "Đáp án đề gốc",
+    "key_warning": null,
+    "explanation": "Máy tính lưu ánh xạ IP-MAC trong ARP Cache (có thể xem bằng lệnh `arp -a`).",
+    "image": null
   }
 ]

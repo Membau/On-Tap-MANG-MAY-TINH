@@ -9,6 +9,7 @@ import streamlit as st
 from src.gist_sync import is_gist_configured, save_user_profile
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+WRONG_CLEAR_STREAK = 2
 
 
 def inject_mobile_css() -> None:
@@ -85,6 +86,7 @@ def ensure_profile_shape(profile: dict[str, Any]) -> dict[str, Any]:
     profile.setdefault("quiz_answers", {})
     profile.setdefault("bookmarks", [])
     profile.setdefault("wrong_ids", [])
+    profile.setdefault("wrong_streaks", {})
     return profile
 
 
@@ -113,8 +115,8 @@ def sync_profile_now(force_silent: bool = False) -> tuple[bool, str]:
     return ok, msg
 
 
-def record_quiz_answer(q: dict[str, Any], selected: str) -> None:
-    """Save answer in profile, update wrong_ids, and auto-sync to Gist."""
+def record_quiz_answer(q: dict[str, Any], selected: str, review_mode: bool = False) -> None:
+    """Save answer in profile, update wrong_ids/wrong_streaks (2 consecutive correct clears), and auto-sync to Gist."""
     profile = ensure_profile_shape(st.session_state["profile"])
     qid = q["id"]
     correct = str(q["correct_answer"]).strip().upper()
@@ -128,12 +130,40 @@ def record_quiz_answer(q: dict[str, Any], selected: str) -> None:
     }
 
     wrong_ids: list[str] = profile["wrong_ids"]
+    wrong_streaks: dict[str, int] = profile["wrong_streaks"]
+    was_in_wrong = qid in wrong_ids
+    cleared_wrong = False
+
     if is_correct:
-        if qid in wrong_ids:
-            wrong_ids.remove(qid)
+        if was_in_wrong:
+            new_streak = int(wrong_streaks.get(qid, 0)) + 1
+            if new_streak >= WRONG_CLEAR_STREAK:
+                wrong_ids.remove(qid)
+                wrong_streaks.pop(qid, None)
+                cleared_wrong = True
+            else:
+                wrong_streaks[qid] = new_streak
+        else:
+            wrong_streaks.pop(qid, None)
+            new_streak = 0
     else:
         if qid not in wrong_ids:
             wrong_ids.append(qid)
+        wrong_streaks[qid] = 0
+        new_streak = 0
+
+    st.session_state.setdefault("wrong_streak_events", {})[qid] = {
+        "was_in_wrong": was_in_wrong,
+        "streak_after": new_streak,
+        "cleared_wrong": cleared_wrong,
+        "is_correct": is_correct,
+    }
+
+    if review_mode:
+        st.session_state.setdefault("review_session_answers", {})[qid] = {
+            "selected": sel,
+            "is_correct": is_correct,
+        }
 
     sync_profile_now(force_silent=True)
 
@@ -141,7 +171,14 @@ def record_quiz_answer(q: dict[str, Any], selected: str) -> None:
 def clear_quiz_answer(qid: str) -> None:
     profile = ensure_profile_shape(st.session_state["profile"])
     profile["quiz_answers"].pop(qid, None)
+    st.session_state.get("wrong_streak_events", {}).pop(qid, None)
     sync_profile_now(force_silent=True)
+
+
+def clear_review_answer(qid: str) -> None:
+    """Clear only the temporary review-session answer so the user can retry without touching stats or streaks."""
+    st.session_state.get("review_session_answers", {}).pop(qid, None)
+    st.session_state.get("wrong_streak_events", {}).pop(qid, None)
 
 
 def toggle_bookmark(qid: str) -> None:
@@ -155,13 +192,24 @@ def toggle_bookmark(qid: str) -> None:
 
 
 @st.fragment
-def render_question_card(q: dict[str, Any], key_prefix: str = "q", display_index: int | None = None) -> None:
+def render_question_card(
+    q: dict[str, Any],
+    key_prefix: str = "q",
+    display_index: int | None = None,
+    review_mode: bool = False,
+) -> None:
     """Render a single question card inside @st.fragment for zero-jump iPhone 15 feedback."""
     profile = ensure_profile_shape(st.session_state["profile"])
     qid = q["id"]
-    ans_entry = profile["quiz_answers"].get(qid)
+    if review_mode:
+        ans_entry = st.session_state.get("review_session_answers", {}).get(qid)
+    else:
+        ans_entry = profile["quiz_answers"].get(qid)
     selected_so_far = ans_entry.get("selected") if isinstance(ans_entry, dict) else None
     is_bookmarked = qid in profile["bookmarks"]
+    in_wrong = qid in profile["wrong_ids"]
+    streak = int(profile.get("wrong_streaks", {}).get(qid, 0))
+    event = st.session_state.get("wrong_streak_events", {}).get(qid)
     options: dict[str, str] = q.get("options", {})
     option_keys = [k for k in ("A", "B", "C", "D", "E") if k in options and options[k]]
     correct_key = str(q.get("correct_answer", "")).strip().upper()
@@ -177,8 +225,16 @@ def render_question_card(q: dict[str, Any], key_prefix: str = "q", display_index
                 if "đề gốc" in answer_source.lower()
                 else ":blue-badge[:material/school: Giảng viên giải]"
             )
+            topic = str(q.get("topic") or "").strip()
+            topic_badge = f" :violet-badge[{topic}]" if topic else ""
+            if in_wrong:
+                streak_badge = f" :orange-badge[:material/replay: Ôn sai {streak}/{WRONG_CLEAR_STREAK}]"
+            elif event and event.get("cleared_wrong"):
+                streak_badge = f" :green-badge[:material/verified: Đã vượt qua {WRONG_CLEAR_STREAK}/{WRONG_CLEAR_STREAK}]"
+            else:
+                streak_badge = ""
             st.markdown(
-                f"**{label_num}** · :gray-badge[Ch.{q.get('chapter', '?')}] {badge_src}"
+                f"**{label_num}** · :gray-badge[Ch.{q.get('chapter', '?')}]{topic_badge} {badge_src}{streak_badge}"
             )
             exams = q.get("source_exams", [])
             if exams:
@@ -231,7 +287,7 @@ def render_question_card(q: dict[str, Any], key_prefix: str = "q", display_index
                     key=f"{key_prefix}_opt_{qid}_{opt_key}",
                     width="stretch",
                     on_click=record_quiz_answer,
-                    args=(q, opt_key),
+                    args=(q, opt_key, review_mode),
                 )
         else:
             # Show locked visual summary of choices with clear markers
@@ -256,6 +312,24 @@ def render_question_card(q: dict[str, Any], key_prefix: str = "q", display_index
                     icon=":material/error:",
                 )
 
+            # Wrong-question consecutive streak progress banner
+            if event and event.get("cleared_wrong"):
+                st.success(
+                    f"Xuất sắc! Bạn đã làm đúng **{WRONG_CLEAR_STREAK}/{WRONG_CLEAR_STREAK} lần liên tục** — câu này đã được xóa khỏi danh sách câu sai.",
+                    icon=":material/verified:",
+                )
+            elif in_wrong and selected_so_far == correct_key:
+                remaining = max(0, WRONG_CLEAR_STREAK - streak)
+                st.info(
+                    f"Đúng lần **{streak}/{WRONG_CLEAR_STREAK}**! Cần làm đúng thêm **{remaining} lần liên tục** nữa để xóa khỏi danh sách câu sai.",
+                    icon=":material/trending_up:",
+                )
+            elif in_wrong and selected_so_far != correct_key:
+                st.warning(
+                    f"Chuỗi đúng liên tục đã đặt lại về **0/{WRONG_CLEAR_STREAK}**. Cần làm đúng **{WRONG_CLEAR_STREAK} lần liên tục** để xóa khỏi danh sách câu sai.",
+                    icon=":material/restart_alt:",
+                )
+
             # Source key warning if applicable
             if q.get("key_warning"):
                 st.warning(
@@ -270,14 +344,29 @@ def render_question_card(q: dict[str, Any], key_prefix: str = "q", display_index
 
             action_cols = st.columns([2, 3], vertical_alignment="center")
             with action_cols[0]:
-                st.button(
-                    "Làm lại câu này",
-                    icon=":material/refresh:",
-                    key=f"{key_prefix}_retry_{qid}",
-                    width="stretch",
-                    on_click=clear_quiz_answer,
-                    args=(qid,),
-                )
+                if review_mode:
+                    retry_label = (
+                        f"Ôn lại lần tiếp ({WRONG_CLEAR_STREAK}/{WRONG_CLEAR_STREAK})"
+                        if in_wrong and streak == 1
+                        else "Thử lại câu này"
+                    )
+                    st.button(
+                        retry_label,
+                        icon=":material/refresh:",
+                        key=f"{key_prefix}_retry_{qid}",
+                        width="stretch",
+                        on_click=clear_review_answer,
+                        args=(qid,),
+                    )
+                else:
+                    st.button(
+                        "Làm lại câu này",
+                        icon=":material/refresh:",
+                        key=f"{key_prefix}_retry_{qid}",
+                        width="stretch",
+                        on_click=clear_quiz_answer,
+                        args=(qid,),
+                    )
             with action_cols[1]:
                 sync_msg = st.session_state.get("sync_message", "")
                 if sync_msg:

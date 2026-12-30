@@ -4,7 +4,7 @@ import math
 
 import streamlit as st
 
-from src.data_loader import get_chapter_list, get_exam_list, load_quiz_bank
+from src.data_loader import get_chapter_list, get_exam_list, get_topic_list, load_quiz_bank
 from src.ui_helpers import ensure_profile_shape, render_question_card
 
 profile = ensure_profile_shape(st.session_state["profile"])
@@ -19,7 +19,7 @@ ctrl_col1, ctrl_col2 = st.columns([3, 2], vertical_alignment="center")
 with ctrl_col1:
     quiz_mode = st.segmented_control(
         "Chế độ luyện tập",
-        options=["Theo Chương", "Theo Đề gốc", "Câu sai & Bookmark"],
+        options=["Theo Chương", "Theo Dạng bài", "Theo Đề gốc", "Câu sai & Bookmark"],
         default="Theo Chương",
         key="quiz_mode",
         width="stretch",
@@ -43,7 +43,10 @@ filtered: list[dict] = []
 pool_label = ""
 quiz_answers = profile.get("quiz_answers", {})
 wrong_ids = set(profile.get("wrong_ids", []))
+wrong_streaks = profile.get("wrong_streaks", {})
 bookmark_ids = set(profile.get("bookmarks", []))
+is_review_mode = quiz_mode == "Câu sai & Bookmark"
+review_answers = st.session_state.get("review_session_answers", {})
 
 if quiz_mode == "Theo Chương":
     ch_list = get_chapter_list(all_questions)
@@ -73,22 +76,74 @@ if quiz_mode == "Theo Chương":
         filtered = base
     pool_label = f"ch_{sel_ch}_{status_filter}"
 
+elif quiz_mode == "Theo Dạng bài":
+    topic_list = get_topic_list(all_questions)
+    if not topic_list:
+        filtered = []
+        pool_label = "topic_empty"
+    else:
+        topic_counts = dict(topic_list)
+        f_col1, f_col2 = st.columns([3, 2])
+        with f_col1:
+            sel_topic = st.selectbox(
+                "Chọn dạng bài",
+                options=[t for t, _ in topic_list],
+                format_func=lambda t: f"{t} ({topic_counts[t]} câu)",
+                key="quiz_sel_topic",
+            )
+        with f_col2:
+            status_filter = st.selectbox(
+                "Lọc trạng thái",
+                options=["Tất cả", "Chưa làm", "Làm sai", "Đã làm đúng"],
+                key="quiz_topic_status_filter",
+            )
+        base = [q for q in all_questions if str(q.get("topic") or "").strip() == sel_topic]
+        if status_filter == "Chưa làm":
+            filtered = [q for q in base if q["id"] not in quiz_answers]
+        elif status_filter == "Làm sai":
+            filtered = [q for q in base if q["id"] in wrong_ids]
+        elif status_filter == "Đã làm đúng":
+            filtered = [q for q in base if quiz_answers.get(q["id"], {}).get("is_correct") is True]
+        else:
+            filtered = base
+        pool_label = f"topic_{sel_topic}_{status_filter}"
+
 elif quiz_mode == "Theo Đề gốc":
     exams = get_exam_list(all_questions)
+    exam_counts = {e: sum(1 for q in all_questions if e in q.get("source_exams", [])) for e in exams}
     sel_exam = st.selectbox(
         "Chọn đề thi gốc",
         options=exams,
+        format_func=lambda e: f"{e} ({exam_counts[e]} câu)",
         key="quiz_sel_exam",
     )
     filtered = [q for q in all_questions if sel_exam in q.get("source_exams", [])]
     pool_label = f"exam_{sel_exam}"
 
 else:  # Câu sai & Bookmark
-    review_filter = st.segmented_control(
-        "Lọc danh sách ôn lại",
-        options=["Cả hai", "Chỉ câu làm sai", "Chỉ câu đánh dấu sao"],
-        default="Cả hai",
-        key="quiz_review_filter",
+    rv_col1, rv_col2 = st.columns([3, 2], vertical_alignment="center")
+    with rv_col1:
+        review_filter = st.segmented_control(
+            "Lọc danh sách ôn lại",
+            options=["Cả hai", "Chỉ câu làm sai", "Chỉ câu đánh dấu sao"],
+            default="Cả hai",
+            key="quiz_review_filter",
+        )
+    with rv_col2:
+        if st.button(
+            "Bắt đầu vòng ôn mới",
+            icon=":material/restart_alt:",
+            key="btn_new_review_round",
+            width="stretch",
+        ):
+            st.session_state["review_session_answers"] = {}
+            st.session_state["wrong_streak_events"] = {}
+            st.session_state["quiz_focus_idx"] = 0
+            st.session_state["quiz_list_page"] = 1
+            st.rerun()
+    st.caption(
+        "Chế độ ôn tập ẩn đáp án sẵn để bạn tự làm lại (không ảnh hưởng thống kê Trang chủ). "
+        "Câu sai chỉ được xóa khỏi danh sách sau khi làm đúng **2 lần liên tục**."
     )
     if not review_filter:
         review_filter = "Cả hai"
@@ -123,12 +178,23 @@ if total_pool == 0:
     st.info("Không có câu hỏi nào phù hợp với bộ lọc hiện tại.", icon=":material/info:")
     st.stop()
 
-done_in_pool = sum(1 for q in filtered if q["id"] in quiz_answers)
-correct_in_pool = sum(1 for q in filtered if quiz_answers.get(q["id"], {}).get("is_correct") is True)
-st.progress(
-    done_in_pool / total_pool,
-    text=f"Đang hiển thị {total_pool} câu · Đã làm {done_in_pool}/{total_pool} · Đúng {correct_in_pool} câu",
-)
+if is_review_mode:
+    done_in_pool = sum(1 for q in filtered if q["id"] in review_answers)
+    correct_in_pool = sum(1 for q in filtered if review_answers.get(q["id"], {}).get("is_correct") is True)
+    streak_one_cnt = sum(
+        1 for q in filtered if q["id"] in wrong_ids and int(wrong_streaks.get(q["id"], 0)) == 1
+    )
+    st.progress(
+        done_in_pool / total_pool,
+        text=f"Vòng ôn này: {done_in_pool}/{total_pool} câu · Đúng {correct_in_pool} · Đang ở mốc 1/2: {streak_one_cnt} câu",
+    )
+else:
+    done_in_pool = sum(1 for q in filtered if q["id"] in quiz_answers)
+    correct_in_pool = sum(1 for q in filtered if quiz_answers.get(q["id"], {}).get("is_correct") is True)
+    st.progress(
+        done_in_pool / total_pool,
+        text=f"Đang hiển thị {total_pool} câu · Đã làm {done_in_pool}/{total_pool} · Đúng {correct_in_pool} câu",
+    )
 
 # Reset cursor when pool changes
 if st.session_state.get("quiz_last_pool") != pool_label:
@@ -167,7 +233,7 @@ if view_mode == "Focus (1 câu)":
             st.rerun()
 
     # Render current question inside @st.fragment
-    render_question_card(filtered[idx], key_prefix="focus", display_index=idx + 1)
+    render_question_card(filtered[idx], key_prefix="focus", display_index=idx + 1, review_mode=is_review_mode)
 
     # Bottom Prev / Next for one-handed iPhone 15 use
     nav_cols_b = st.columns([1, 1])
@@ -202,8 +268,9 @@ if view_mode == "Focus (1 câu)":
                 q_num = row_start + offset
                 rid = rq["id"]
                 star = "★" if rid in bookmark_ids else ""
-                if rid in quiz_answers:
-                    mark = "✓" if quiz_answers[rid].get("is_correct") else "✗"
+                ans_source = review_answers if is_review_mode else quiz_answers
+                if rid in ans_source:
+                    mark = "✓" if ans_source[rid].get("is_correct") else "✗"
                 else:
                     mark = ""
                 label = f"{q_num + 1}{mark}{star}"
@@ -234,4 +301,9 @@ else:
     start_i = (cur_page - 1) * per_page
     end_i = min(start_i + per_page, total_pool)
     for abs_idx in range(start_i, end_i):
-        render_question_card(filtered[abs_idx], key_prefix=f"list_p{cur_page}_{abs_idx}", display_index=abs_idx + 1)
+        render_question_card(
+            filtered[abs_idx],
+            key_prefix=f"list_p{cur_page}_{abs_idx}",
+            display_index=abs_idx + 1,
+            review_mode=is_review_mode,
+        )

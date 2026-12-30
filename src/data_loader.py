@@ -91,6 +91,16 @@ def get_exam_list(questions: list[dict[str, Any]]) -> list[str]:
     return sorted(exams)
 
 
+@st.cache_data(ttl="1h")
+def get_topic_list(questions: list[dict[str, Any]]) -> list[tuple[str, int]]:
+    counts: dict[str, int] = {}
+    for q in questions:
+        topic = str(q.get("topic") or "").strip()
+        if topic:
+            counts[topic] = counts.get(topic, 0) + 1
+    return sorted(counts.items(), key=lambda x: x[0])
+
+
 def count_study_progress(profile: dict[str, Any], chapters_index: list[dict[str, Any]]) -> tuple[int, int]:
     """Return (done_sections, total_sections) across all chapters."""
     study_done = profile.get("study_done", {})
